@@ -30,6 +30,9 @@ namespace cppengine {
         lvalue_setter lvalueSetter;
         rvalue_setter rvalueSetter;
 
+        template <typename T>
+        void checkType() const;
+
     public:
         FieldDescriptor(char const *name_,TypeDescriptor const * owner_, TypeDescriptor const *descriptor_,
             reference_getter reference_getter_, value_getter value_getter_,

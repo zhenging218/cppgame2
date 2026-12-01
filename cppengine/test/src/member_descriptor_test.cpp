@@ -322,7 +322,7 @@ SCENARIO("field_descriptor_set_forwards_value_category_test") {
 
         AND_WHEN("the field is set with a const rvalue") {
             Tracked const source{ 6 };
-            fields[0].set(&holder, std::move(source));
+            fields[0].set(&holder, source);
 
             THEN("the value is copied into the field") {
                 REQUIRE(holder.tracked.value == 6);

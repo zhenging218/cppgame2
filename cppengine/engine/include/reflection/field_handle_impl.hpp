@@ -29,7 +29,7 @@ namespace cppengine {
     T const & FieldHandle<T>::get() const {
         return std::visit(FieldGetters{
             [](reference_handle_type reference)->T const & {  return reference.get(); },
-            [](value_handle_type rvalue)->T const & { return rvalue; }
+            [](value_handle_type const &rvalue)->T const & { return rvalue; }
         }, value);
     }
 
