@@ -16,37 +16,78 @@ namespace cppengine {
     struct FieldDescriptorCreator<MemberDescriptor<T, name, U, member, getter, setter>> {
         static constexpr bool is_const_member = std::is_const<U>::value;
         using member_descriptor_type = MemberDescriptor<T, name, U, member, getter, setter>;
-        using const_getter_type = void const * (*)(void const *);
-        using non_const_getter_type = void * (*)(void *);
-        using setter_type = void (*)(void *, void const *);
+        using owner_type = typename member_descriptor_type::owner_type;
+        using value_type = std::remove_cvref_t<U>;
+        using get_result_type = decltype(member_descriptor_type::get(std::declval<owner_type const &>()));
+        static constexpr bool returns_reference = std::is_lvalue_reference_v<get_result_type>;
 
-        static constexpr const_getter_type getConstGetter() {
-            return [](void const *owner)->void const * {
-                return &member_descriptor_type::get(*static_cast<member_descriptor_type::owner_type const *>(owner));
-            };
+        using reference_getter = FieldDescriptor::reference_getter;
+        using value_getter = FieldDescriptor::value_getter;
+        using lvalue_setter = FieldDescriptor::lvalue_setter;
+        using rvalue_setter = FieldDescriptor::rvalue_setter;
+
+        [[noreturn]] static void throwIllegalSet() {
+            throw IllegalFieldOperation(TypeDescriptor::getTypeDescriptor<T>(), TypeDescriptor::getTypeDescriptor<U>(), name.data());
         }
 
-        static constexpr setter_type getSetter() {
-            if constexpr (is_const_member) {
-                return [](void *, void const *) { throw IllegalFieldOperation(TypeDescriptor::getTypeDescriptor<T>(), TypeDescriptor::getTypeDescriptor<U>(), name.data()); };
+        static constexpr reference_getter getReferenceGetter() {
+            if constexpr (returns_reference) {
+                return [](void const *owner)->void const * {
+                    return std::addressof(member_descriptor_type::get(*static_cast<owner_type const *>(owner)));
+                };
             } else {
-                return [](void *owner, void const *data) { member_descriptor_type::set(*static_cast<member_descriptor_type::owner_type *>(owner), *static_cast<U const *>(data)); };
+                return nullptr;
             }
         }
+
+        static constexpr value_getter getValueGetter() {
+            if constexpr (returns_reference) {
+                // reference-registered fields are never copied out
+                return nullptr;
+            } else {
+                // constructs the getter's result directly into the caller's storage
+                return [](void const *owner, void *storage) {
+                    ::new (storage) value_type(member_descriptor_type::get(*static_cast<owner_type const *>(owner)));
+                };
+            }
+        }
+
+        static constexpr lvalue_setter getCopySetter() {
+            if constexpr (is_const_member) {
+                return [](void *, void const *) { throwIllegalSet(); };
+            } else {
+                return [](void *owner, void const *data) {
+                    member_descriptor_type::set(*static_cast<owner_type *>(owner), *static_cast<value_type const *>(data));
+                };
+            }
+        }
+
+        static constexpr rvalue_setter getMoveSetter() {
+            if constexpr (is_const_member) {
+                return [](void *, void *) { throwIllegalSet(); };
+            } else {
+                return [](void *owner, void *data) {
+                    member_descriptor_type::set(*static_cast<owner_type *>(owner), std::move(*static_cast<value_type *>(data)));
+                };
+            }
+        }
+
 
         static FieldDescriptor createFieldDescriptor(TypeDescriptor const *owner) {
 
             return FieldDescriptor(
                 member_descriptor_type::getName(),
                 owner,
-                TypeDescriptor::getTypeDescriptor<typename std::remove_cvref<typename member_descriptor_type::field_type>::type>()
-                    , getConstGetter()
-                    , getSetter());
+                TypeDescriptor::getTypeDescriptor<std::remove_cvref_t<typename member_descriptor_type::field_type>>()
+                    , getReferenceGetter()
+                    , getValueGetter()
+                    , getCopySetter()
+                    , getMoveSetter());
         }
     };
 
     template <typename T>
-    std::vector<FieldDescriptor> createFieldList(TypeDescriptor const * owner, T &&);
+    std::vector<FieldDescriptor> createFieldList(TypeDescriptor const * owner, T &&) = delete;
 
     template <typename ... MemberDescriptors>
     std::vector<FieldDescriptor> createFieldList(TypeDescriptor const * owner, ArgumentList<MemberDescriptors...> &&) {
