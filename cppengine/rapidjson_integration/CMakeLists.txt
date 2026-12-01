@@ -4,6 +4,8 @@ if(ENGINE_JSON_INTEGRATION_RAPIDJSON)
 
 message(STATUS "rapidjson integration library selected")
 
+include(FetchContent)
+
 FetchContent_Declare(
         rapidjson
         GIT_REPOSITORY https://github.com/Tencent/rapidjson.git
@@ -30,5 +32,9 @@ target_link_libraries(${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET} PUBLIC rap
 add_dependencies(${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET} ${ENGINE_TARGET})
 
 set_property(GLOBAL PROPERTY ENGINE_JSON_INTROSPECTION_INTEGRATION_LINKED 1)
+
+if(CPPENGINE_BUILD_RAPIDJSON_TESTS)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/test)
+endif()
 
 endif()

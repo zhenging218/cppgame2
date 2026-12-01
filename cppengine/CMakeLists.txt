@@ -7,28 +7,62 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(ENGINE_INTEGRATION_GLFW_GLAD "Use GLFW+GLAD integration" ON)
 option(ENGINE_JSON_INTEGRATION_RAPIDJSON "Use rapidjson integration" ON)
+option(CPPENGINE_BUILD_RUNTIME "Build the integration libraries and the combined engine runtime library" ON)
+option(CPPENGINE_BUILD_TESTS "Build the core engine test suite (links the engine only)" ON)
+option(CPPENGINE_BUILD_RAPIDJSON_TESTS "Build the rapidjson integration test suite (does not need the runtime)" OFF)
 
 set(ENGINE_TARGET engine)
 set(ENGINE_PLATFORM_INTEGRATION_TARGET platform)
 set(ENGINE_ASSET_INTEGRATION_TARGET assets)
 set(ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET introspection)
+set(ENGINE_TEST_SUPPORT_TARGET engine_test_support)
 
+if(CPPENGINE_BUILD_RAPIDJSON_TESTS AND NOT ENGINE_JSON_INTEGRATION_RAPIDJSON)
+    message(FATAL_ERROR "CPPENGINE_BUILD_RAPIDJSON_TESTS requires ENGINE_JSON_INTEGRATION_RAPIDJSON")
+endif()
+
+# ─── core engine (no third-party integrations) ───────────────────────────────
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/engine/")
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/glfw_glad_integration/")
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/rapidjson_integration/")
 
 get_property(ENGINE_LINKED GLOBAL PROPERTY ENGINE_LINKED)
-get_property(PLATFORM_LINKED GLOBAL PROPERTY ENGINE_PLATFORM_INTEGRATION_LINKED)
-get_property(INTEGRATION_LINKED GLOBAL PROPERTY ENGINE_JSON_INTROSPECTION_INTEGRATION_LINKED)
+if(NOT ENGINE_LINKED)
+    message(FATAL_ERROR "core engine library could not be configured")
+endif()
 
-if(NOT ENGINE_LINKED OR NOT PLATFORM_LINKED OR NOT INTEGRATION_LINKED)
-    message(FATAL_ERROR "essential libraries could not be linked, please check settings: engine - ${ENGINE_LINKED}, platform - ${PLATFORM_LINKED}, introspection (JSON) - ${INTROSPECTION_LINKED}")
+# ─── shared test support (Catch2, common header, platform stubs) ─────────────
+if(CPPENGINE_BUILD_TESTS OR CPPENGINE_BUILD_RAPIDJSON_TESTS)
+    enable_testing()
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/test/catch2")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/test/support")
+endif()
+
+# ─── integrations + combined runtime library ─────────────────────────────────
+if(CPPENGINE_BUILD_RUNTIME)
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/glfw_glad_integration/")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/rapidjson_integration/")
+
+    get_property(PLATFORM_LINKED GLOBAL PROPERTY ENGINE_PLATFORM_INTEGRATION_LINKED)
+    get_property(INTEGRATION_LINKED GLOBAL PROPERTY ENGINE_JSON_INTROSPECTION_INTEGRATION_LINKED)
+
+    if(NOT PLATFORM_LINKED OR NOT INTEGRATION_LINKED)
+        message(FATAL_ERROR "essential libraries could not be linked, please check settings: engine - ${ENGINE_LINKED}, platform - ${PLATFORM_LINKED}, introspection (JSON) - ${INTEGRATION_LINKED}")
+    endif()
+
+    add_library(${PROJECT_NAME} STATIC)
+    target_link_libraries(${PROJECT_NAME} ${ENGINE_TARGET} ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
+    add_dependencies(${PROJECT_NAME} ${ENGINE_TARGET} ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
+    set_property(GLOBAL PROPERTY CPP_GAME_ENGINE_LIB ${PROJECT_NAME})
+    set_property(GLOBAL PROPERTY CPP_GAME_ASSET_FOLDER_NAME assets)
 else()
-add_library(${PROJECT_NAME} STATIC)
-target_link_libraries(${PROJECT_NAME} ${ENGINE_TARGET} ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
-add_dependencies(${PROJECT_NAME} ${ENGINE_TARGET} ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
-set_property(GLOBAL PROPERTY CPP_GAME_ENGINE_LIB ${PROJECT_NAME})
-set_property(GLOBAL PROPERTY CPP_GAME_ASSET_FOLDER_NAME assets)
+    message(STATUS "CPPENGINE_BUILD_RUNTIME is OFF: skipping the platform integration and the combined engine library")
 
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/test")
+    # integrations needed by a requested integration test suite are still built on their own
+    if(CPPENGINE_BUILD_RAPIDJSON_TESTS)
+        add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/rapidjson_integration/")
+    endif()
+endif()
+
+# ─── core engine tests ───────────────────────────────────────────────────────
+if(CPPENGINE_BUILD_TESTS)
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/test")
 endif()

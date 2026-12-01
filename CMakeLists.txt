@@ -4,13 +4,19 @@ project(cppgame CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+enable_testing()
+
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/cppengine)
 
 get_property(ENGINE_LIB GLOBAL PROPERTY CPP_GAME_ENGINE_LIB)
 get_property(CPP_GAME_ASSET_FOLDER_NAME GLOBAL PROPERTY CPP_GAME_ASSET_FOLDER_NAME)
 
 if("${ENGINE_LIB}" STREQUAL "")
-    message(FATAL_ERROR "essential libraries could not be linked, please check settings.")
+    if(NOT CPPENGINE_BUILD_RUNTIME)
+        message(STATUS "CPPENGINE_BUILD_RUNTIME is OFF: skipping game targets (engine-only build)")
+    else()
+        message(FATAL_ERROR "essential libraries could not be linked, please check settings.")
+    endif()
 else()
 
 add_subdirectory("${CMAKE_SOURCE_DIR}/game")
