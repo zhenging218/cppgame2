@@ -5,19 +5,15 @@
 #include "engine.hpp"
 
 namespace cppengine {
-    FieldDescriptor::FieldDescriptor(char const *name_, TypeDescriptor const * owner_, TypeDescriptor const *descriptor_, getter_type getter_, setter_type setter_)
-            : name(name_), owner(owner_), descriptor(descriptor_), getter(getter_), setter(setter_) {}
+    FieldDescriptor::FieldDescriptor(char const *name_, TypeDescriptor const *owner_, TypeDescriptor const *descriptor_,
+        reference_getter reference_getter_, value_getter value_getter_, lvalue_setter lvalueSetter_,
+        rvalue_setter rvalueSetter_)
+    : name(name_), owner(owner_), descriptor(descriptor_), referenceGetter(reference_getter_), valueGetter(value_getter_), lvalueSetter(lvalueSetter_), rvalueSetter(rvalueSetter_) {
+    }
 
     char const *FieldDescriptor::getName() const { return name; }
 
     TypeDescriptor const *FieldDescriptor::getOwner() const { return owner; }
     TypeDescriptor const *FieldDescriptor::getTypeDescriptor() const { return descriptor; }
 
-    void const *FieldDescriptor::get(void const *src) const {
-        return getter(src);
-    }
-
-    void FieldDescriptor::set(void *dest, void const *src) const {
-        setter(dest, src);
-    }
 }

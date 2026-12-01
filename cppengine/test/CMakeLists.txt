@@ -26,6 +26,10 @@ message(FATAL_ERROR "test suite backing library dependency could not be linked, 
 else()
 get_property(TEST_SUITE_NAME GLOBAL PROPERTY TEST_SUITE_NAME)
 add_executable(${TEST_TARGET_NAME} ${TEST_TARGET_SRCS})
+target_compile_definitions(${TEST_TARGET_NAME}
+    PRIVATE
+        CPPENGINE_TEST=1
+)
 target_include_directories(${TEST_TARGET_NAME} PRIVATE ${TEST_INC_DIR})
 target_link_libraries(${TEST_TARGET_NAME} PRIVATE ${ENGINE_LIB} ${TEST_SUITE_NAME})
 add_dependencies(${TEST_TARGET_NAME} ${ENGINE_LIB} ${TEST_SUITE_NAME})

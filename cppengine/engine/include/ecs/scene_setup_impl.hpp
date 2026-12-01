@@ -20,6 +20,24 @@ namespace cppengine {
     }
 
     template<typename T> requires ComponentType<T>
+    template<typename U>
+    FieldDescriptor const & ComponentProxy<T>::findField(std::string_view fieldName) {
+        auto fieldList = TypeDescriptor::getTypeDescriptor<T>()->getFields();
+        auto it = std::ranges::find_if(fieldList, [&fieldName](auto const &descriptor) {
+            return fieldName == descriptor.getName() && TypeDescriptor::getTypeDescriptor<U>() == descriptor.getTypeDescriptor();
+        });
+
+        if (it == fieldList.end()) {
+            throw MismatchedFieldTypeOperation(
+                TypeDescriptor::getTypeDescriptor<T>(),
+                TypeDescriptor::getTypeDescriptor<U>(),
+                fieldName);
+        }
+
+        return *it;
+    }
+
+    template<typename T> requires ComponentType<T>
     ComponentProxy<T>::ComponentProxy(std::uint64_t owner_, ObjectHandle<T> component_, SceneSetup const *sceneSetup_)
         : owner(owner_), component(component_), sceneSetup(sceneSetup_) {
 
@@ -34,29 +52,25 @@ namespace cppengine {
 
     template<typename T> requires ComponentType<T>
     template<typename U>
+    FieldHandle<U> ComponentProxy<T>::get(std::string_view fieldName) const {
+        static_assert(std::same_as<U, std::remove_cvref_t<U>>, "ComponentProxy::get expects an unqualified field type");
+
+        return findField<U>(fieldName).template get<U>(&(*component));
+    }
+
+    template<typename T> requires ComponentType<T>
+    template<typename U>
     void ComponentProxy<T>::set(std::string_view fieldName, U &&value) const {
         using value_type = std::remove_cvref_t<U>;
         constexpr bool needs_string = !std::same_as<value_type, std::string> && std::is_convertible_v<U, std::string_view>;
         using lookup_type = std::conditional_t<needs_string, std::string, value_type>;
 
-        auto fieldList = TypeDescriptor::getTypeDescriptor<T>()->getFields();
-        auto it = std::ranges::find_if(fieldList, [&fieldName](auto const &descriptor) {
-            return fieldName == descriptor.getName() && TypeDescriptor::getTypeDescriptor<lookup_type>() == descriptor.getTypeDescriptor();
-        });
+        FieldDescriptor const &field = findField<lookup_type>(fieldName);
 
-        if (it != fieldList.end()) {
-            if constexpr (needs_string) {
-                std::string stringValue(std::string_view{value});
-                it->set(&(*component), &stringValue);
-            } else {
-                it->set(&(*component), &value);
-            }
-
+        if constexpr (needs_string) {
+            field.set(&(*component), std::string(std::string_view{value}));
         } else {
-            throw MismatchedFieldTypeOperation(
-                TypeDescriptor::getTypeDescriptor<T>(),
-                TypeDescriptor::getTypeDescriptor<lookup_type>(),
-                fieldName);
+            field.set(&(*component), std::forward<U>(value));
         }
     }
 }

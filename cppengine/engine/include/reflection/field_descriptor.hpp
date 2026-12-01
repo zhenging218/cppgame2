@@ -8,26 +8,46 @@
 namespace cppengine {
     class TypeDescriptor;
 
+    template <typename T>
+    class FieldHandle;
+
     class FieldDescriptor {
     private:
-        using getter_type = void const *(*)(void const *);
-        using setter_type = void (*)(void *, void const *);
+        template <typename T>
+        friend struct FieldDescriptorCreator;
+
+        using reference_getter = void const *(*)(void const *);
+        using value_getter = void (*)(void const *, void *);
+        using lvalue_setter = void(*)(void *, void const *);
+        using rvalue_setter = void(*)(void *, void *);
 
         char const *name;
         TypeDescriptor const *owner;
         TypeDescriptor const *descriptor;
-        getter_type getter;
-        setter_type setter;
+
+        reference_getter referenceGetter;
+        value_getter valueGetter;
+        lvalue_setter lvalueSetter;
+        rvalue_setter rvalueSetter;
 
     public:
-        FieldDescriptor(char const *name_,TypeDescriptor const * owner_, TypeDescriptor const *descriptor_, getter_type getter_, setter_type setter_);
-        char const *getName() const;
-        TypeDescriptor const *getOwner() const;
-        TypeDescriptor const *getTypeDescriptor() const;
+        FieldDescriptor(char const *name_,TypeDescriptor const * owner_, TypeDescriptor const *descriptor_,
+            reference_getter reference_getter_, value_getter value_getter_,
+            lvalue_setter lvalueSetter_, rvalue_setter rvalueSetter_);
 
-        void const * get(void const *src) const;
+        [[nodiscard]] char const *getName() const;
+        [[nodiscard]] TypeDescriptor const *getOwner() const;
+        [[nodiscard]] TypeDescriptor const *getTypeDescriptor() const;
 
-        void set(void *dest, void const *src) const;
+        template <typename T>
+        FieldHandle<T> get(void const *src) const;
+
+        template <typename T>
+        void set(void *dest, T &&value) const;
+
+#ifdef CPPENGINE_TEST
+        bool returnsReference() const;
+#endif
     };
 }
 

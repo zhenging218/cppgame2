@@ -10,6 +10,9 @@ namespace cppengine {
     class Scene;
     class SceneSetup;
 
+    template <typename T>
+    class FieldValue;
+
     template <typename T> requires ComponentType<T>
     class ComponentProxy;
 
@@ -44,9 +47,15 @@ namespace cppengine {
         ObjectHandle<T> component;
         SceneSetup const *sceneSetup;
 
+        template <typename U>
+        static FieldDescriptor const &findField(std::string_view fieldName);
+
         ComponentProxy(std::uint64_t owner_, ObjectHandle<T> component_, SceneSetup const * sceneSetup_);
     public:
         [[nodiscard]] GameObjectProxy getGameObject() const;
+
+        template <typename U>
+        FieldHandle<U> get(std::string_view fieldName) const;
 
         template <typename U>
         void set(std::string_view fieldName, U &&value) const;
