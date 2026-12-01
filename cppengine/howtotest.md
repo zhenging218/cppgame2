@@ -2,17 +2,21 @@
 
 All engine test suites live under `cppengine/test/`. Each suite is its own executable, has its own CMake option, and is registered with CTest one Catch2 test case at a time.
 
+To add the integration module itself (not its tests), see [`integrating.md`](integrating.md).
+
 ```
-cppengine/test/
-  CMakeLists.txt            ← adds shared pieces + each enabled suite
+cppengine/
   howtotest.md              ← this file
-  catch2/                   ← Catch2 v3 (amalgamated) + extras/Catch.cmake (catch_discover_tests)
-  include/test.hpp          ← common test header (includes Catch2)
-  support/                  ← shared test support targets
-    CMakeLists.txt
-    src/platform_stubs.cpp  ← stand-ins for the platform integration hooks
-  engine/                   ← core engine tests (cppengine_test)
-  rapidjson_integration/    ← rapidjson integration tests (rapidjson_integration_test)
+  integrating.md            ← adding integration modules
+  test/
+    CMakeLists.txt            ← adds shared pieces + each enabled suite
+    catch2/                   ← Catch2 v3 (amalgamated) + extras/Catch.cmake (catch_discover_tests)
+    include/test.hpp          ← common test header (includes Catch2)
+    support/                  ← shared test support targets
+      CMakeLists.txt
+      src/platform_stubs.cpp  ← stand-ins for the platform integration hooks
+    engine/                   ← core engine tests (cppengine_test)
+    rapidjson_integration/    ← rapidjson integration tests (rapidjson_integration_test)
 ```
 
 ---
@@ -26,7 +30,7 @@ cppengine/test/
 | `CPPENGINE_BUILD_RUNTIME` | ON | Builds every integration, the combined `cppengine` library and the game. Turn it OFF for test-only builds. |
 | `CPPENGINE_BUILD_TESTS` | ON | Core engine suite (`test/engine`). Links the engine only. |
 | `CPPENGINE_BUILD_RAPIDJSON_TESTS` | OFF | rapidjson integration suite (`test/rapidjson_integration`). Builds the rapidjson integration even when the runtime is OFF. |
-| `CPPENGINE_BUILD_TEST_STUBS` | ON | Tests link the stubs in `support/`. OFF links the real platform integration (GLFW/GLAD) instead. |
+| `CPPENGINE_BUILD_TEST_STUBS` | ON | Tests link the stubs in `test/support/`. OFF links the real platform integration (GLFW/GLAD) instead. |
 
 ### Command line (from the repository root)
 
@@ -183,8 +187,8 @@ Because `engine` is an OBJECT library, every engine `.cpp` is linked into each t
 
 ### How the existing platform stubs are wired
 
-- `support/src/platform_stubs.cpp` defines the three platform hooks, each returning `nullptr`.
-- `support/CMakeLists.txt` builds it as the OBJECT library `${ENGINE_TEST_PLATFORM_STUBS_TARGET}` (`engine_test_platform_stubs`), but only when `CPPENGINE_BUILD_TEST_STUBS` is ON.
+- `test/support/src/platform_stubs.cpp` defines the three platform hooks, each returning `nullptr`.
+- `test/support/CMakeLists.txt` builds it as the OBJECT library `${ENGINE_TEST_PLATFORM_STUBS_TARGET}` (`engine_test_platform_stubs`), but only when `CPPENGINE_BUILD_TEST_STUBS` is ON.
 - `cppengine/CMakeLists.txt` chooses what tests link:
 
   ```cmake
@@ -203,7 +207,7 @@ Because `engine` is an OBJECT library, every engine `.cpp` is linked into each t
 
 When a new integration adds hooks that **engine code calls**, give it a matching stub/real switch:
 
-1. **Write the stubs** in `support/src/<area>_stubs.cpp`, e.g. `support/src/audio_stubs.cpp`. Keep the definitions minimal: return `nullptr` or a trivial fake. If a test needs behaviour, write a small fake context class in the same file instead of `nullptr`.
+1. **Write the stubs** in `test/support/src/<area>_stubs.cpp`, e.g. `test/support/src/audio_stubs.cpp`. Keep the definitions minimal: return `nullptr` or a trivial fake. If a test needs behaviour, write a small fake context class in the same file instead of `nullptr`.
 
    ```cpp
    #include "engine.hpp"
@@ -229,7 +233,7 @@ When a new integration adds hooks that **engine code calls**, give it a matching
 
    Use the shared `CPPENGINE_BUILD_TEST_STUBS` switch unless you need to mix stubbed and real integrations in one build. If you do, add a dedicated option such as `CPPENGINE_BUILD_TEST_AUDIO_STUBS`.
 
-3. **Build the stub target** in `support/CMakeLists.txt`, inside `if(CPPENGINE_BUILD_TEST_STUBS)`:
+3. **Build the stub target** in `test/support/CMakeLists.txt`, inside `if(CPPENGINE_BUILD_TEST_STUBS)`:
 
    ```cmake
    add_library(${ENGINE_TEST_AUDIO_STUBS_TARGET} OBJECT
