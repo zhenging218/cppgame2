@@ -161,6 +161,7 @@ Checklist:
 - [ ] It links a provider for **every** engine hook that the engine's objects reference: `${ENGINE_TEST_PLATFORM_TARGET}` today, plus any new hook targets from section 4. Otherwise it fails to link.
 - [ ] It uses a unique `TEST_PREFIX` so suites can be told apart and filtered with `ctest -R`.
 - [ ] Update the options table at the top of this file.
+- [ ] The integration under test keeps its own headers, precompiled header and third-party dependencies **PRIVATE** (see `rapidjson_integration/CMakeLists.txt`). Only `${ENGINE_TARGET}` is PUBLIC. Linking an integration must never expose its third-party headers: tests and other modules talk to it only through the engine API.
 
 ---
 
