@@ -57,7 +57,11 @@ if(CPPENGINE_BUILD_RUNTIME)
     endif()
 
     add_library(${PROJECT_NAME} STATIC)
-    target_link_libraries(${PROJECT_NAME} ${ENGINE_TARGET} ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
+    # engine API is the only public surface; integrations are linked in (their objects become
+    # part of this library) but expose nothing to consumers beyond link-only dependencies
+    target_link_libraries(${PROJECT_NAME}
+        PUBLIC ${ENGINE_TARGET}
+        PRIVATE ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
     add_dependencies(${PROJECT_NAME} ${ENGINE_TARGET} ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
     set_property(GLOBAL PROPERTY CPP_GAME_ENGINE_LIB ${PROJECT_NAME})
     set_property(GLOBAL PROPERTY CPP_GAME_ASSET_FOLDER_NAME assets)
