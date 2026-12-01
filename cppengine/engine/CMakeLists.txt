@@ -90,7 +90,3 @@ target_include_directories(${ENGINE_TARGET} PUBLIC ${ENGINE_INC_DIR})
 target_precompile_headers(${ENGINE_TARGET} PUBLIC ${ENGINE_INC_DIR}/engine.hpp)
 
 set_property(GLOBAL PROPERTY ENGINE_LINKED 1)
-
-if(CPPENGINE_BUILD_TESTS)
-	add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/test)
-endif()

@@ -36,15 +36,7 @@ if(CPPENGINE_BUILD_RAPIDJSON_TESTS AND NOT ENGINE_JSON_INTEGRATION_RAPIDJSON)
     message(FATAL_ERROR "CPPENGINE_BUILD_RAPIDJSON_TESTS requires ENGINE_JSON_INTEGRATION_RAPIDJSON")
 endif()
 
-# ─── shared test support (Catch2, common header, optional platform stubs) ────
-# added before the modules so each module's own test/ folder can use it
-if(CPPENGINE_ANY_TESTS)
-    enable_testing()
-    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/test/catch2")
-    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/test/support")
-endif()
-
-# ─── core engine (no third-party integrations; adds engine/test) ─────────────
+# ─── core engine (no third-party integrations) ───────────────────────────────
 add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/engine/")
 
 get_property(ENGINE_LINKED GLOBAL PROPERTY ENGINE_LINKED)
@@ -81,6 +73,12 @@ else()
     endif()
 endif()
 
-if(CPPENGINE_ANY_TESTS AND NOT TARGET ${ENGINE_TEST_PLATFORM_TARGET})
+if(CPPENGINE_ANY_TESTS AND NOT CPPENGINE_BUILD_TEST_STUBS AND NOT TARGET ${ENGINE_TEST_PLATFORM_TARGET})
     message(FATAL_ERROR "CPPENGINE_BUILD_TEST_STUBS is OFF but no platform integration (${ENGINE_TEST_PLATFORM_TARGET}) is available for the tests; enable ENGINE_INTEGRATION_GLFW_GLAD or turn the stubs back on")
+endif()
+
+# ─── tests (all under test/; each suite toggled by its own option) ───────────
+if(CPPENGINE_ANY_TESTS)
+    enable_testing()
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/test")
 endif()
