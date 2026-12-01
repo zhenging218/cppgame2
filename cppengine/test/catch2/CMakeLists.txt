@@ -12,3 +12,9 @@ target_include_directories(catch2 PUBLIC ${CATCH_2_INC_DIR})
 
 set_property(GLOBAL PROPERTY TEST_SUITE_NAME catch2)
 set_property(GLOBAL PROPERTY TEST_SUITE_LINKED 1)
+
+
+# catch_discover_tests(): registers every Catch2 test case as its own CTest test,
+# so ctest (and CLion's CTest runner) reports each test case individually.
+# Catch.cmake / CatchAddTests.cmake are taken unmodified from Catch2 v3.16.1 extras/.
+include(${CMAKE_CURRENT_SOURCE_DIR}/extras/Catch.cmake)

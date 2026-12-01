@@ -18,4 +18,5 @@ target_link_libraries(${ENGINE_TEST_TARGET_NAME} PRIVATE
     ${ENGINE_TARGET}
     ${ENGINE_TEST_PLATFORM_TARGET}
     ${ENGINE_TEST_SUPPORT_TARGET})
-add_test(NAME ${ENGINE_TEST_TARGET_NAME} COMMAND ${ENGINE_TEST_TARGET_NAME})
+# one CTest test per Catch2 test case
+catch_discover_tests(${ENGINE_TEST_TARGET_NAME} TEST_PREFIX "engine: ")
