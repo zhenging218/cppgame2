@@ -44,10 +44,16 @@ add_library(${ENGINE_PLATFORM_INTEGRATION_TARGET} OBJECT
 	${INTEGRATION_SRC_DIR}/glfw_input.cpp
 )
 
-target_include_directories(${ENGINE_PLATFORM_INTEGRATION_TARGET} PUBLIC ${INTEGRATION_INC_DIR})
-target_precompile_headers(${ENGINE_PLATFORM_INTEGRATION_TARGET} PUBLIC ${INTEGRATION_INC_DIR}/gg_integration.hpp)
+# Integration headers, the precompiled header and GLAD/GLFW headers are implementation details:
+# keep them PRIVATE so nothing that links this integration sees them. Consumers only use the
+# engine API (Window/Input/Renderer), which comes through ${ENGINE_TARGET}. GLAD/GLFW are still
+# linked into the final executable: PRIVATE dependencies of an OBJECT library propagate as link-only.
+target_include_directories(${ENGINE_PLATFORM_INTEGRATION_TARGET} PRIVATE ${INTEGRATION_INC_DIR})
+target_precompile_headers(${ENGINE_PLATFORM_INTEGRATION_TARGET} PRIVATE ${INTEGRATION_INC_DIR}/gg_integration.hpp)
 
-target_link_libraries(${ENGINE_PLATFORM_INTEGRATION_TARGET} PUBLIC ${GLAD_LIB_NAME} glfw ${ENGINE_TARGET})
+target_link_libraries(${ENGINE_PLATFORM_INTEGRATION_TARGET}
+	PUBLIC ${ENGINE_TARGET}
+	PRIVATE ${GLAD_LIB_NAME} glfw)
 add_dependencies(${ENGINE_PLATFORM_INTEGRATION_TARGET} ${GLAD_LIB_NAME} glfw ${ENGINE_TARGET})
 
 set_property(GLOBAL PROPERTY ENGINE_PLATFORM_INTEGRATION_LINKED 1)
