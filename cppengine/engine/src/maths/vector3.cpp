@@ -7,9 +7,13 @@ namespace cppengine {
     namespace {
         constexpr float epsilon = std::numeric_limits<float>::epsilon();
         constexpr float pi = std::numbers::pi;
+        constexpr float two_pi = 2 * pi;
+        constexpr float half_pi = pi / 2;
     }
 
     Vector3::Vector3(Quaternion const &rotation) {
+
+        // todo: debug assert that magnitude(rotation) is 1, if not this conversion will be wrong
 
         float sinr_cosp = 2 * (rotation.w * rotation.i + rotation.j * rotation.k);
         float cosr_cosp = 1 - 2 * (rotation.i * rotation.i + rotation.j * rotation.j);
@@ -19,10 +23,21 @@ namespace cppengine {
         float siny_cosp = 2 * (rotation.w * rotation.k + rotation.i * rotation.j);
         float cosy_cosp = 1 - 2 * (rotation.j * rotation.j + rotation.k * rotation.k);
 
+        float abs_sinp = std::abs(sinp);
+
         // roll, pitch, yaw
-        x = std::atan2(sinr_cosp, cosr_cosp);
-        y = std::abs(sinp) >= 1.f ? std::copysignf(pi, sinp) : std::asin(sinp);
-        z = std::atan2(siny_cosp, cosy_cosp);
+
+        if (abs_sinp < 1.f) {
+            x = std::atan2(sinr_cosp, cosr_cosp);
+            y = std::asin(sinp);
+            z = std::atan2(siny_cosp, cosy_cosp);
+        } else {
+            // gimbal locked, need to set x = 0 and z = +-2 * atan2(i, w) to unlock it
+            // z is +2 if sinp < 1, -2 if sinp >= 1
+            x = 0.f;
+            y = std::copysignf(half_pi, sinp);
+            z = std::remainder((sinp >= 1.f ? -2.f : 2.f) * std::atan2(rotation.i, rotation.w), two_pi);
+        }
     }
 
     Vector3& Vector3::operator+=(Vector3 const& other) {

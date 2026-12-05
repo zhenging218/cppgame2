@@ -158,7 +158,7 @@ namespace cppengine {
         return Matrix3x3 {
             m.m00, m.m10, m.m20,
             m.m01, m.m11, m.m21,
-            m.m12, m.m12, m.m22
+            m.m02, m.m12, m.m22
         };
     }
 }
