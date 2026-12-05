@@ -259,7 +259,7 @@ namespace cppengine {
 
     Matrix4x4 inverse(Matrix4x4 const &m) {
         float det = determinant(m);
-        // todo: add debug assert on det > 0
+        // todo: add debug assert on det != 0
         float inv = 1.0f/ det;
 
         // Cofactor matrix (each entry is the signed 3x3 minor)

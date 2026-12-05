@@ -13,7 +13,7 @@ namespace cppengine {
 
     Vector3::Vector3(Quaternion const &rotation) {
 
-        // todo: debug assert that magnitude(rotation) is 1, if not this conversion will be wrong
+        // todo: debug assert that magnitude(rotation) == 1, if not this conversion will be wrong
 
         float sinr_cosp = 2 * (rotation.w * rotation.i + rotation.j * rotation.k);
         float cosr_cosp = 1 - 2 * (rotation.i * rotation.i + rotation.j * rotation.j);

@@ -25,7 +25,7 @@ namespace {
         }},
     { BOX2D_PRIMITIVE_NAME,  [](const ObjectHandle<ModelContext>& context) {
         Box2D box2d;
-        return context->loadModel(TRIANGLE_PRIMITIVE_NAME, box2d.vertices, box2d.getIndices(), box2d.getVertexCount(), box2d.getIndexCount());
+        return context->loadModel(BOX2D_PRIMITIVE_NAME, box2d.vertices, box2d.getIndices(), box2d.getVertexCount(), box2d.getIndexCount());
     }}
     };
 
