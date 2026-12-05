@@ -33,6 +33,7 @@ namespace cppengine {
 		template <typename U, std::size_t PageSize>
 		friend class ObjectAllocator;
 
+		T *object;
 		ReferenceCounter* counter;
 
 		static void cleanupHandle(ReferenceCounter *counter) {
@@ -53,21 +54,22 @@ namespace cppengine {
 		static bool equals(WeakHandle const& lhs, ObjectHandle<U> const& rhs);
 
 	public:
-		WeakHandle() : counter(EmptyReferenceCounter::getEmptyReferenceCounter()) {
+		WeakHandle() : object(nullptr), counter(EmptyReferenceCounter::getEmptyReferenceCounter()) {
 			counter->weakAcquire();
 		}
 
-		WeakHandle(ObjectHandle<T> const& other) : counter(other.counter) {
+		WeakHandle(ObjectHandle<T> const& other) : object(other.object), counter(other.counter) {
 			counter->weakAcquire();
 		}
 
 		WeakHandle(std::nullptr_t) : WeakHandle() {}
 
-		WeakHandle(WeakHandle const& other) : counter(other.counter) {
+		WeakHandle(WeakHandle const& other) : object(other.object), counter(other.counter) {
 			counter->weakAcquire();
 		}
 
 		WeakHandle(WeakHandle&& other) noexcept : WeakHandle() {
+			std::swap(object, other.object);
 			std::swap(counter, other.counter);
 		}
 
@@ -77,6 +79,7 @@ namespace cppengine {
 
 				cleanupHandle(counter);
 
+				object = other.object;
 				counter = other.counter;
 			}
 
@@ -84,6 +87,7 @@ namespace cppengine {
 		}
 
 		WeakHandle& operator=(WeakHandle&& other) noexcept {
+			std::swap(object, other.object);
 			std::swap(counter, other.counter);
 			return *this;
 		}
@@ -93,7 +97,7 @@ namespace cppengine {
 		}
 
 		template<typename U> requires ConvertibleWeakHandles<T, U>
-		WeakHandle(WeakHandle<U> const& other) : counter(other.counter) {
+		WeakHandle(WeakHandle<U> const& other) : object(other.object), counter(other.counter) {
 			counter->weakAcquire();
 		}
 
@@ -102,19 +106,20 @@ namespace cppengine {
 			if (counter != other.counter) {
 				other.counter->weakAcquire();
 				cleanupHandle(counter);
+				object = other.object;
 				counter = other.counter;
 			}
 			return *this;
 		}
 
 		template<typename U> requires ConvertibleWeakHandles<T, U>
-		WeakHandle(ObjectHandle<U> const& other) : counter(other.counter) {
+		WeakHandle(ObjectHandle<U> const& other) : object(other.object), counter(other.counter) {
 			counter->weakAcquire();
 		}
 
 		ObjectHandle<T> lock() const {
 			if (counter->getCount() > 0) {
-				return ObjectHandle<T>(counter);
+				return ObjectHandle<T>(object, counter);
 			}
 			return nullptr;
 		}
@@ -132,7 +137,7 @@ namespace cppengine {
 			return equals(lhs, rhs);
 		}
 
-		ReferenceCounter const& getReferenceCounter() const {
+		[[nodiscard]] ReferenceCounter const& getReferenceCounter() const {
 			return *counter;
 		}
 	};

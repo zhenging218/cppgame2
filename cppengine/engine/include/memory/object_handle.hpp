@@ -77,10 +77,6 @@ namespace cppengine {
             counter->acquire();
         }
 
-        ObjectHandle(ReferenceCounter* counter_) : counter(counter_), object(reinterpret_cast<T*>(counter_->getData())) {
-            counter->acquire();
-        }
-
         ObjectHandle(T* object_, ReferenceCounter* counter_) : counter(counter_), object(object_) {
             counter->acquire();
         }
