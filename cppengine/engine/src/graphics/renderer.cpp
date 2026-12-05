@@ -25,7 +25,7 @@ namespace {
         }},
     { BOX2D_PRIMITIVE_NAME,  [](const ObjectHandle<ModelContext>& context) {
         Box2D box2d;
-        return context->loadModel(TRIANGLE_PRIMITIVE_NAME, box2d.vertices, box2d.getIndices(), box2d.getVertexCount(), box2d.getIndexCount());
+        return context->loadModel(BOX2D_PRIMITIVE_NAME, box2d.vertices, box2d.getIndices(), box2d.getVertexCount(), box2d.getIndexCount());
     }}
     };
 
@@ -64,6 +64,7 @@ namespace {
         auto rotation = transform.getRotation();
         auto scale_ = transform.getScale();
 
+        // todo: debug assert on zoom != 0
         auto zoom = (scale_.x + scale_.y) / 2;
 
         float halfWidth  = (viewport.width  / 2.0f) / zoom;
@@ -120,6 +121,10 @@ namespace {
                     if (auto loader = primitiveLoaders.find(r->getModelName()); loader != primitiveLoaders.end()) {
                         loader->second(modelContext);
                         model = modelContext->getModel(r->getModelName());
+
+                        if (model == nullptr) {
+                            continue;
+                        }
                     }
                     else {
                         continue;

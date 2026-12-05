@@ -3,6 +3,6 @@
 namespace cppengine {
 
     std::string_view TrianglePrimitive::getModelName() const {
-        return "TRIANGLE";
+        return TRIANGLE_PRIMITIVE_NAME;
     }
 }

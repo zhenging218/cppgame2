@@ -8,9 +8,9 @@ namespace cppengine {
         Triangle triangle;
         Box2D box2D;
         models = {
-            {"TRIANGLE", ObjectHandle(new GladModelHandle(
+            {TRIANGLE_PRIMITIVE_NAME, ObjectHandle(new GladModelHandle(
                 triangle.vertices, triangle.getVertexCount(), Triangle::indices, Triangle::index_count)) },
-            {"BOX2D", ObjectHandle(new GladModelHandle(
+            {BOX2D_PRIMITIVE_NAME, ObjectHandle(new GladModelHandle(
                 box2D.vertices, box2D.getVertexCount(), Box2D::indices, Box2D::index_count)) }
         };
     }

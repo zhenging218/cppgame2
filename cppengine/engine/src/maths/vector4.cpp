@@ -80,6 +80,7 @@ namespace cppengine {
     }
 
     Vector4 normalise(Vector4 const& v) {
+        // todo: add debug assert on magnitude(v) > 0
         return Vector4{ v } /= magnitude(v);
     }
 }
