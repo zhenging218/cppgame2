@@ -18,6 +18,7 @@ set(ENGINE_ASSET_INTEGRATION_TARGET assets)
 set(ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET introspection)
 set(ENGINE_TEST_SUPPORT_TARGET engine_test_support)
 set(ENGINE_TEST_PLATFORM_STUBS_TARGET engine_test_platform_stubs)
+set(ENGINE_ASSETS_FOLDER_NAME assets)
 
 # what test executables link to satisfy the platform hooks (Window/Input/Renderer::createContext):
 # the test stubs, or the real platform integration
@@ -64,7 +65,7 @@ if(CPPENGINE_BUILD_RUNTIME)
         PRIVATE ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
     add_dependencies(${PROJECT_NAME} ${ENGINE_TARGET} ${ENGINE_PLATFORM_INTEGRATION_TARGET} ${ENGINE_JSON_INTROSPECTION_INTEGRATION_TARGET})
     set_property(GLOBAL PROPERTY CPP_GAME_ENGINE_LIB ${PROJECT_NAME})
-    set_property(GLOBAL PROPERTY CPP_GAME_ASSET_FOLDER_NAME assets)
+    set_property(GLOBAL PROPERTY CPP_GAME_ASSETS_FOLDER_NAME ${ENGINE_ASSETS_FOLDER_NAME})
 else()
     message(STATUS "CPPENGINE_BUILD_RUNTIME is OFF: skipping the platform integration and the combined engine library")
 
