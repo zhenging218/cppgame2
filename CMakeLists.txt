@@ -6,6 +6,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 enable_testing()
 
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
+include(deploy_game_assets)
+
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/cppengine)
 
 get_property(ENGINE_LIB GLOBAL PROPERTY CPP_GAME_ENGINE_LIB)
@@ -27,10 +30,10 @@ get_property(CPP_GAME_ASSET_PHYS_LOCATION GLOBAL PROPERTY CPP_GAME_ASSET_PHYS_LO
 add_executable(${CMAKE_PROJECT_NAME} $<TARGET_OBJECTS:${CPP_GAME_TARGET_NAME}>)
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE ${CPP_GAME_TARGET_NAME})
 
-add_custom_target(copy_assets ALL
-        COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+deploy_game_assets(
+        ${CMAKE_PROJECT_NAME}
         "${CPP_GAME_ASSET_PHYS_LOCATION}"
-        "$<TARGET_FILE_DIR:${CMAKE_PROJECT_NAME}>/${CPP_GAME_ASSET_FOLDER_NAME}"
-        COMMENT "Updating assets")
-add_dependencies(${CMAKE_PROJECT_NAME} copy_assets)
+        "${CPP_GAME_ASSET_FOLDER_NAME}"
+        AFTER  ${ENGINE_LIB}
+        BEFORE ${CPP_GAME_TARGET_NAME})
 endif()
