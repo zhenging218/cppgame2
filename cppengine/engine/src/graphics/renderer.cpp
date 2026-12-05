@@ -64,6 +64,7 @@ namespace {
         auto rotation = transform.getRotation();
         auto scale_ = transform.getScale();
 
+        // todo: debug assert on zoom != 0
         auto zoom = (scale_.x + scale_.y) / 2;
 
         float halfWidth  = (viewport.width  / 2.0f) / zoom;

@@ -104,7 +104,7 @@ namespace cppengine {
     }
 
     Quaternion normalise(Quaternion const &q) {
-        // todo: add debug assert on magnitude(v) > 0
+        // todo: add debug assert on magnitude(q) > 0
 
         float m = magnitudeImpl(q.i, q.j, q.k, q.w);
 
