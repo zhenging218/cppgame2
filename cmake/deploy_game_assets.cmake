@@ -16,8 +16,8 @@ function(deploy_game_assets TARGET SOURCE_DIR FOLDER_NAME)
                 -DSOURCE_DIR=${SOURCE_DIR}
                 -DDESTINATION=$<TARGET_FILE_DIR:${TARGET}>/${FOLDER_NAME}
                 -P ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/link_assets.cmake
-                COMMENT "Linking game assets"
-                VERBATIM
+            COMMENT "Linking game assets"
+            VERBATIM
         )
     elseif(DEPLOY_MODE STREQUAL "BUNDLE")
         message(FATAL_ERROR "asset deploying mode BUNDLE not yet supported")
