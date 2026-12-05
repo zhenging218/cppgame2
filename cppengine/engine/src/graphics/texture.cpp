@@ -1,12 +1,8 @@
 #include "engine.hpp"
 
 namespace cppengine {
-    std::uint64_t Texture::getId() const {
-        return id;
-    }
-
-    std::string const &Texture::getName() const {
-        return "";
+    std::string_view Texture::getName() const {
+        return name;
     }
 
     std::uint64_t Texture::getWidth() const {

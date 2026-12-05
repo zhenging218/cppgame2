@@ -8,18 +8,17 @@
 namespace cppengine {
     class Texture {
     private:
-        std::uint64_t id;
+        std::string name;
 
     public:
-        constexpr inline Texture() : id(0) {}
-        constexpr inline explicit Texture(std::uint64_t id_) : id(id_) {};
+        constexpr Texture() = default;
+        constexpr explicit Texture(std::string_view name_) : name(name_) {};
         Texture(Texture const &) = default;
         Texture &operator=(Texture const&other) = default;
 
-        std::uint64_t getId() const;
-        std::string const &getName() const;
-        std::uint64_t getWidth() const;
-        std::uint64_t getHeight() const;
+        [[nodiscard]] std::string_view getName() const;
+        [[nodiscard]] std::uint64_t getWidth() const;
+        [[nodiscard]] std::uint64_t getHeight() const;
 
         ENABLE_REFLECTION();
     };
@@ -28,7 +27,7 @@ namespace cppengine {
 DECL_TYPE_DESCRIPTOR(cppengine::Texture);
 
 DECL_TYPE_MEMBERS(cppengine::Texture)
-    DECL_TYPE_MEMBER_FIELD(id)
+    DECL_TYPE_MEMBER_FIELD(name)
 END_DECL_TYPE_MEMBERS();
 
 #endif

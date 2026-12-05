@@ -120,6 +120,10 @@ namespace {
                     if (auto loader = primitiveLoaders.find(r->getModelName()); loader != primitiveLoaders.end()) {
                         loader->second(modelContext);
                         model = modelContext->getModel(r->getModelName());
+
+                        if (model == nullptr) {
+                            continue;
+                        }
                     }
                     else {
                         continue;

@@ -6,7 +6,7 @@
 
 namespace cppengine {
     constexpr char TRIANGLE_PRIMITIVE_NAME[] = "TRIANGLE";
-    constexpr char BOX2D_PRIMITIVE_NAME[] = "TRIANGLE";
+    constexpr char BOX2D_PRIMITIVE_NAME[] = "BOX2D";
 
     enum ModelID : std::uint64_t {
         NO_MODEL = 0,
