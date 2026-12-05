@@ -32,7 +32,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE ${CPP_GAME_TARGET_NAME})
 
 deploy_game_assets(
         ${CMAKE_PROJECT_NAME}
-        "${CPP_GAME_ASSETS_PHYS_LOCATION}"
+        "${CPP_GAME_ASSET_PHYS_LOCATION}"
         "${CPP_GAME_ASSET_FOLDER_NAME}"
         AFTER  ${ENGINE_LIB}
         BEFORE ${CPP_GAME_TARGET_NAME})
