@@ -152,7 +152,7 @@ namespace cppengine {
         counter.weakAcquire();
     }
 
-    void MemoryControlBlock::weakRelease() {
+    inline void MemoryControlBlock::weakRelease() {
         counter.weakRelease();
     }
 
