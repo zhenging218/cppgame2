@@ -79,7 +79,7 @@ namespace cppengine {
     throw std::logic_error("loadLevel(std::string_view levelName) isn't implemented");
   }
 
-  void SceneManager::loadLevel(std::size_t levelId) {
+  void SceneManager::loadLevel(std::uint64_t levelId) {
     // todo: load level from scene registry by level id
     //       then advance state if state == STARTUP or UPDATE
 

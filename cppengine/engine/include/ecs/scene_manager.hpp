@@ -43,7 +43,7 @@ namespace cppengine {
     void loadLevel(Args &&...args);
 
     void loadLevel(std::string_view levelName);
-    void loadLevel(std::size_t levelId);
+    void loadLevel(std::uint64_t levelId);
 
     [[nodiscard]] SceneState getState() const;
 
