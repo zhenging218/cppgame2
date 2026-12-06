@@ -54,10 +54,10 @@ namespace cppengine {
         WeakHandle(WeakHandle const &other);
         WeakHandle(WeakHandle &&other) noexcept;
 
-        template <typename U>
+        template <typename U> requires ConvertibleHandles<T, U>
         WeakHandle(WeakHandle<U> const &other);
 
-        template <typename U>
+        template <typename U> requires ConvertibleHandles<T, U>
         WeakHandle(WeakHandle<U> && other) noexcept;
 
         WeakHandle &operator=(WeakHandle const &other);
@@ -65,10 +65,10 @@ namespace cppengine {
 
         WeakHandle &operator=(std::nullptr_t) noexcept;
 
-        template <typename U>
+        template <typename U> requires ConvertibleHandles<T, U>
         WeakHandle &operator=(WeakHandle<U> const &other);
 
-        template <typename U>
+        template <typename U> requires ConvertibleHandles<T, U>
         WeakHandle &operator=(WeakHandle<U> &&other) noexcept;
 
         ObjectHandle<T> lock() const;

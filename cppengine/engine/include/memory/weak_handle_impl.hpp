@@ -44,14 +44,14 @@ namespace cppengine {
     }
 
     template<typename T>
-    template<typename U>
+    template<typename U> requires ConvertibleHandles<T, U>
     WeakHandle<T>::WeakHandle(WeakHandle<U> const &other)
         : object(other.object), controlBlock(other.controlBlock) {
         ControlBlockHelper::weakAcquire(controlBlock);
     }
 
     template<typename T>
-    template<typename U>
+    template<typename U> requires ConvertibleHandles<T, U>
     WeakHandle<T>::WeakHandle(WeakHandle<U> &&other) noexcept
         : object(std::exchange(other.object, nullptr)),
           controlBlock(std::exchange(other.controlBlock, ControlBlockHelper::makeEmptyControlBlock())) {
@@ -81,14 +81,14 @@ namespace cppengine {
     }
 
     template<typename T>
-    template<typename U>
+    template<typename U> requires ConvertibleHandles<T, U>
     WeakHandle<T> & WeakHandle<T>::operator=(WeakHandle<U> const &other) {
         operator=(WeakHandle(other));
         return *this;
     }
 
     template<typename T>
-    template<typename U>
+    template<typename U> requires ConvertibleHandles<T, U>
     WeakHandle<T> & WeakHandle<T>::operator=(WeakHandle<U> &&other) noexcept {
         *this = WeakHandle(std::move(other));
         return *this;
