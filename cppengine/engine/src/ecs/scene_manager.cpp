@@ -72,6 +72,16 @@ namespace cppengine {
     ++state;
   }
 
+  void SceneManager::loadLevel(std::string_view levelName) {
+    // todo: load level from scene registry by level name
+    //       then advance state if state == STARTUP or UPDATE
+  }
+
+  void SceneManager::loadLevel(std::size_t levelId) {
+    // todo: load level from scene registry by level id
+    //       then advance state if state == STARTUP or UPDATE
+  }
+
   SceneManager::SceneManager()
   : cycleGenerator(createHandle<FromOneCycleGenerator>()),
     idGenerator(createHandle<FromOneIdGenerator>()),
@@ -95,7 +105,7 @@ namespace cppengine {
     //       once that is done, initialise should bring state to load
     //       so that the first level will be loaded when load() is called
 
-    // state = SceneState::LOAD;
+    // call loadLevel using the indicated first level in the scene registry
   }
 
   void SceneManager::shutdown() {
@@ -113,6 +123,8 @@ namespace cppengine {
         break;
     }
 
+    nextScene = nullptr;
     scene = nullptr;
+    state = SceneState::STARTUP;
   }
 }

@@ -14,7 +14,10 @@ namespace cppengine {
   template<typename T, typename... Args> requires SceneSetupType<T>
   void SceneManager::loadLevel(Args &&... args) {
     nextScene = createHandle<T>(std::forward<Args>(args)...);
-    ++state;
+
+    if (state == SceneState::STARTUP || state == SceneState::UPDATE) {
+      ++state;
+    }
   }
 }
 
