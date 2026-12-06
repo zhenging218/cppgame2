@@ -91,10 +91,28 @@ namespace cppengine {
   }
 
   void SceneManager::initialise() {
+    // todo: load the registered entry level from the scene registry
+    //       once that is done, initialise should bring state to load
+    //       so that the first level will be loaded when load() is called
 
+    // state = SceneState::LOAD;
   }
 
   void SceneManager::shutdown() {
+    switch (state) {
+      case SceneState::STARTUP:
+      case SceneState::UNLOAD:
+      case SceneState::LOAD:
+        break;
+      case SceneState::INIT:
+      case SceneState::UPDATE:
+      case SceneState::TEARDOWN:
+        if (scene != nullptr) {
+          scene->dispose();
+        }
+        break;
+    }
 
+    scene = nullptr;
   }
 }
