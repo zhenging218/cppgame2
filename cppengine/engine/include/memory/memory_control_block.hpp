@@ -4,6 +4,7 @@
 #include "memory_deallocator.hpp"
 
 namespace cppengine {
+
     struct MemoryControlBlock {
     private:
         using deallocator_type = MemoryDeallocator;

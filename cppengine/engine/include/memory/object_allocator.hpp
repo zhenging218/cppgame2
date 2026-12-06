@@ -104,7 +104,7 @@ namespace cppengine {
     */
 
     struct MemoryBlockInfo {
-        MemoryControlBlock referenceCounter;
+        MemoryControlBlock HandleCounter;
         MemoryBlockInfo *next;
     };
 
@@ -182,7 +182,7 @@ namespace cppengine {
             switch (phase) {
                 case DeallocationPhase::DESTROY:
                     target->~object_type();
-                    block->referenceCounter.active = false;
+                    block->HandleCounter.active = false;
                     break;
                 case DeallocationPhase::RELEASE:
                     block->next = instance->freeList;
@@ -200,7 +200,7 @@ namespace cppengine {
             auto block = page->blocks;
 
             for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                if (block->referenceCounter.active) {
+                if (block->HandleCounter.active) {
                     reinterpret_cast<object_pointer_type>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_HEADER_SIZE + BLOCK_PADDING)->~object_type();
                 }
                 auto next = reinterpret_cast<MemoryBlockInfo *>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_SIZE);
@@ -233,7 +233,7 @@ namespace cppengine {
             auto block = page->blocks;
 
             for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                new (block) MemoryBlockInfo{ .referenceCounter = MemoryControlBlock(MemoryDeallocator{ .context = this, .deallocator = &deallocatePolymorphicObject}), .next = nullptr };
+                new (block) MemoryBlockInfo{ .HandleCounter = MemoryControlBlock(MemoryDeallocator{ .context = this, .deallocator = &deallocatePolymorphicObject}), .next = nullptr };
 
                 if (i + 1 < TOTAL_BLOCK_COUNT) {
                     auto next = reinterpret_cast<MemoryBlockInfo*>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_SIZE);
@@ -275,8 +275,8 @@ namespace cppengine {
 
             auto result = freeList;
             auto object = new (reinterpret_cast<object_pointer_type>(reinterpret_cast<byte_pointer_type>(result) + BLOCK_HEADER_SIZE + BLOCK_PADDING)) object_type(std::forward<Args>(args)...);
-            auto handle = ObjectHandle(object, &result->referenceCounter);
-            result->referenceCounter.active = true;
+            auto handle = ObjectHandle(object, &result->HandleCounter);
+            result->HandleCounter.active = true;
 
             freeList = freeList->next;
             ++allocated;
@@ -305,7 +305,7 @@ namespace cppengine {
                 auto block = reinterpret_cast<byte_pointer_type>(page) + PAGE_HEADER_SIZE + PAGE_PADDING;
 
                 for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                    if (reinterpret_cast<MemoryBlockInfo*>(block)->referenceCounter.active) {
+                    if (reinterpret_cast<MemoryBlockInfo*>(block)->HandleCounter.active) {
                         auto object = reinterpret_cast<object_pointer_type>(block + BLOCK_HEADER_SIZE + BLOCK_PADDING);
                         std::invoke(visitor, *object);
                     }

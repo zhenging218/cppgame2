@@ -4,7 +4,7 @@
 #include "memory/memory_control_block.hpp"
 
 namespace cppengine {
-    class ReferenceCounter {
+    class HandleCounter {
     private:
 
     protected:
@@ -13,7 +13,7 @@ namespace cppengine {
         using count_manipulator_type = void(*)(std::size_t&);
 
     public:
-        ReferenceCounter();
+        HandleCounter();
 
         virtual void acquire() = 0;
         virtual void  release() = 0;
@@ -21,23 +21,23 @@ namespace cppengine {
         virtual void weakAcquire() = 0;
         virtual void weakRelease() = 0;
 
-        virtual ~ReferenceCounter();
+        virtual ~HandleCounter();
 
         virtual void* getData() const = 0;
         virtual std::size_t getCount() const = 0;
         virtual std::size_t getWeakCount() const = 0;
         virtual deallocator_type getDeallocator() const = 0;
 
-        static void destroyReferenceCounter(ReferenceCounter *counter);
+        static void destroyHandleCounter(HandleCounter *counter);
     };
 
-    class EmptyReferenceCounter : public ReferenceCounter {
+    class EmptyHandleCounter : public HandleCounter {
     private:
         std::size_t count;
         std::size_t weakCount;
 
     public:
-        EmptyReferenceCounter();
+        EmptyHandleCounter();
 
         void acquire() override;
         void release() override;
@@ -49,11 +49,11 @@ namespace cppengine {
         std::size_t getWeakCount() const override;
         deallocator_type getDeallocator() const override;
 
-        static EmptyReferenceCounter *getEmptyReferenceCounter();
+        static EmptyHandleCounter *getEmptyHandleCounter();
     };
 
     template<typename T>
-    class ImmediateReferenceCounter : public ReferenceCounter {
+    class ImmediateHandleCounter : public HandleCounter {
     private:
         T* data;
         std::size_t count;
@@ -67,14 +67,14 @@ namespace cppengine {
         }
 
     public:
-        ImmediateReferenceCounter(T* data_, deallocator_type deallocator_)
+        ImmediateHandleCounter(T* data_, deallocator_type deallocator_)
             : data(data_), count(0), weakCount(0), deallocator(deallocator_)
         {
 
         }
 
-        ImmediateReferenceCounter(T* data_) :
-            ImmediateReferenceCounter(data_, deallocator_type{ .context = nullptr, .deallocator = &defaultDeallocator})
+        ImmediateHandleCounter(T* data_) :
+            ImmediateHandleCounter(data_, deallocator_type{ .context = nullptr, .deallocator = &defaultDeallocator})
         {
 
         }
@@ -113,12 +113,12 @@ namespace cppengine {
     };
 
     template <typename T>
-    class TypeReferenceCounter : public ReferenceCounter {
+    class TypeHandleCounter : public HandleCounter {
     private:
         T* data;
         MemoryControlBlock* counter;
     public:
-        TypeReferenceCounter(T* data_, MemoryControlBlock*counter_)
+        TypeHandleCounter(T* data_, MemoryControlBlock*counter_)
             : data(data_), counter(counter_) {}
 
         void acquire() override {
@@ -155,7 +155,7 @@ namespace cppengine {
     };
 
     template <typename T>
-    class UnownedTypeReference : public ReferenceCounter {
+    class UnownedTypeReference : public HandleCounter {
     private:
         T *data;
         std::size_t count;

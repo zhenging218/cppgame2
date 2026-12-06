@@ -4,7 +4,7 @@
 #include <type_traits>
 
 #include "object_allocator.hpp"
-#include "reference_counter.hpp"
+#include "handle_counter.hpp"
 
 namespace cppengine {
     template <typename T, typename U>
@@ -43,7 +43,7 @@ namespace cppengine {
         using deallocator_type = MemoryDeallocator;
         using count_getter_type = std::size_t&(*)(void*);
 
-        ReferenceCounter *counter;
+        HandleCounter *counter;
         T* object;
 
         template <typename U>
@@ -52,7 +52,7 @@ namespace cppengine {
         template <typename U>
         static bool equals(ObjectHandle const& lhs, WeakHandle<U> const& rhs);
 
-        static void cleanupHandle(ReferenceCounter *counter) {
+        static void cleanupHandle(HandleCounter *counter) {
 
             counter->release();
             if (counter->getCount() <= 0) {
@@ -64,31 +64,31 @@ namespace cppengine {
 
                 if (counter->getWeakCount() <= 0) {
                     deallocator(data, DeallocationPhase::RELEASE);
-                    ReferenceCounter::destroyReferenceCounter(counter);
+                    HandleCounter::destroyHandleCounter(counter);
                 }
             }
         }
 
     public:
-        explicit ObjectHandle(T *object_) : ObjectHandle(object_, new ImmediateReferenceCounter<T>(object_)) {}
+        explicit ObjectHandle(T *object_) : ObjectHandle(object_, new ImmediateHandleCounter<T>(object_)) {}
 
         ObjectHandle(T* object_, MemoryControlBlock* counter_)
-            : counter(new TypeReferenceCounter<T>(object_, counter_)), object(object_) {
+            : counter(new TypeHandleCounter<T>(object_, counter_)), object(object_) {
             counter->acquire();
         }
 
-        ObjectHandle(T* object_, ReferenceCounter* counter_) : counter(counter_), object(object_) {
+        ObjectHandle(T* object_, HandleCounter* counter_) : counter(counter_), object(object_) {
             counter->acquire();
         }
 
         template <typename U> requires (std::is_base_of_v<T, U> && !std::is_same_v<T, U>)
-        ObjectHandle(U *object_) : ObjectHandle(object_, new ImmediateReferenceCounter<U>(object_)) {}
+        ObjectHandle(U *object_) : ObjectHandle(object_, new ImmediateHandleCounter<U>(object_)) {}
 
-        ObjectHandle(T* object_, deallocator_type deallocator) : object(object_), counter(new ImmediateReferenceCounter<T>(object_, deallocator)) {
+        ObjectHandle(T* object_, deallocator_type deallocator) : object(object_), counter(new ImmediateHandleCounter<T>(object_, deallocator)) {
             counter->acquire();
         }
 
-        ObjectHandle() : counter(EmptyReferenceCounter::getEmptyReferenceCounter()), object(nullptr) {
+        ObjectHandle() : counter(EmptyHandleCounter::getEmptyHandleCounter()), object(nullptr) {
             counter->acquire();
         }
 
@@ -132,7 +132,7 @@ namespace cppengine {
 
         ObjectHandle& operator=(std::nullptr_t) {
             if (counter->getData() != nullptr) {
-                auto new_counter = EmptyReferenceCounter::getEmptyReferenceCounter();
+                auto new_counter = EmptyHandleCounter::getEmptyHandleCounter();
                 new_counter->acquire();
 
                 cleanupHandle(counter);
@@ -162,7 +162,7 @@ namespace cppengine {
 
         template<typename U> requires ConvertibleObjectHandles<T, U>
         ObjectHandle& operator=(ObjectHandle<U> const& other) {
-            if (&other.getReferenceCounter() != counter) {
+            if (&other.getHandleCounter() != counter) {
                 other.counter->acquire();
                 cleanupHandle(counter);
 
@@ -223,7 +223,7 @@ namespace cppengine {
             return ObjectHandle<U>(reinterpret_cast<U*>(src.object), src.counter);
         }
 
-        ReferenceCounter const& getReferenceCounter() const {
+        HandleCounter const& getHandleCounter() const {
             return *counter;
         }
 

@@ -54,8 +54,8 @@ SCENARIO("object handles work for non polymorphic types") {
                 REQUIRE(objectHandle->x == 42);
             }
             AND_THEN("the object handle's reference count is correct") {
-                REQUIRE(objectHandle.getReferenceCounter().getCount() == 1);
-                REQUIRE(objectHandle.getReferenceCounter().getWeakCount() == 0);
+                REQUIRE(objectHandle.getHandleCounter().getCount() == 1);
+                REQUIRE(objectHandle.getHandleCounter().getWeakCount() == 0);
             }
             AND_GIVEN("a copied handle") {
                 auto objectHandle2 = objectHandle;
@@ -73,16 +73,16 @@ SCENARIO("object handles work for non polymorphic types") {
                     REQUIRE(objectHandle == objectHandle2);
                 }
                 AND_THEN("the reference count is incremented") {
-                    REQUIRE(objectHandle.getReferenceCounter().getCount() == 2);
-                    REQUIRE(objectHandle.getReferenceCounter().getWeakCount() == 0);
-                    REQUIRE(objectHandle2.getReferenceCounter().getCount() == 2);
-                    REQUIRE(objectHandle2.getReferenceCounter().getWeakCount() == 0);
+                    REQUIRE(objectHandle.getHandleCounter().getCount() == 2);
+                    REQUIRE(objectHandle.getHandleCounter().getWeakCount() == 0);
+                    REQUIRE(objectHandle2.getHandleCounter().getCount() == 2);
+                    REQUIRE(objectHandle2.getHandleCounter().getWeakCount() == 0);
                 }
             }
             AND_WHEN("the copied handle is destroyed") {
                 THEN("the reference count is decremented") {
-                    REQUIRE(objectHandle.getReferenceCounter().getCount() == 1);
-                    REQUIRE(objectHandle.getReferenceCounter().getWeakCount() == 0);
+                    REQUIRE(objectHandle.getHandleCounter().getCount() == 1);
+                    REQUIRE(objectHandle.getHandleCounter().getWeakCount() == 0);
                 }
                 AND_THEN("the first handle is still valid") {
                     REQUIRE(objectHandle->x == 42);
@@ -136,8 +136,8 @@ SCENARIO("object handles work for non polymorphic types") {
 
 SCENARIO("reference counters for nullptr should use a single global instance") {
     GIVEN("two reference counter pointers returned by the global empty reference counter getter") {
-        auto const *counter = EmptyReferenceCounter::getEmptyReferenceCounter();
-        auto const *counter2 = EmptyReferenceCounter::getEmptyReferenceCounter();
+        auto const *counter = EmptyHandleCounter::getEmptyHandleCounter();
+        auto const *counter2 = EmptyHandleCounter::getEmptyHandleCounter();
 
         THEN("both counters point to the same object") {
             REQUIRE(counter == counter2);
@@ -153,8 +153,8 @@ SCENARIO("object handles should support nullptr") {
             REQUIRE(defaultHandle == nullptr);
         }
         AND_THEN("the handle does not count references") {
-            REQUIRE(defaultHandle.getReferenceCounter().getCount() == 0);
-            REQUIRE(defaultHandle.getReferenceCounter().getWeakCount() == 0);
+            REQUIRE(defaultHandle.getHandleCounter().getCount() == 0);
+            REQUIRE(defaultHandle.getHandleCounter().getWeakCount() == 0);
         }
         AND_GIVEN("another default constructed object handle") {
             auto defaultHandle2 = ObjectHandle<TestObject>();
@@ -163,25 +163,25 @@ SCENARIO("object handles should support nullptr") {
                 REQUIRE(defaultHandle == defaultHandle2);
             }
             AND_THEN("the reference counters do no increment") {
-                REQUIRE(defaultHandle.getReferenceCounter().getCount() == 0);
-                REQUIRE(defaultHandle.getReferenceCounter().getWeakCount() == 0);
-                REQUIRE(defaultHandle2.getReferenceCounter().getCount() == 0);
-                REQUIRE(defaultHandle2.getReferenceCounter().getWeakCount() == 0);
+                REQUIRE(defaultHandle.getHandleCounter().getCount() == 0);
+                REQUIRE(defaultHandle.getHandleCounter().getWeakCount() == 0);
+                REQUIRE(defaultHandle2.getHandleCounter().getCount() == 0);
+                REQUIRE(defaultHandle2.getHandleCounter().getWeakCount() == 0);
             }
             AND_GIVEN("the reference counters of both handles") {
-                const auto &defaultReferenceCounter = defaultHandle.getReferenceCounter();
-                const auto &defaultReferenceCounter2 = defaultHandle2.getReferenceCounter();
+                const auto &defaultHandleCounter = defaultHandle.getHandleCounter();
+                const auto &defaultHandleCounter2 = defaultHandle2.getHandleCounter();
 
                 THEN("both reference counters point to the global empty reference counter") {
-                    REQUIRE(&defaultReferenceCounter == EmptyReferenceCounter::getEmptyReferenceCounter());
-                    REQUIRE(&defaultReferenceCounter2 == EmptyReferenceCounter::getEmptyReferenceCounter());
+                    REQUIRE(&defaultHandleCounter == EmptyHandleCounter::getEmptyHandleCounter());
+                    REQUIRE(&defaultHandleCounter2 == EmptyHandleCounter::getEmptyHandleCounter());
                 }
             }
         }
         AND_WHEN("the second handle is out of scope") {
             THEN("the reference counter do not decrement") {
-                REQUIRE(defaultHandle.getReferenceCounter().getCount() == 0);
-                REQUIRE(defaultHandle.getReferenceCounter().getWeakCount() == 0);
+                REQUIRE(defaultHandle.getHandleCounter().getCount() == 0);
+                REQUIRE(defaultHandle.getHandleCounter().getWeakCount() == 0);
             }
         }
     }
@@ -198,10 +198,10 @@ SCENARIO("weak handles work for non polymorphic types") {
                 REQUIRE(objectHandle == weakHandle);
             }
             AND_THEN("the strong count is not incremented") {
-                REQUIRE(objectHandle.getReferenceCounter().getCount() == 1);
+                REQUIRE(objectHandle.getHandleCounter().getCount() == 1);
             }
             AND_THEN("the weak count is incremented") {
-                REQUIRE(objectHandle.getReferenceCounter().getWeakCount() == 1);
+                REQUIRE(objectHandle.getHandleCounter().getWeakCount() == 1);
             }
             AND_WHEN("the weak handle is locked") {
                 auto objectHandle2 = weakHandle.lock();
@@ -211,24 +211,24 @@ SCENARIO("weak handles work for non polymorphic types") {
                     REQUIRE(objectHandle2->x == 43);
                 }
                 AND_THEN("the reference count is updated accordingly") {
-                    REQUIRE(objectHandle.getReferenceCounter().getCount() == 2);
-                    REQUIRE(objectHandle.getReferenceCounter().getWeakCount() == 1);
+                    REQUIRE(objectHandle.getHandleCounter().getCount() == 2);
+                    REQUIRE(objectHandle.getHandleCounter().getWeakCount() == 1);
 
-                    REQUIRE(weakHandle.getReferenceCounter().getCount() == 2);
-                    REQUIRE(weakHandle.getReferenceCounter().getWeakCount() == 1);
+                    REQUIRE(weakHandle.getHandleCounter().getCount() == 2);
+                    REQUIRE(weakHandle.getHandleCounter().getWeakCount() == 1);
                 }
             }
             AND_WHEN("the object handle acquired from lock is out of scope") {
                 THEN("the reference count is updated again accordingly") {
-                    REQUIRE(objectHandle.getReferenceCounter().getCount() == 1);
-                    REQUIRE(objectHandle.getReferenceCounter().getWeakCount() == 1);
+                    REQUIRE(objectHandle.getHandleCounter().getCount() == 1);
+                    REQUIRE(objectHandle.getHandleCounter().getWeakCount() == 1);
                 }
             }
         }
         AND_WHEN("the weak handle is out of scope") {
             THEN("the reference count is updated accordingly") {
-                REQUIRE(objectHandle.getReferenceCounter().getCount() == 1);
-                REQUIRE(objectHandle.getReferenceCounter().getWeakCount() == 0);
+                REQUIRE(objectHandle.getHandleCounter().getCount() == 1);
+                REQUIRE(objectHandle.getHandleCounter().getWeakCount() == 0);
             }
         }
     }
@@ -242,8 +242,8 @@ SCENARIO("weak handles work for non polymorphic types") {
             }
 
             THEN("the weak handle's counter continues the track correctly") {
-                REQUIRE(weakHandle.getReferenceCounter().getCount() == 0);
-                REQUIRE(weakHandle.getReferenceCounter().getWeakCount() == 1);
+                REQUIRE(weakHandle.getHandleCounter().getCount() == 0);
+                REQUIRE(weakHandle.getHandleCounter().getWeakCount() == 1);
             }
             AND_THEN("the weak handle can be locked and return an empty handle") {
                 ObjectHandle<TestObject> objectHandle;

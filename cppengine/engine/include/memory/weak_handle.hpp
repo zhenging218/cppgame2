@@ -34,14 +34,14 @@ namespace cppengine {
 		friend class ObjectAllocator;
 
 		T *object;
-		ReferenceCounter* counter;
+		HandleCounter* counter;
 
-		static void cleanupHandle(ReferenceCounter *counter) {
+		static void cleanupHandle(HandleCounter *counter) {
 			counter->weakRelease();
 			auto deallocator = counter->getDeallocator();
 			if (counter->getCount() <= 0 && counter->getWeakCount() <= 0) {
 				deallocator(counter->getData(), DeallocationPhase::RELEASE);
-				ReferenceCounter::destroyReferenceCounter(counter);
+				HandleCounter::destroyHandleCounter(counter);
 			}
 		}
 
@@ -54,7 +54,7 @@ namespace cppengine {
 		static bool equals(WeakHandle const& lhs, ObjectHandle<U> const& rhs);
 
 	public:
-		WeakHandle() : object(nullptr), counter(EmptyReferenceCounter::getEmptyReferenceCounter()) {
+		WeakHandle() : object(nullptr), counter(EmptyHandleCounter::getEmptyHandleCounter()) {
 			counter->weakAcquire();
 		}
 
@@ -137,7 +137,7 @@ namespace cppengine {
 			return equals(lhs, rhs);
 		}
 
-		[[nodiscard]] ReferenceCounter const& getReferenceCounter() const {
+		[[nodiscard]] HandleCounter const& getHandleCounter() const {
 			return *counter;
 		}
 	};
