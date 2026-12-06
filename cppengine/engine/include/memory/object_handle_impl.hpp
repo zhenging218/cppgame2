@@ -10,7 +10,7 @@
 namespace cppengine {
     template<typename T>
     ObjectHandle<T>::ObjectHandle(T *object_, ControlBlock const &controlBlock_)
-        : object(object_), controlBlock(object_ != nullptr ? controlBlock_ : EmptyControlBlock{}) {
+        : object(object_), controlBlock(object_ != nullptr ? controlBlock_ : ControlBlockHelper::makeEmptyControlBlock()) {
         ControlBlockHelper::acquire(controlBlock);
     }
 
@@ -29,7 +29,7 @@ namespace cppengine {
     template<typename T>
     ObjectHandle<T>::ObjectHandle(ObjectHandle &&other) noexcept
         : object(std::exchange(other.object, nullptr)),
-          controlBlock(std::exchange(other.controlBlock, EmptyControlBlock{})) {
+          controlBlock(std::exchange(other.controlBlock, ControlBlockHelper::makeEmptyControlBlock())) {
     }
 
     template<typename T>
@@ -43,7 +43,7 @@ namespace cppengine {
     template<typename U> requires ConvertibleHandles<T, U>
     ObjectHandle<T>::ObjectHandle(ObjectHandle<U> &&other) noexcept
     : object(std::exchange(other.object, nullptr)),
-      controlBlock(std::exchange(other.controlBlock, EmptyControlBlock{})) {
+      controlBlock(std::exchange(other.controlBlock, ControlBlockHelper::makeEmptyControlBlock())) {
     }
 
     template<typename T>
@@ -61,8 +61,12 @@ namespace cppengine {
 
     template<typename T>
     ObjectHandle<T> & ObjectHandle<T>::operator=(ObjectHandle &&other) noexcept {
-        std::swap(object, other.object);
-        std::swap(controlBlock, other.controlBlock);
+        auto prev = std::exchange(controlBlock,
+            std::exchange(
+                other.controlBlock,
+                ControlBlockHelper::makeEmptyControlBlock()));
+        object = std::exchange(other.object, nullptr);
+        ControlBlockHelper::release(prev);
         return *this;
     }
 
@@ -122,17 +126,17 @@ namespace cppengine {
         return ObjectHandle(object, ControlBlockHelper::makeHeapControlBlock(object));
     }
 
-    template<typename T, typename U>
+    template<typename U, typename T>
     ObjectHandle<U> static_handle_cast(ObjectHandle<T> const &other) {
         return ObjectHandle<U>(static_cast<U *>(other.object), other.controlBlock);
     }
 
-    template<typename T, typename U>
+    template<typename U, typename T>
     ObjectHandle<U> const_handle_cast(ObjectHandle<T> const &other) {
         return ObjectHandle<U>(const_cast<U *>(other.object), other.controlBlock);
     }
 
-    template<typename T, typename U>
+    template<typename U, typename T>
     ObjectHandle<U> dynamic_handle_cast(ObjectHandle<T> const &other) {
         return ObjectHandle<U>(dynamic_cast<U *>(other.object), other.controlBlock);
     }

@@ -9,10 +9,10 @@
 namespace cppengine {
 
     struct EmptyControlBlock {
-
+        friend bool operator==(EmptyControlBlock const &lhs, EmptyControlBlock const &rhs);
     };
 
-    bool operator==(EmptyControlBlock const &lhs, EmptyControlBlock const &rhs);
+    inline bool operator==(EmptyControlBlock const &lhs, EmptyControlBlock const &rhs) = default;
 
     struct HeapControlBlock {
         ReferenceCounter counter;

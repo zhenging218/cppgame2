@@ -7,7 +7,28 @@
 namespace cppengine {
 
     template <typename T>
+    class ObjectHandle;
+
+    template <typename T>
     class WeakHandle;
+
+    template <typename T, typename ... Args>
+    ObjectHandle<T> createHandle(Args && ...args);
+
+    template <typename U, typename T>
+    ObjectHandle<U> static_handle_cast(ObjectHandle<T> const &other);
+
+    template <typename U, typename T>
+    ObjectHandle<U> const_handle_cast(ObjectHandle<T> const &other);
+
+    template <typename U, typename T>
+    ObjectHandle<U> dynamic_handle_cast(ObjectHandle<T> const &other);
+
+    template <typename T, typename U> requires ComparableHandles<T, U>
+    bool operator==(ObjectHandle<T> const &lhs, ObjectHandle<U> const &rhs);
+
+    template <typename T>
+    bool operator==(ObjectHandle<T> const &lhs, std::nullptr_t);
 
     template <typename T>
     class ObjectHandle {
@@ -25,19 +46,20 @@ namespace cppengine {
         template <typename U, typename ... Args>
         friend ObjectHandle<U> createHandle(Args &&... args);
 
-        template <typename U>
-        friend ObjectHandle<U> static_handle_cast(ObjectHandle const &other);
+        template <typename V, typename U>
+        friend ObjectHandle<V> static_handle_cast(ObjectHandle<U> const &other);
+
+        template <typename V, typename U>
+        friend ObjectHandle<V> const_handle_cast(ObjectHandle<U> const &other);
+
+        template <typename V, typename U>
+        friend ObjectHandle<V> dynamic_handle_cast(ObjectHandle<U> const &other);
+
+        template <typename U, typename V> requires ComparableHandles<U, V>
+        friend bool operator==(ObjectHandle<U> const &lhs, ObjectHandle<V> const &rhs);
 
         template <typename U>
-        friend ObjectHandle<U> const_handle_cast(ObjectHandle const &other);
-
-        template <typename U>
-        friend ObjectHandle<U> dynamic_handle_cast(ObjectHandle const &other);
-
-        template <typename U>
-        friend bool operator==(ObjectHandle const &lhs, ObjectHandle<U> const &rhs);
-
-        friend bool operator==(ObjectHandle const &lhs, std::nullptr_t);
+        friend bool operator==(ObjectHandle<U> const &lhs, std::nullptr_t);
 
         T *object;
         ControlBlock controlBlock;
@@ -81,25 +103,6 @@ namespace cppengine {
 
         ~ObjectHandle();
     };
-
-    template <typename T, typename ... Args>
-    ObjectHandle<T> createHandle(Args && ...args);
-
-
-    template <typename T, typename U>
-    ObjectHandle<U> static_handle_cast(ObjectHandle<T> const &other);
-
-    template <typename T, typename U>
-    ObjectHandle<U> const_handle_cast(ObjectHandle<T> const &other);
-
-    template <typename T, typename U>
-    ObjectHandle<U> dynamic_handle_cast(ObjectHandle<T> const &other);
-
-    template <typename T, typename U> requires ComparableHandles<T, U>
-    bool operator==(ObjectHandle<T> const &lhs, ObjectHandle<U> const &rhs);
-
-    template <typename T>
-    bool operator==(ObjectHandle<T> const &lhs, std::nullptr_t);
 
 }
 

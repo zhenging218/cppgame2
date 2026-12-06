@@ -9,6 +9,18 @@ namespace cppengine {
     class ObjectHandle;
 
     template <typename T>
+    class WeakHandle;
+
+    template <typename T, typename U> requires ComparableHandles<T, U>
+    bool operator==(WeakHandle<T> const &lhs, WeakHandle<U> const &rhs);
+
+    template <typename T, typename U> requires ComparableHandles<T, U>
+    bool operator==(WeakHandle<T> const &lhs, ObjectHandle<U> const &rhs);
+
+    template <typename T>
+    bool operator==(WeakHandle<T> const &lhs, std::nullptr_t);
+
+    template <typename T>
     class WeakHandle {
     private:
         template <typename U>
@@ -20,13 +32,17 @@ namespace cppengine {
         T *object;
         ControlBlock controlBlock;
 
-        template <typename U>
-        friend bool operator==(WeakHandle const &lhs, WeakHandle<U> const &rhs);
+        template <typename U, typename V> requires ComparableHandles<U, V>
+        friend bool operator==(WeakHandle<U> const &lhs, WeakHandle<V> const &rhs);
+
+        template <typename U, typename V> requires ComparableHandles<U, V>
+        friend bool operator==(WeakHandle<U> const &lhs, ObjectHandle<V> const &rhs);
 
         template <typename U>
-        friend bool operator==(WeakHandle const &lhs, ObjectHandle<U> const &rhs);
+        friend bool operator==(WeakHandle<U> const &lhs, std::nullptr_t);
 
-        friend bool operator==(WeakHandle const &lhs, std::nullptr_t);
+        template <typename U>
+        static ControlBlock const &getControlBlock(ObjectHandle<U> const &other);
 
     public:
         WeakHandle();
@@ -62,15 +78,6 @@ namespace cppengine {
         [[nodiscard]] ReferenceCounter::value_type getWeakCount() const;
 
     };
-
-    template <typename T, typename U> requires ComparableHandles<T, U>
-    bool operator==(WeakHandle<T> const &lhs, WeakHandle<U> const &rhs);
-
-    template <typename T, typename U> requires ComparableHandles<T, U>
-    bool operator==(WeakHandle<T> const &lhs, ObjectHandle<U> const &rhs);
-
-    template <typename T>
-    bool operator==(WeakHandle<T> const &lhs, std::nullptr_t);
 
 }
 

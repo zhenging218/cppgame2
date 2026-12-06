@@ -10,6 +10,12 @@
 
 namespace cppengine {
     template<typename T>
+    template<typename U>
+    ControlBlock const & WeakHandle<T>::getControlBlock(ObjectHandle<U> const &other) {
+        return other.controlBlock;
+    }
+
+    template<typename T>
     WeakHandle<T>::WeakHandle() : object(nullptr), controlBlock() {
 
     }
@@ -35,7 +41,7 @@ namespace cppengine {
     template<typename T>
     WeakHandle<T>::WeakHandle(WeakHandle &&other) noexcept
         : object(std::exchange(other.object, nullptr)),
-          controlBlock(std::exchange(other.controlBlock, EmptyControlBlock{})) {
+          controlBlock(std::exchange(other.controlBlock, ControlBlockHelper::makeEmptyControlBlock())) {
     }
 
     template<typename T>
@@ -49,7 +55,7 @@ namespace cppengine {
     template<typename U>
     WeakHandle<T>::WeakHandle(WeakHandle<U> &&other) noexcept
         : object(std::exchange(other.object, nullptr)),
-          controlBlock(std::exchange(other.controlBlock, EmptyControlBlock{})) {
+          controlBlock(std::exchange(other.controlBlock, ControlBlockHelper::makeEmptyControlBlock())) {
     }
 
     template<typename T>
@@ -60,8 +66,12 @@ namespace cppengine {
 
     template<typename T>
     WeakHandle<T> & WeakHandle<T>::operator=(WeakHandle &&other) noexcept {
-        std::swap(object, other.object);
-        std::swap(controlBlock, other.controlBlock);
+        auto prev = std::exchange(
+            controlBlock,
+            std::exchange(other.controlBlock,
+                ControlBlockHelper::makeEmptyControlBlock()));
+        object = std::exchange(other.object, nullptr);
+        ControlBlockHelper::weakRelease(prev);
         return *this;
     }
 
@@ -116,7 +126,7 @@ namespace cppengine {
 
     template<typename T, typename U> requires ComparableHandles<T, U>
     bool operator==(WeakHandle<T> const &lhs, ObjectHandle<U> const &rhs) {
-        return lhs.controlBlock == rhs.controlBlock;
+        return lhs.controlBlock == WeakHandle<T>::getControlBlock(rhs);
     }
 
     template<typename T>

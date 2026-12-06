@@ -43,10 +43,6 @@ namespace {
 }
 
 namespace cppengine {
-	bool operator==(EmptyControlBlock const &lhs, EmptyControlBlock const &rhs) {
-		return &lhs == &rhs;
-	}
-
 	MemoryControlBlock::MemoryControlBlock(MemoryDeallocator deallocator_)
 		: active(false), counter(), deallocator(deallocator_) {}
 
@@ -103,19 +99,31 @@ namespace cppengine {
 	}
 
 	ReferenceCounter::value_type ControlBlockHelper::getCount(ControlBlock const &c) {
-		return getReferenceCounter(c)->getAcquireCount();
+		const auto counter = getReferenceCounter(c);
+		if (counter == nullptr) {
+			return 0;
+		}
+		return counter->getAcquireCount();
 	}
 
 	ReferenceCounter::value_type ControlBlockHelper::getWeakCount(ControlBlock const &c) {
-		return getReferenceCounter(c)->getWeakAcquireCount();
+		const auto counter = getReferenceCounter(c);
+		if (counter == nullptr) {
+			return 0;
+		}
+		return counter->getWeakAcquireCount();
 	}
 
 	void ControlBlockHelper::acquire(ControlBlock &c) {
-		getReferenceCounter(c)->acquire();
+		if (auto counter = getReferenceCounter(c); counter != nullptr) {
+			counter->acquire();
+		}
 	}
 
 	void ControlBlockHelper::weakAcquire(ControlBlock &c) {
-		getReferenceCounter(c)->weakAcquire();
+		if (auto counter = getReferenceCounter(c); counter != nullptr) {
+			counter->weakAcquire();
+		}
 	}
 
 	void ControlBlockHelper::release(ControlBlock &c) {
