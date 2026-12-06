@@ -99,19 +99,17 @@ namespace cppengine {
 	}
 
 	ReferenceCounter::value_type ControlBlockHelper::getCount(ControlBlock const &c) {
-		const auto counter = getReferenceCounter(c);
-		if (counter == nullptr) {
+		if (isEmptyBlock(c)) {
 			return 0;
 		}
-		return counter->getAcquireCount();
+		return getReferenceCounter(c)->getAcquireCount();
 	}
 
 	ReferenceCounter::value_type ControlBlockHelper::getWeakCount(ControlBlock const &c) {
-		const auto counter = getReferenceCounter(c);
-		if (counter == nullptr) {
+		if (isEmptyBlock(c)) {
 			return 0;
 		}
-		return counter->getWeakAcquireCount();
+		return getReferenceCounter(c)->getWeakAcquireCount();
 	}
 
 	void ControlBlockHelper::acquire(ControlBlock &c) {
@@ -127,8 +125,8 @@ namespace cppengine {
 	}
 
 	void ControlBlockHelper::release(ControlBlock &c) {
-		auto counter = getReferenceCounter(c);
-		if (counter != nullptr) {
+		if (!isEmptyBlock(c)) {
+			auto counter = getReferenceCounter(c);
 			counter->release();
 
 			if (counter->getAcquireCount() <= 0) {
@@ -144,8 +142,8 @@ namespace cppengine {
 	}
 
 	void ControlBlockHelper::weakRelease(ControlBlock &c) {
-		auto counter = getReferenceCounter(c);
-		if (counter != nullptr) {
+		if (!isEmptyBlock(c)) {
+			auto counter = getReferenceCounter(c);
 			counter->weakRelease();
 			if (counter->getAcquireCount() <= 0 && counter->getWeakAcquireCount() <= 0) {
 				std::visit(ReleasingVisitor{}, c);
