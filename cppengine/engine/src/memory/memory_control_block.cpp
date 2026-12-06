@@ -113,14 +113,14 @@ namespace cppengine {
 	}
 
 	void ControlBlockHelper::acquire(ControlBlock &c) {
-		if (auto counter = getReferenceCounter(c); counter != nullptr) {
-			counter->acquire();
+		if (!isEmptyBlock(c)) {
+			getReferenceCounter(c)->acquire();
 		}
 	}
 
 	void ControlBlockHelper::weakAcquire(ControlBlock &c) {
-		if (auto counter = getReferenceCounter(c); counter != nullptr) {
-			counter->weakAcquire();
+		if (!isEmptyBlock(c)) {
+			getReferenceCounter(c)->weakAcquire();
 		}
 	}
 
