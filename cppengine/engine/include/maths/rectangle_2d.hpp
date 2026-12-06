@@ -1,6 +1,8 @@
 #ifndef RECTANGLE_2D_HPP
 #define RECTANGLE_2D_HPP
 
+#include "reflection/type_descriptor.hpp"
+
 namespace cppengine {
     struct Rectangle2D {
         float x, y, width, height;
@@ -10,8 +12,16 @@ namespace cppengine {
             : x(x_), y(y_), width(width_), height(height_) {}
 
         friend bool operator==(Rectangle2D const &lhs, Rectangle2D const &rhs);
-        friend std::ostream &operator<<(std::ostream os, Rectangle2D const &r2d);
     };
 }
+
+DECL_TYPE_DESCRIPTOR(cppengine::Rectangle2D);
+
+DECL_TYPE_MEMBERS(cppengine::Rectangle2D)
+    DECL_TYPE_MEMBER_FIELD(x),
+    DECL_TYPE_MEMBER_FIELD(y),
+    DECL_TYPE_MEMBER_FIELD(width),
+    DECL_TYPE_MEMBER_FIELD(height)
+END_DECL_TYPE_MEMBERS();
 
 #endif

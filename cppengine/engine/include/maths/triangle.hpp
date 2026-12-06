@@ -6,6 +6,8 @@
 #include "maths/vector3.hpp"
 #include "maths/math_helper.hpp"
 
+#include "reflection/type_descriptor.hpp"
+
 namespace cppengine {
     struct Triangle {
         using vertex_type = Vector3;
@@ -32,11 +34,15 @@ namespace cppengine {
         constexpr inline std::uint32_t const * getIndices() const noexcept { return indices; }
 
         constexpr inline std::uint32_t getIndexCount() const noexcept { return index_count; }
-
     };
 
     bool operator==(Triangle const& lhs, Triangle const& rhs);
-    std::ostream& operator<<(std::ostream& os, Triangle const& t);
 }
+
+DECL_TYPE_DESCRIPTOR(cppengine::Triangle);
+
+DECL_TYPE_MEMBERS(cppengine::Triangle)
+    DECL_TYPE_MEMBER_FIELD(vertices)
+END_DECL_TYPE_MEMBERS();
 
 #endif

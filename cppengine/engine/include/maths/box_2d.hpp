@@ -6,6 +6,8 @@
 #include "maths/vector3.hpp"
 #include "maths/math_helper.hpp"
 
+#include "reflection/type_descriptor.hpp"
+
 namespace cppengine {
     class Vector3;
 
@@ -40,7 +42,12 @@ namespace cppengine {
     };
 
     bool operator==(Box2D const& lhs, Box2D const& rhs);
-    std::ostream& operator<<(std::ostream& os, Box2D const& t);
 }
+
+DECL_TYPE_DESCRIPTOR(cppengine::Box2D);
+
+DECL_TYPE_MEMBERS(cppengine::Box2D)
+    DECL_TYPE_MEMBER_FIELD(vertices)
+END_DECL_TYPE_MEMBERS();
 
 #endif

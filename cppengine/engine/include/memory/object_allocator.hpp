@@ -139,6 +139,7 @@ namespace cppengine {
         static constexpr std::size_t MEMORY_ALIGN = std::max(std::initializer_list{
             alignof(void*), alignof(PageInfo), alignof(MemoryBlockInfo), alignof(object_type)
         });
+
         static constexpr std::size_t PAGE_ALIGN = std::max(
             alignof(MemoryBlockInfo), alignof(object_type));
         static constexpr std::size_t BLOCK_ALIGN = alignof(T);
@@ -164,11 +165,6 @@ namespace cppengine {
         static_assert(BLOCK_SIZE % BLOCK_TAIL_ALIGN == 0, "block strides are not correct");
         static_assert(SuggestedPageSize >= (PAGE_HEADER_SIZE + PAGE_PADDING) && TOTAL_BLOCK_COUNT >= 1, "Suggested page size is too small");
 
-        static std::size_t getMemoryPadding(void * memory) noexcept {
-            const auto address = reinterpret_cast<std::uintptr_t>(memory);
-            return (MEMORY_ALIGN - address % MEMORY_ALIGN) % MEMORY_ALIGN;
-        }
-
         std::size_t totalPages;
         std::size_t allocated;
         std::size_t available;
@@ -176,147 +172,27 @@ namespace cppengine {
         PageInfo * pages;
         MemoryBlockInfo * freeList;
 
-        static void deallocatePolymorphicObject(void *allocator, void* data, DeallocationPhase phase) {
-            auto* instance = static_cast<ObjectAllocator*>(allocator);
-            auto* block = reinterpret_cast<MemoryBlockInfo*>(static_cast<MemoryControlBlock*>(data));
-            auto target = reinterpret_cast<object_pointer_type>(
-                reinterpret_cast<byte_pointer_type>(block) + BLOCK_HEADER_SIZE + BLOCK_PADDING);
-            switch (phase) {
-                case DeallocationPhase::DESTROY:
-                    target->~object_type();
-                    block->controlBlock.active = false;
-                    break;
-                case DeallocationPhase::RELEASE:
-                    block->next = instance->freeList;
-                    instance->freeList = block;
-                    --instance->allocated;
-                    ++instance->available;
-                    break;
-                default:
-                    break;
-            }
-        }
+        static std::size_t getMemoryPadding(void * memory) noexcept;
+        static void deallocatePolymorphicObject(void *allocator, void* data, DeallocationPhase phase);
+        static void destroyPage(PageInfo* page);
 
-        static void destroyPage(PageInfo* page) {
-            auto memory = page->top;
-            auto block = page->blocks;
-
-            for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                if (block->controlBlock.active) {
-                    reinterpret_cast<object_pointer_type>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_HEADER_SIZE + BLOCK_PADDING)->~object_type();
-                }
-                auto next = reinterpret_cast<MemoryBlockInfo *>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_SIZE);
-                block->~MemoryBlockInfo();
-                block = next;
-            }
-            page->~PageInfo();
-            std::free(memory);
-        }
-
-        void createPage() {
-            void *memory = std::malloc(TOTAL_TO_ALLOCATE);
-
-            if (memory == nullptr) {
-                throw std::bad_alloc();
-            }
-
-            auto memoryPadding = getMemoryPadding(memory);
-
-            auto page = reinterpret_cast<PageInfo*>(static_cast<byte_pointer_type>(memory) + memoryPadding);
-
-            if (reinterpret_cast<std::uintptr_t>(page) % MEMORY_ALIGN != 0
-                || reinterpret_cast<byte_pointer_type>(page) + SuggestedPageSize > static_cast<byte_pointer_type>(memory) + TOTAL_TO_ALLOCATE) {
-                std::free(memory);
-                throw std::bad_alloc();
-            }
-
-            new (page) PageInfo{ .top = memory, .next = nullptr, .blocks = reinterpret_cast<MemoryBlockInfo*>(reinterpret_cast<byte_pointer_type>(page) + PAGE_HEADER_SIZE + PAGE_PADDING) };
-
-            auto block = page->blocks;
-
-            for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                new (block) MemoryBlockInfo{ .controlBlock = MemoryControlBlock(MemoryDeallocator{ .context = this, .deallocator = &deallocatePolymorphicObject}), .next = nullptr };
-
-                if (i + 1 < TOTAL_BLOCK_COUNT) {
-                    auto next = reinterpret_cast<MemoryBlockInfo*>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_SIZE);
-                    block->next = next;
-                    block = next;
-                }
-            }
-
-            block->next = freeList;
-            page->next = pages;
-
-            pages = page;
-            freeList = page->blocks;
-            totalPages++;
-            available += TOTAL_BLOCK_COUNT;
-        }
+        void createPage();
 
     public:
-        ObjectAllocator() : totalPages(0), allocated(0), available(0), pages(nullptr), freeList(nullptr)
-        {}
-
+        ObjectAllocator();
         ObjectAllocator(ObjectAllocator const &) = delete;
         ObjectAllocator &operator=(ObjectAllocator const &) = delete;
-
-        ~ObjectAllocator() {
-            while (pages != nullptr) {
-                auto next = pages->next;
-                auto page = pages;
-                destroyPage(page);
-                pages = next;
-            }
-        }
+        ~ObjectAllocator();
 
         template <typename ... Args>
-        ObjectHandle<object_type> createHandle(Args &&... args) {
-            if (freeList == nullptr) {
-                createPage();
-            }
+        ObjectHandle<object_type> createHandle(Args &&... args);
 
-            auto result = freeList;
-            auto object = new (reinterpret_cast<object_pointer_type>(reinterpret_cast<byte_pointer_type>(result) + BLOCK_HEADER_SIZE + BLOCK_PADDING)) object_type(std::forward<Args>(args)...);
-            auto handle = ObjectHandle<object_type>(object, &result->controlBlock);
-            result->controlBlock.active = true;
-
-            freeList = freeList->next;
-            ++allocated;
-            --available;
-
-            return handle;
-        }
-
-        [[nodiscard]] std::size_t getTotalPages() const {
-            return totalPages;
-        }
-
-        [[nodiscard]] std::size_t getAvailableBlockCount() const {
-            return available;
-        }
-
-        [[nodiscard]] std::size_t getAllocatedBlockCount() const {
-            return allocated;
-        }
+        [[nodiscard]] std::size_t getTotalPages() const;
+        [[nodiscard]] std::size_t getAvailableBlockCount() const;
+        [[nodiscard]] std::size_t getAllocatedBlockCount() const;
 
         template <typename U> requires CallableType<T, U>
-        void visit(U &&visitor) {
-            auto page = pages;
-
-            while (page != nullptr) {
-                auto block = reinterpret_cast<byte_pointer_type>(page) + PAGE_HEADER_SIZE + PAGE_PADDING;
-
-                for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                    if (reinterpret_cast<MemoryBlockInfo*>(block)->controlBlock.active) {
-                        auto object = reinterpret_cast<object_pointer_type>(block + BLOCK_HEADER_SIZE + BLOCK_PADDING);
-                        std::invoke(visitor, *object);
-                    }
-
-                    block = block + BLOCK_SIZE;
-                }
-                page = page->next;
-            }
-        }
+        void visit(U &&visitor);
 
     };
 
