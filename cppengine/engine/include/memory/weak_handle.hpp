@@ -77,6 +77,7 @@ namespace cppengine {
         [[nodiscard]] ReferenceCounter::value_type getCount() const;
         [[nodiscard]] ReferenceCounter::value_type getWeakCount() const;
 
+        ~WeakHandle();
     };
 
 }

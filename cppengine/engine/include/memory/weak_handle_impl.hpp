@@ -17,7 +17,6 @@ namespace cppengine {
 
     template<typename T>
     WeakHandle<T>::WeakHandle() : object(nullptr), controlBlock() {
-
     }
 
     template<typename T>
@@ -117,6 +116,11 @@ namespace cppengine {
     template<typename T>
     ReferenceCounter::value_type WeakHandle<T>::getWeakCount() const {
         return ControlBlockHelper::getWeakCount(controlBlock);
+    }
+
+    template<typename T>
+    WeakHandle<T>::~WeakHandle() {
+        ControlBlockHelper::weakRelease(controlBlock);
     }
 
     template<typename T, typename U> requires ComparableHandles<T, U>
