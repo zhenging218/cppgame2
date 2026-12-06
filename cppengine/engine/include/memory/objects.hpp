@@ -1,7 +1,6 @@
 #ifndef OBJECTS_HPP
 #define OBJECTS_HPP
 
-#include "memory/handle_counter.hpp"
 #include "memory/memory_deallocator.hpp"
 #include "memory/handle_traits.hpp"
 #include "memory/object_handle.hpp"
