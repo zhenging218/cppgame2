@@ -2,14 +2,22 @@
 
 namespace cppengine {
 	MemoryControlBlock::MemoryControlBlock(MemoryDeallocator deallocator_)
-		: active(false), acquireCount(0), weakAcquireCount(0), deallocator(deallocator_) {}
+		: active(false), counter(), deallocator(deallocator_) {}
+
+	ReferenceCounter const & MemoryControlBlock::getCounter() const {
+		return counter;
+	}
+
+	ReferenceCounter & MemoryControlBlock::getCounter() {
+		return counter;
+	}
 
 	std::size_t MemoryControlBlock::getAcquireCount() const {
-		return acquireCount;
+		return counter.getAcquireCount();
 	}
 
 	std::size_t MemoryControlBlock::getWeakAcquireCount() const {
-		return weakAcquireCount;
+		return counter.getWeakAcquireCount();
 	}
 
 	MemoryControlBlock::deallocator_type MemoryControlBlock::getDeallocator() const {
@@ -17,18 +25,18 @@ namespace cppengine {
 	}
 
 	void MemoryControlBlock::acquire() {
-		++acquireCount;
+		counter.acquire();
 	}
 
 	void MemoryControlBlock::release() {
-		--acquireCount;
+		counter.release();
 	}
 
 	void MemoryControlBlock::weakAcquire() {
-		++weakAcquireCount;
+		counter.weakAcquire();
 	}
 
 	void MemoryControlBlock::weakRelease() {
-		--weakAcquireCount;
+		counter.weakRelease();
 	}
 }

@@ -3,6 +3,8 @@
 
 #include "memory_deallocator.hpp"
 
+#include "reference_counter.hpp"
+
 namespace cppengine {
 
     struct MemoryControlBlock {
@@ -13,16 +15,17 @@ namespace cppengine {
         friend class ObjectAllocator;
 
         bool active;
-        std::size_t acquireCount;
-        std::size_t weakAcquireCount;
+        ReferenceCounter counter;
         deallocator_type deallocator;
 
         MemoryControlBlock(deallocator_type deallocator_);
 
     public:
-        std::size_t getAcquireCount() const;
-        std::size_t getWeakAcquireCount() const;
-        deallocator_type getDeallocator() const;
+        [[nodiscard]] ReferenceCounter const &getCounter() const;
+        [[nodiscard]] ReferenceCounter &getCounter();
+        [[nodiscard]] std::size_t getAcquireCount() const;
+        [[nodiscard]] std::size_t getWeakAcquireCount() const;
+        [[nodiscard]] deallocator_type getDeallocator() const;
 
         void acquire();
         void release();
