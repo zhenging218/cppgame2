@@ -57,7 +57,7 @@ namespace cppengine {
 
         [[nodiscard]] bool isEmptyBlock(ControlBlock const &c);
         [[nodiscard]] ReferenceCounter *getReferenceCounter(ControlBlock &c);
-        [[nodiscard]] ReferenceCounter *getReferenceCounter(ControlBlock const &c);
+        [[nodiscard]] ReferenceCounter const *getReferenceCounter(ControlBlock const &c);
         [[nodiscard]] ReferenceCounter::value_type getCount(ControlBlock const &c);
         [[nodiscard]] ReferenceCounter::value_type getWeakCount(ControlBlock const &c);
         void acquire(ControlBlock &c);

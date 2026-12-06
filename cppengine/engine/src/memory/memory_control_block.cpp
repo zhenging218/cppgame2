@@ -94,7 +94,7 @@ namespace cppengine {
 		return std::visit(CounterVisitor{}, c);
 	}
 
-	ReferenceCounter * ControlBlockHelper::getReferenceCounter(ControlBlock const &c) {
+	ReferenceCounter const * ControlBlockHelper::getReferenceCounter(ControlBlock const &c) {
 		return std::visit(CounterVisitor{}, c);
 	}
 
