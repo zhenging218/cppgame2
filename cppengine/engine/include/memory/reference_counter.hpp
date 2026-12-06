@@ -17,15 +17,14 @@ namespace cppengine {
         value_type weakCount = 0;
 
     public:
-        void acquire();
-        void release();
-        void weakAcquire();
-        void weakRelease();
+        inline void acquire();
+        inline void release();
+        inline void weakAcquire();
+        inline void weakRelease();
 
-        [[nodiscard]] value_type getAcquireCount() const;
-        [[nodiscard]] value_type getWeakAcquireCount() const;
+        [[nodiscard]] inline value_type getAcquireCount() const;
+        [[nodiscard]] inline value_type getWeakAcquireCount() const;
     };
-
 
 }
 
