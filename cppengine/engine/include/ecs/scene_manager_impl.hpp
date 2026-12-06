@@ -13,10 +13,11 @@ namespace cppengine {
 
   template<typename T, typename... Args> requires SceneSetupType<T>
   void SceneManager::loadLevel(Args &&... args) {
-    nextScene = createHandle<T>(std::forward<Args>(args)...);
-
     if (state == SceneState::STARTUP || state == SceneState::UPDATE) {
+      nextScene = createHandle<T>(std::forward<Args>(args)...);
       ++state;
+    } else {
+      throw std::logic_error("shouldn't be registering a level to load outside of STARTUP or UPDATE");
     }
   }
 }
