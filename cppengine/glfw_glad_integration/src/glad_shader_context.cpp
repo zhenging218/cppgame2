@@ -55,7 +55,7 @@ namespace cppengine {
         shaders = {
             {
                 DEFAULT_SHADER_NAME,
-                ObjectHandle(new GladShaderHandle(loadDefaultShader()))
+                ObjectHandle<GladShaderHandle>(new GladShaderHandle(loadDefaultShader()))
             }
         };
     }

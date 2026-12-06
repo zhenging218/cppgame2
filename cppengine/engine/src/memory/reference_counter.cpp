@@ -1,58 +1,32 @@
+//
+// Created by Admin on 6/12/2026.
+//
+
 #include "memory/objects.hpp"
 
 namespace cppengine {
-    void dummyDeallocator(void*, void*, DeallocationPhase) {}
 
-    ReferenceCounter::ReferenceCounter() {}
-    ReferenceCounter::~ReferenceCounter() {}
-
-    EmptyReferenceCounter *EmptyReferenceCounter::getEmptyReferenceCounter() {
-        static EmptyReferenceCounter emptyReferenceCounter;
-        return &emptyReferenceCounter;
+    void ReferenceCounter::acquire() {
+        ++strongCount;
     }
 
-    void ReferenceCounter::destroyReferenceCounter(ReferenceCounter *counter) {
-        if (counter != EmptyReferenceCounter::getEmptyReferenceCounter() && counter != nullptr) {
-            delete counter;
-        }
+    void ReferenceCounter::release() {
+        --strongCount;
     }
 
-
-
-    EmptyReferenceCounter::EmptyReferenceCounter()
-        : count(0), weakCount(0) {
-
+    void ReferenceCounter::weakAcquire() {
+        ++weakCount;
     }
 
-    void EmptyReferenceCounter::acquire() {
-
+    void ReferenceCounter::weakRelease() {
+        --weakCount;
     }
 
-    void EmptyReferenceCounter::release() {
-
+    ReferenceCounter::value_type ReferenceCounter::getAcquireCount() const {
+        return strongCount;
     }
 
-    void EmptyReferenceCounter::weakAcquire() {
-
-    }
-
-    void EmptyReferenceCounter::weakRelease() {
-
-    }
-
-    void* EmptyReferenceCounter::getData() const {
-        return nullptr;
-    }
-
-    std::size_t EmptyReferenceCounter::getCount() const {
-        return count;
-    }
-
-    std::size_t EmptyReferenceCounter::getWeakCount() const {
+    ReferenceCounter::value_type ReferenceCounter::getWeakAcquireCount() const {
         return weakCount;
-    }
-
-    ReferenceCounter::deallocator_type EmptyReferenceCounter::getDeallocator() const {
-        return {.context = nullptr, .deallocator = &dummyDeallocator};
     }
 }

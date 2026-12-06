@@ -1,153 +1,85 @@
 #ifndef WEAK_HANDLE_HPP
 #define WEAK_HANDLE_HPP
 
-#include "memory/object_handle.hpp"
+#include <cstddef>
 
 namespace cppengine {
 
-	template <typename T, typename U>
-	concept ComparableWeakHandles = std::is_base_of<
-		typename std::remove_const<T>::type,
-		typename std::remove_const<U>::type
-		>::value ||
-		std::is_base_of<
-		typename std::remove_const<U>::type,
-		typename std::remove_const<T>::type
-		>::value;
+    template <typename T>
+    class ObjectHandle;
 
-	template <typename T, typename U>
-	concept ConvertibleWeakHandles = std::is_assignable<T*&, U*>::value &&
-		!std::is_same<T, U>::value&& std::is_base_of<typename std::remove_const<T>::type, typename std::remove_const<U>::type>::value;
+    template <typename T>
+    class WeakHandle;
 
-	template <typename T>
-	class WeakHandle {
-	private:
-		using deallocator_type = MemoryDeallocator;
+    template <typename T, typename U> requires ComparableHandles<T, U>
+    bool operator==(WeakHandle<T> const &lhs, WeakHandle<U> const &rhs);
 
-		template <typename U>
-		friend class WeakHandle;
+    template <typename T, typename U> requires ComparableHandles<T, U>
+    bool operator==(WeakHandle<T> const &lhs, ObjectHandle<U> const &rhs);
 
-		template <typename U>
-		friend class ObjectHandle;
+    template <typename T>
+    bool operator==(WeakHandle<T> const &lhs, std::nullptr_t);
 
-		template <typename U, std::size_t PageSize>
-		friend class ObjectAllocator;
+    template <typename T>
+    class WeakHandle {
+    private:
+        template <typename U>
+        friend class ObjectHandle;
 
-		ReferenceCounter* counter;
+        template <typename U>
+        friend class WeakHandle;
 
-		static void cleanupHandle(ReferenceCounter *counter) {
-			counter->weakRelease();
-			auto deallocator = counter->getDeallocator();
-			if (counter->getCount() <= 0 && counter->getWeakCount() <= 0) {
-				deallocator(counter->getData(), DeallocationPhase::RELEASE);
-				ReferenceCounter::destroyReferenceCounter(counter);
-			}
-		}
+        T *object;
+        ControlBlock controlBlock;
 
-		template <typename U>
-		static bool equals(WeakHandle const& lhs, WeakHandle<U> const& rhs) {
-			return lhs.counter == rhs.counter;
-		}
+        template <typename U, typename V> requires ComparableHandles<U, V>
+        friend bool operator==(WeakHandle<U> const &lhs, WeakHandle<V> const &rhs);
 
-		template <typename U>
-		static bool equals(WeakHandle const& lhs, ObjectHandle<U> const& rhs);
+        template <typename U, typename V> requires ComparableHandles<U, V>
+        friend bool operator==(WeakHandle<U> const &lhs, ObjectHandle<V> const &rhs);
 
-	public:
-		WeakHandle() : counter(EmptyReferenceCounter::getEmptyReferenceCounter()) {
-			counter->weakAcquire();
-		}
+        template <typename U>
+        friend bool operator==(WeakHandle<U> const &lhs, std::nullptr_t);
 
-		WeakHandle(ObjectHandle<T> const& other) : counter(other.counter) {
-			counter->weakAcquire();
-		}
+        template <typename U>
+        static ControlBlock const &getControlBlock(ObjectHandle<U> const &other);
 
-		WeakHandle(std::nullptr_t) : WeakHandle() {}
+    public:
+        WeakHandle();
+        WeakHandle(std::nullptr_t);
 
-		WeakHandle(WeakHandle const& other) : counter(other.counter) {
-			counter->weakAcquire();
-		}
+        template <typename U> requires ConvertibleHandles<T, U>
+        WeakHandle(ObjectHandle<U> const &other);
 
-		WeakHandle(WeakHandle&& other) noexcept : WeakHandle() {
-			std::swap(counter, other.counter);
-		}
+        WeakHandle(WeakHandle const &other);
+        WeakHandle(WeakHandle &&other) noexcept;
 
-		WeakHandle& operator=(WeakHandle const& other) {
-			if (this != &other) {
-				other.counter->weakAcquire();
+        template <typename U> requires ConvertibleHandles<T, U>
+        WeakHandle(WeakHandle<U> const &other);
 
-				cleanupHandle(counter);
+        template <typename U> requires ConvertibleHandles<T, U>
+        WeakHandle(WeakHandle<U> && other) noexcept;
 
-				counter = other.counter;
-			}
+        WeakHandle &operator=(WeakHandle const &other);
+        WeakHandle &operator=(WeakHandle &&other) noexcept;
 
-			return *this;
-		}
+        WeakHandle &operator=(std::nullptr_t) noexcept;
 
-		WeakHandle& operator=(WeakHandle&& other) noexcept {
-			std::swap(counter, other.counter);
-			return *this;
-		}
+        template <typename U> requires ConvertibleHandles<T, U>
+        WeakHandle &operator=(WeakHandle<U> const &other);
 
-		~WeakHandle() {
-			cleanupHandle(counter);
-		}
+        template <typename U> requires ConvertibleHandles<T, U>
+        WeakHandle &operator=(WeakHandle<U> &&other) noexcept;
 
-		template<typename U> requires ConvertibleWeakHandles<T, U>
-		WeakHandle(WeakHandle<U> const& other) : counter(other.counter) {
-			counter->weakAcquire();
-		}
+        ObjectHandle<T> lock() const;
+        [[nodiscard]] bool expired() const;
 
-		template<typename U> requires ConvertibleWeakHandles<T, U>
-		WeakHandle& operator=(WeakHandle<U> const& other) {
-			if (counter != other.counter) {
-				other.counter->weakAcquire();
-				cleanupHandle(counter);
-				counter = other.counter;
-			}
-			return *this;
-		}
+        [[nodiscard]] ReferenceCounter::value_type getCount() const;
+        [[nodiscard]] ReferenceCounter::value_type getWeakCount() const;
 
-		template<typename U> requires ConvertibleWeakHandles<T, U>
-		WeakHandle(ObjectHandle<U> const& other) : counter(other.counter) {
-			counter->weakAcquire();
-		}
+        ~WeakHandle();
+    };
 
-		ObjectHandle<T> lock() const {
-			if (counter->getCount() > 0) {
-				return ObjectHandle<T>(counter);
-			}
-			return nullptr;
-		}
-
-		friend bool operator==(WeakHandle const& lhs, std::nullptr_t) {
-			return lhs.counter->getCount() <= 0;
-		}
-
-		friend bool operator==(std::nullptr_t, WeakHandle const& rhs) {
-			return rhs.counter->getCount() <= 0;
-		}
-
-		template <typename U> requires ComparableWeakHandles<T, U>
-		friend bool operator==(WeakHandle const& lhs, WeakHandle<U> const& rhs) {
-			return equals(lhs, rhs);
-		}
-
-		ReferenceCounter const& getReferenceCounter() const {
-			return *counter;
-		}
-	};
-
-	template <typename T>
-	template <typename U>
-	bool ObjectHandle<T>::equals(ObjectHandle<T> const& lhs, WeakHandle<U> const& rhs) {
-		return lhs.counter == rhs.counter;
-	}
-
-	template <typename T>
-	template <typename U>
-	bool WeakHandle<T>::equals(WeakHandle<T> const& lhs, ObjectHandle<U> const& rhs) {
-		return lhs.counter == rhs.counter;
-	}
 }
 
 #endif

@@ -11,7 +11,7 @@ namespace cppengine {
     ObjectHandle<GLFWWindowContext> GGContextManager::getWindowContext() {
         auto &instance = getInstance();
         if (instance.windowContext == nullptr) {
-            instance.windowContext = ObjectHandle(new GLFWWindowContext());
+            instance.windowContext = ObjectHandle<GLFWWindowContext>(new GLFWWindowContext());
         }
         return instance.windowContext;
     }
@@ -20,7 +20,7 @@ namespace cppengine {
     ObjectHandle<GLFWInputContext> GGContextManager::getInputContext() {
         auto &instance = getInstance();
         if (instance.inputContext == nullptr) {
-            instance.inputContext = ObjectHandle(new GLFWInputContext());
+            instance.inputContext = ObjectHandle<GLFWInputContext>(new GLFWInputContext());
         }
         return instance.inputContext;
     }
