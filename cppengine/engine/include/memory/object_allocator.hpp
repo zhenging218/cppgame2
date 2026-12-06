@@ -1,7 +1,8 @@
 #ifndef OBJECT_ALLOCATOR_HPP
 #define OBJECT_ALLOCATOR_HPP
 
-#include <cstdint>
+#include <type_traits>
+
 #include <new>
 #include <utility>
 #include <initializer_list>
@@ -11,6 +12,7 @@
 #include "memory/memory_control_block.hpp"
 
 namespace cppengine {
+
     template <typename T>
     class ObjectHandle;
     /*
@@ -104,20 +106,20 @@ namespace cppengine {
     */
 
     struct MemoryBlockInfo {
-        MemoryControlBlock HandleCounter;
-        MemoryBlockInfo *next;
+        MemoryControlBlock controlBlock;
+        MemoryBlockInfo *next = nullptr;
     };
 
     struct PageInfo {
-        void * top;
-        PageInfo * next;
-        MemoryBlockInfo *blocks;
+        void * top = nullptr;
+        PageInfo * next = nullptr;
+        MemoryBlockInfo *blocks = nullptr;
     };
 
     template <typename T, typename U>
     concept CallableType = requires(U && u, T & t) { { std::invoke(u, t) } -> std::same_as<void>; };
 
-    template <typename T, std::size_t SuggestedPageSize = 4096>
+    template <typename T, std::size_t SuggestedPageSize = 4096> requires (!std::is_reference_v<T> && !std::is_const_v<T>)
     class ObjectAllocator {
     private:
         using byte_type = std::byte;
@@ -176,13 +178,13 @@ namespace cppengine {
 
         static void deallocatePolymorphicObject(void *allocator, void* data, DeallocationPhase phase) {
             auto* instance = static_cast<ObjectAllocator*>(allocator);
-            auto* block = reinterpret_cast<MemoryBlockInfo*>(
-                static_cast<byte_pointer_type>(data) - BLOCK_PADDING - BLOCK_HEADER_SIZE);
-            auto target = static_cast<object_pointer_type>(data);
+            auto* block = reinterpret_cast<MemoryBlockInfo*>(static_cast<MemoryControlBlock*>(data));
+            auto target = reinterpret_cast<object_pointer_type>(
+                reinterpret_cast<byte_pointer_type>(block) + BLOCK_HEADER_SIZE + BLOCK_PADDING);
             switch (phase) {
                 case DeallocationPhase::DESTROY:
                     target->~object_type();
-                    block->HandleCounter.active = false;
+                    block->controlBlock.active = false;
                     break;
                 case DeallocationPhase::RELEASE:
                     block->next = instance->freeList;
@@ -200,7 +202,7 @@ namespace cppengine {
             auto block = page->blocks;
 
             for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                if (block->HandleCounter.active) {
+                if (block->controlBlock.active) {
                     reinterpret_cast<object_pointer_type>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_HEADER_SIZE + BLOCK_PADDING)->~object_type();
                 }
                 auto next = reinterpret_cast<MemoryBlockInfo *>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_SIZE);
@@ -233,7 +235,7 @@ namespace cppengine {
             auto block = page->blocks;
 
             for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                new (block) MemoryBlockInfo{ .HandleCounter = MemoryControlBlock(MemoryDeallocator{ .context = this, .deallocator = &deallocatePolymorphicObject}), .next = nullptr };
+                new (block) MemoryBlockInfo{ .controlBlock = MemoryControlBlock(MemoryDeallocator{ .context = this, .deallocator = &deallocatePolymorphicObject}), .next = nullptr };
 
                 if (i + 1 < TOTAL_BLOCK_COUNT) {
                     auto next = reinterpret_cast<MemoryBlockInfo*>(reinterpret_cast<byte_pointer_type>(block) + BLOCK_SIZE);
@@ -275,8 +277,8 @@ namespace cppengine {
 
             auto result = freeList;
             auto object = new (reinterpret_cast<object_pointer_type>(reinterpret_cast<byte_pointer_type>(result) + BLOCK_HEADER_SIZE + BLOCK_PADDING)) object_type(std::forward<Args>(args)...);
-            auto handle = ObjectHandle(object, &result->HandleCounter);
-            result->HandleCounter.active = true;
+            auto handle = ObjectHandle<object_type>(object, &result->controlBlock);
+            result->controlBlock.active = true;
 
             freeList = freeList->next;
             ++allocated;
@@ -285,15 +287,15 @@ namespace cppengine {
             return handle;
         }
 
-        std::size_t getTotalPages() const {
+        [[nodiscard]] std::size_t getTotalPages() const {
             return totalPages;
         }
 
-        std::size_t getAvailableBlockCount() const {
+        [[nodiscard]] std::size_t getAvailableBlockCount() const {
             return available;
         }
 
-        std::size_t getAllocatedBlockCount() const {
+        [[nodiscard]] std::size_t getAllocatedBlockCount() const {
             return allocated;
         }
 
@@ -305,7 +307,7 @@ namespace cppengine {
                 auto block = reinterpret_cast<byte_pointer_type>(page) + PAGE_HEADER_SIZE + PAGE_PADDING;
 
                 for (std::size_t i = 0; i < TOTAL_BLOCK_COUNT; ++i) {
-                    if (reinterpret_cast<MemoryBlockInfo*>(block)->HandleCounter.active) {
+                    if (reinterpret_cast<MemoryBlockInfo*>(block)->controlBlock.active) {
                         auto object = reinterpret_cast<object_pointer_type>(block + BLOCK_HEADER_SIZE + BLOCK_PADDING);
                         std::invoke(visitor, *object);
                     }
@@ -317,12 +319,6 @@ namespace cppengine {
         }
 
     };
-
-    template <typename T, std::size_t PageSize>
-    class ObjectAllocator<const T, PageSize>;
-
-    template <typename T, std::size_t PageSize>
-    class ObjectAllocator<T&, PageSize>;
 
 }
 

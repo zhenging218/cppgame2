@@ -16,9 +16,9 @@ namespace cppengine {
     GladRendererContext::GladRendererContext() {
         gladLoadGL(glfwGetProcAddress);
 
-        modelContext = new GladModelContext();
-        shaderContext = new GladShaderContext();
-        textureContext = new GladTextureContext();
+        modelContext = ObjectHandle<GladModelContext>(new GladModelContext());
+        shaderContext = ObjectHandle<GladShaderContext>(new GladShaderContext());
+        textureContext = ObjectHandle<GladTextureContext>(new GladTextureContext());
         GLFWwindow *window = GGContextManager::getWindowContext()->getWindow();
         glfwGetFramebufferSize(window, &width, &height);
         glfwSetFramebufferSizeCallback(window, &onFramebufferSizeEvent);
@@ -41,7 +41,7 @@ namespace cppengine {
 
     ObjectHandle<DrawContext> GladRendererContext::createDrawContext(
         const Rectangle2D &absoluteViewport, const Matrix4x4 &transform) {
-        return new GladDrawContext(absoluteViewport, transform);
+        return ObjectHandle<GladDrawContext>(new GladDrawContext(absoluteViewport, transform));
     }
 
     std::pair<int, int> GladRendererContext::getFrameBufferSize() const {

@@ -4,6 +4,8 @@
 #include "memory/memory_control_block.hpp"
 
 namespace cppengine {
+
+
     class HandleCounter {
     private:
 
@@ -29,27 +31,6 @@ namespace cppengine {
         virtual deallocator_type getDeallocator() const = 0;
 
         static void destroyHandleCounter(HandleCounter *counter);
-    };
-
-    class EmptyHandleCounter : public HandleCounter {
-    private:
-        std::size_t count;
-        std::size_t weakCount;
-
-    public:
-        EmptyHandleCounter();
-
-        void acquire() override;
-        void release() override;
-        void weakAcquire() override;
-        void weakRelease() override;
-
-        void* getData() const override;
-        std::size_t getCount() const override;
-        std::size_t getWeakCount() const override;
-        deallocator_type getDeallocator() const override;
-
-        static EmptyHandleCounter *getEmptyHandleCounter();
     };
 
     template<typename T>

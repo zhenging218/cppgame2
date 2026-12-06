@@ -3,6 +3,6 @@
 
 namespace cppengine {
     ObjectHandle<RendererContext> Renderer::createContext() {
-        return new GladRendererContext();
+        return ObjectHandle<GladRendererContext>(new GladRendererContext());
     }
 }

@@ -1,29 +1,10 @@
 #ifndef OBJECT_HANDLE_HPP
 #define OBJECT_HANDLE_HPP
 
-#include <type_traits>
-
-#include "object_allocator.hpp"
-#include "handle_counter.hpp"
+#include "handle_traits.hpp"
+#include "memory_control_block.hpp"
 
 namespace cppengine {
-    template <typename T, typename U>
-    concept ComparableObjectHandles =
-        std::is_base_of<
-        std::remove_cvref_t<T>,
-        std::remove_cvref_t<U>
-        >::value ||
-        std::is_base_of_v<
-        std::remove_cvref_t<U>,
-        std::remove_cvref_t<T>
-        >;
-
-    template <typename T, typename U>
-    concept ConvertibleObjectHandles = std::is_assignable<T*&, U*>::value &&
-        !std::is_same_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>> && std::is_base_of_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>>;
-
-    template <typename T, typename U>
-    concept NonSelfCopyConstructor = !(std::is_base_of_v<std::remove_cvref_t<T>, std::remove_cvref_t<U>> && std::is_base_of_v<std::remove_cvref_t<U>, std::remove_cvref_t<T>>);
 
     template <typename T>
     class WeakHandle;
@@ -31,8 +12,6 @@ namespace cppengine {
     template <typename T>
     class ObjectHandle {
     private:
-        template <typename U, std::size_t PageSize>
-        friend class ObjectAllocator;
 
         template <typename U>
         friend class ObjectHandle;
@@ -40,207 +19,87 @@ namespace cppengine {
         template <typename U>
         friend class WeakHandle;
 
-        using deallocator_type = MemoryDeallocator;
-        using count_getter_type = std::size_t&(*)(void*);
+        template <typename U, std::size_t> requires (!std::is_reference_v<U> && !std::is_const_v<U>)
+        friend class ObjectAllocator;
 
-        HandleCounter *counter;
-        T* object;
-
-        template <typename U>
-        static bool equals(ObjectHandle const& lhs, ObjectHandle<U> const& rhs);
+        template <typename U, typename ... Args>
+        friend ObjectHandle<U> createHandle(Args &&... args);
 
         template <typename U>
-        static bool equals(ObjectHandle const& lhs, WeakHandle<U> const& rhs);
+        friend ObjectHandle<U> static_handle_cast(ObjectHandle const &other);
 
-        static void cleanupHandle(HandleCounter *counter) {
+        template <typename U>
+        friend ObjectHandle<U> const_handle_cast(ObjectHandle const &other);
 
-            counter->release();
-            if (counter->getCount() <= 0) {
-                counter->weakAcquire();
-                auto deallocator = counter->getDeallocator();
-                auto data = counter->getData();
-                deallocator(data, DeallocationPhase::DESTROY);
-                counter->weakRelease();
+        template <typename U>
+        friend ObjectHandle<U> dynamic_handle_cast(ObjectHandle const &other);
 
-                if (counter->getWeakCount() <= 0) {
-                    deallocator(data, DeallocationPhase::RELEASE);
-                    HandleCounter::destroyHandleCounter(counter);
-                }
-            }
-        }
+        template <typename U>
+        friend bool operator==(ObjectHandle const &lhs, ObjectHandle<U> const &rhs);
+
+        friend bool operator==(ObjectHandle const &lhs, std::nullptr_t);
+
+        T *object;
+        ControlBlock controlBlock;
+
+        ObjectHandle(T *object, ControlBlock const &controlBlock_);
 
     public:
-        explicit ObjectHandle(T *object_) : ObjectHandle(object_, new ImmediateHandleCounter<T>(object_)) {}
+        ObjectHandle() noexcept;
+        ObjectHandle(std::nullptr_t) noexcept;
 
-        ObjectHandle(T* object_, MemoryControlBlock* counter_)
-            : counter(new TypeHandleCounter<T>(object_, counter_)), object(object_) {
-            counter->acquire();
-        }
+        ObjectHandle(ObjectHandle const &other);
+        ObjectHandle(ObjectHandle &&other) noexcept;
 
-        ObjectHandle(T* object_, HandleCounter* counter_) : counter(counter_), object(object_) {
-            counter->acquire();
-        }
+        template <typename U> requires ConvertibleHandles<T, U>
+        ObjectHandle(ObjectHandle<U> const &other);
 
-        template <typename U> requires (std::is_base_of_v<T, U> && !std::is_same_v<T, U>)
-        ObjectHandle(U *object_) : ObjectHandle(object_, new ImmediateHandleCounter<U>(object_)) {}
+        template <typename U> requires ConvertibleHandles<T, U>
+        ObjectHandle(ObjectHandle<U> &&other) noexcept;
 
-        ObjectHandle(T* object_, deallocator_type deallocator) : object(object_), counter(new ImmediateHandleCounter<T>(object_, deallocator)) {
-            counter->acquire();
-        }
+        template<typename U> requires ConvertibleHandles<T, U>
+        explicit ObjectHandle(U *object_);
 
-        ObjectHandle() : counter(EmptyHandleCounter::getEmptyHandleCounter()), object(nullptr) {
-            counter->acquire();
-        }
+        ObjectHandle &operator=(ObjectHandle const &other);
+        ObjectHandle &operator=(ObjectHandle &&other) noexcept;
 
-        ObjectHandle(std::nullptr_t) : ObjectHandle() {}
+        template <typename U> requires ConvertibleHandles<T, U>
+        ObjectHandle &operator=(ObjectHandle<U> const &other);
 
-        ~ObjectHandle() {
-            cleanupHandle(counter);
-        }
+        template <typename U> requires ConvertibleHandles<T, U>
+        ObjectHandle &operator=(ObjectHandle<U> &&other) noexcept;
 
-        ObjectHandle(ObjectHandle const &other) : counter(other.counter), object(other.object) {
-            counter->acquire();
-        }
+        ObjectHandle &operator=(std::nullptr_t) noexcept;
 
-        ObjectHandle(ObjectHandle&& other) noexcept : ObjectHandle() {
-            std::swap(object, other.object);
-            std::swap(counter, other.counter);
-        }
+        T *get() const noexcept;
 
-        ObjectHandle &operator=(ObjectHandle const &other) {
-            if (this != &other) {
-                other.counter->acquire();
+        T &operator*() const;
+        T *operator->() const noexcept;
 
-                cleanupHandle(counter);
+        [[nodiscard]] ReferenceCounter::value_type getCount() const;
+        [[nodiscard]] ReferenceCounter::value_type getWeakCount() const;
 
-                object = other.object;
-                counter = other.counter;
-            }
-
-            return *this;
-        }
-
-        ObjectHandle &operator=(ObjectHandle &&other) {
-            if(this != &other) {
-                std::swap(object, other.object);
-                std::swap(counter, other.counter);
-
-                other = nullptr;
-            }
-            return *this;
-        }
-
-        ObjectHandle& operator=(std::nullptr_t) {
-            if (counter->getData() != nullptr) {
-                auto new_counter = EmptyHandleCounter::getEmptyHandleCounter();
-                new_counter->acquire();
-
-                cleanupHandle(counter);
-
-                counter = new_counter;
-                object = nullptr;
-            }
-
-            return *this;
-        }
-
-        ObjectHandle& operator=(T *object_) {
-            operator=(ObjectHandle(object_));
-            return *this;
-        }
-
-        template <typename U> requires (std::is_base_of_v<T, U> && !std::is_same_v<T, U>)
-        ObjectHandle& operator=(U *object_) {
-            operator=(ObjectHandle<U>(object_));
-            return *this;
-        }
-
-        template<typename U> requires ConvertibleObjectHandles<T, U>
-        ObjectHandle(ObjectHandle<U> const& other) : counter(other.counter), object(other.object) {
-            counter->acquire();
-        }
-
-        template<typename U> requires ConvertibleObjectHandles<T, U>
-        ObjectHandle& operator=(ObjectHandle<U> const& other) {
-            if (&other.getHandleCounter() != counter) {
-                other.counter->acquire();
-                cleanupHandle(counter);
-
-                counter = other.counter;
-                object = other.object;
-            }
-
-            return *this;
-        }
-
-        T& operator*() const {
-            return *object;
-        }
-
-        T * operator->() const {
-            return object;
-        }
-
-        friend bool operator==(ObjectHandle const& lhs, std::nullptr_t) {
-            return lhs.object == nullptr;
-        }
-
-        friend bool operator==(std::nullptr_t, ObjectHandle const& rhs) {
-            return nullptr == rhs.object;
-        }
-
-            template <typename U> requires ComparableObjectHandles<T, U>
-        friend bool operator==(ObjectHandle const& lhs, ObjectHandle<U> const& rhs) {
-            return equals(lhs, rhs);
-        }
-
-        template <typename U> requires ComparableObjectHandles<T, U>
-        friend bool operator==(ObjectHandle const& lhs, WeakHandle<U> const& rhs) {
-            return equals(lhs, rhs);
-        }
-
-        template <typename U, typename = decltype(dynamic_cast<U*>(std::declval<T*>()))>
-        friend ObjectHandle<U> dynamic_handle_cast(ObjectHandle const & src) {
-            U* dst = dynamic_cast<U*>(src.object);
-            if (dst != nullptr) {
-                return ObjectHandle<U>(dst, src.counter);
-            }
-            return ObjectHandle<U>();
-        }
-
-        template <typename U, typename = decltype(static_cast<U*>(std::declval<T*>()))>
-        friend ObjectHandle<U> static_handle_cast(ObjectHandle const & src) {
-            return ObjectHandle<U>(static_cast<U*>(src.object), src.counter);
-        }
-
-        template <typename U, typename = decltype(const_cast<U*>(std::declval<T*>()))>
-        friend ObjectHandle<U> const_handle_cast(ObjectHandle const& src) {
-            return ObjectHandle<U>(const_cast<U*>(src.object), src.counter);
-        }
-
-        template <typename U, typename = decltype(reinterpret_cast<U*>(std::declval<T*>()))>
-        friend ObjectHandle<U> reinterpret_handle_cast(ObjectHandle const& src) {
-            return ObjectHandle<U>(reinterpret_cast<U*>(src.object), src.counter);
-        }
-
-        HandleCounter const& getHandleCounter() const {
-            return *counter;
-        }
-
-        template <typename ... Args>
-        friend ObjectHandle createHandle(Args &&... args);
+        ~ObjectHandle();
     };
 
-    template <typename T>
-    template <typename U>
-    bool ObjectHandle<T>::equals(ObjectHandle<T> const& lhs, ObjectHandle<U> const& rhs) {
-        return lhs.counter == rhs.counter;
-    }
+    template <typename T, typename ... Args>
+    ObjectHandle<T> createHandle(Args && ...args);
 
-    template<typename T, typename ... Args>
-    ObjectHandle<T> createHandle(Args && ...args) {
-        return ObjectHandle(new T(std::forward<Args>(args)...));
-    }
+
+    template <typename T, typename U>
+    ObjectHandle<U> static_handle_cast(ObjectHandle<T> const &other);
+
+    template <typename T, typename U>
+    ObjectHandle<U> const_handle_cast(ObjectHandle<T> const &other);
+
+    template <typename T, typename U>
+    ObjectHandle<U> dynamic_handle_cast(ObjectHandle<T> const &other);
+
+    template <typename T, typename U> requires ComparableHandles<T, U>
+    bool operator==(ObjectHandle<T> const &lhs, ObjectHandle<U> const &rhs);
+
+    template <typename T>
+    bool operator==(ObjectHandle<T> const &lhs, std::nullptr_t);
 
 }
 
