@@ -42,6 +42,9 @@ namespace cppengine {
     template <typename T, typename ... Args> requires SceneSetupType<T>
     void loadLevel(Args &&...args);
 
+    void loadLevel(std::string_view levelName);
+    void loadLevel(std::uint64_t levelId);
+
     [[nodiscard]] SceneState getState() const;
 
     static SceneManager& getInstance();

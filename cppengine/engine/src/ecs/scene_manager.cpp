@@ -46,10 +46,10 @@ namespace cppengine {
       idGenerator,
       cycleGenerator);
 
-    nextScene->scene = &(*next);
-    nextScene->setup();
+    auto target = std::exchange(nextScene, nullptr);
+    target->scene = &(*next);
+    target->setup();
     scene = next;
-    nextScene = nullptr;
     ++state;
   }
 
@@ -72,6 +72,20 @@ namespace cppengine {
     ++state;
   }
 
+  void SceneManager::loadLevel(std::string_view levelName) {
+    // todo: load level from scene registry by level name
+    //       then advance state if state == STARTUP or UPDATE
+
+    throw std::logic_error("loadLevel(std::string_view levelName) isn't implemented");
+  }
+
+  void SceneManager::loadLevel(std::uint64_t levelId) {
+    // todo: load level from scene registry by level id
+    //       then advance state if state == STARTUP or UPDATE
+
+    throw std::logic_error("loadLevel(std::uint64_t levelId) isn't implemented");
+  }
+
   SceneManager::SceneManager()
   : cycleGenerator(createHandle<FromOneCycleGenerator>()),
     idGenerator(createHandle<FromOneIdGenerator>()),
@@ -91,10 +105,30 @@ namespace cppengine {
   }
 
   void SceneManager::initialise() {
+    // todo: load the registered entry level from the scene registry
+    //       once that is done, initialise should bring state to load
+    //       so that the first level will be loaded when load() is called
 
+    // call loadLevel using the indicated first level in the scene registry
   }
 
   void SceneManager::shutdown() {
+    switch (state) {
+      case SceneState::STARTUP:
+      case SceneState::UNLOAD:
+      case SceneState::LOAD:
+        break;
+      case SceneState::INIT:
+      case SceneState::UPDATE:
+      case SceneState::TEARDOWN:
+        if (scene != nullptr) {
+          scene->dispose();
+        }
+        break;
+    }
 
+    nextScene = nullptr;
+    scene = nullptr;
+    state = SceneState::STARTUP;
   }
 }
