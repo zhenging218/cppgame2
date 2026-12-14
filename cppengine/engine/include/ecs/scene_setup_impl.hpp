@@ -11,12 +11,16 @@
 namespace cppengine {
     template<typename T, typename... Args> requires ComponentType<T>
     ComponentProxy<T> GameObjectProxy::addComponent(Args &&... args) const {
+        auto component = sceneSetup->scene->getComponent<T>(id);
+        if (component != nullptr) {
+            return { id, component, sceneSetup };
+        }
         return { id, sceneSetup->scene->setupComponent<T>(id, std::forward<Args>(args)...), sceneSetup };
     }
 
     template<typename T> requires ComponentType<T>
     ComponentProxy<T> GameObjectProxy::getComponent() const {
-        return { sceneSetup->scene->getComponent<T>(id), sceneSetup };
+        return { id, sceneSetup->scene->getComponent<T>(id), sceneSetup };
     }
 
     template<typename T> requires ComponentType<T>
