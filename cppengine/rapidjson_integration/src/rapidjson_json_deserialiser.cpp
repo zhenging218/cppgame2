@@ -82,11 +82,11 @@ namespace {
     template <typename T> requires std::is_floating_point_v<T>
     T read(rapidjson::Value const &value) {
         if constexpr (sizeof(T) <= sizeof(float)) {
-            if (value.IsFloat()) {
+            if (value.IsFloat() || value.IsInt64() || value.IsUint64()) {
                 return value.GetFloat();
             }
         } else {
-            if (value.IsDouble()) {
+            if (value.IsNumber()) {
                 return value.GetDouble();
             }
         }
