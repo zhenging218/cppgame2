@@ -13,7 +13,7 @@ namespace cppengine {
     ComponentProxy<T> GameObjectProxy::addComponent(Args &&... args) const {
         auto component = sceneSetup->scene->setupComponent<T>(id, std::forward<Args>(args)...);
 
-        if (component != nullptr || ((component = sceneSetup->scene->getComponentExact<T>()))) {
+        if (component != nullptr || ((component = sceneSetup->scene->getComponentExact<T>(id)))) {
             return { id, component, sceneSetup };
         }
         return { 0, nullptr, nullptr };
