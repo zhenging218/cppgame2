@@ -25,7 +25,7 @@ namespace cppengine {
         std::uint64_t owner = 0;
         std::uint64_t stamp = 0;
         ComponentState state = ComponentState::INITIALISING;
-        Scene *scene;
+        Scene *scene = nullptr;
 
         void setOwner(std::uint64_t newOwner);
         void setStamp(std::uint64_t newStamp);

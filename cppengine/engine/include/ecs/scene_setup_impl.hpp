@@ -11,12 +11,32 @@
 namespace cppengine {
     template<typename T, typename... Args> requires ComponentType<T>
     ComponentProxy<T> GameObjectProxy::addComponent(Args &&... args) const {
-        return { id, sceneSetup->scene->setupComponent<T>(id, std::forward<Args>(args)...), sceneSetup };
+        auto component = sceneSetup->scene->setupComponent<T>(id, std::forward<Args>(args)...);
+
+        if (component != nullptr || (component = sceneSetup->scene->getComponentExact<T>(id)) != nullptr) {
+            return { id, component, sceneSetup };
+        }
+        return { 0, nullptr, nullptr };
     }
 
     template<typename T> requires ComponentType<T>
     ComponentProxy<T> GameObjectProxy::getComponent() const {
-        return { sceneSetup->scene->getComponent<T>(id), sceneSetup };
+        auto component = sceneSetup->scene->getComponent<T>(id);
+        if (component != nullptr) {
+            return { id, component, sceneSetup };
+        }
+
+        return { 0, nullptr, nullptr };
+    }
+
+    template<typename T, typename U>
+    bool operator==(ComponentProxy<T> const &lhs, ComponentProxy<U> const &rhs) {
+        return lhs.sceneSetup == rhs.sceneSetup && lhs.owner == rhs.owner && lhs.component == rhs.component;
+    }
+
+    template<typename T>
+    bool operator==(ComponentProxy<T> const &lhs, std::nullptr_t) {
+        return lhs.sceneSetup == nullptr && lhs.owner == 0 && lhs.component == nullptr;
     }
 
     template<typename T> requires ComponentType<T>

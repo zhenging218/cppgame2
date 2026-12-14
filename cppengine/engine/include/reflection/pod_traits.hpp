@@ -16,6 +16,7 @@
 
 namespace cppengine {
     DECL_POD_TYPE(char);
+    DECL_POD_TYPE(signed char);
     DECL_POD_TYPE(unsigned char);
     DECL_POD_TYPE(short);
     DECL_POD_TYPE(unsigned short);

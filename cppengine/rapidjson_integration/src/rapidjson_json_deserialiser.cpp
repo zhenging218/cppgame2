@@ -49,41 +49,92 @@ namespace {
         }
     }
 
+    template <typename T> requires(!std::same_as<T, bool> && !std::is_floating_point_v<T> && !std::same_as<T, std::string>)
+    struct RangeChecking {
+        template <typename U>
+        static bool inRange(U const &value) {
+            if constexpr(std::same_as<T, char> || std::same_as<T, unsigned char> || std::same_as<T, signed char>) {
+                return std::numeric_limits<T>::min() <= value && std::numeric_limits<T>::max() >= value;
+            } else {
+                return std::in_range<T>(value);
+            }
+        }
+    };
+
+
     template <typename T> requires (std::signed_integral<T> && !std::same_as<T, bool>)
     T read(rapidjson::Value const &value) {
         if constexpr (sizeof(T) <= sizeof(int)) {
-            return value.GetInt();
-        } else {
-            return value.GetInt64();
+            if (value.IsInt()) {
+                auto v = value.GetInt();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
+            }
+        } else  {
+            if (value.IsInt64()) {
+                auto v = value.GetInt64();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
+            }
         }
+
+        throw std::invalid_argument("tried to deserialise integer value that is not an integer");
     }
 
     template <typename T> requires (std::unsigned_integral<T> && !std::same_as<T, bool>)
     T read(rapidjson::Value const &value) {
         if constexpr (sizeof(T) <= sizeof(unsigned int)) {
-            return value.GetUint();
+            if (value.IsUint()) {
+                auto v =  value.GetUint();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
+            }
         } else {
-            return value.GetUint64();
+            if (value.IsUint64()) {
+                auto v = value.GetUint64();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
+            }
         }
+
+        throw std::invalid_argument("tried to deserialise unsigned integer value that is not an unsigned integer");
     }
 
     template <typename T> requires std::is_floating_point_v<T>
     T read(rapidjson::Value const &value) {
         if constexpr (sizeof(T) <= sizeof(float)) {
-            return value.GetFloat();
+            if (value.IsFloat() || value.IsInt64() || value.IsUint64()) {
+                return value.GetFloat();
+            }
         } else {
-            return value.GetDouble();
+            if (value.IsNumber()) {
+                return value.GetDouble();
+            }
         }
+
+        throw std::invalid_argument("tried to deserialise floating point value that is not a floating point");
     }
 
     template<typename T> requires std::same_as<T, bool>
     T read(rapidjson::Value const &value) {
-        return value.GetBool();
+        if (value.IsBool()) {
+            return value.GetBool();
+        }
+
+        throw std::invalid_argument("tried to deserialise boolean value that is not a boolean");
     }
 
     template <typename T> requires std::same_as<T, std::string>
     T read(rapidjson::Value const &value) {
-        return std::string(value.GetString());
+        if (value.IsString()) {
+            return std::string(value.GetString());
+        }
+
+        throw std::invalid_argument("tried to deserialise string value that is not a string");
     }
 
 }
@@ -204,9 +255,10 @@ namespace cppengine {
 
     ObjectHandle<RapidJsonDeserialiser::ObjectFrame> RapidJsonDeserialiser::ObjectFrame::getObject(
         std::string_view fieldName) const {
-        const auto &it = object.FindMember(fieldName.data());
+        auto nameView = rapidjson::Value(rapidjson::StringRef(fieldName.data(), fieldName.length()));
+        const auto &it = object.FindMember(nameView);
 
-        if (it != object.MemberEnd()) {
+        if (it != object.MemberEnd() && it->value.IsObject()) {
             return createHandle<ObjectFrame>(it->name.GetString(), it->value.GetObject());
         }
 
@@ -216,9 +268,10 @@ namespace cppengine {
     ObjectHandle<RapidJsonDeserialiser::ArrayFrame> RapidJsonDeserialiser::ObjectFrame::getArray(
         std::string_view fieldName) const {
 
-        const auto &it = object.FindMember(fieldName.data());
+        auto nameView = rapidjson::Value(rapidjson::StringRef(fieldName.data(), fieldName.length()));
+        const auto &it = object.FindMember(nameView);
 
-        if (it != object.MemberEnd()) {
+        if (it != object.MemberEnd() && it->value.IsArray()) {
             return createHandle<ArrayFrame>(it->value.GetArray());
         }
 
@@ -239,7 +292,8 @@ namespace cppengine {
 
     template <typename T> requires TriviallyIntrospectableType<T> || std::same_as<T, std::string>
     T RapidJsonDeserialiser::ObjectFrame::getValue(std::string_view fieldName) const {
-        const auto &it = object.FindMember(fieldName.data());
+        auto nameView = rapidjson::Value(rapidjson::StringRef(fieldName.data(), fieldName.length()));
+        const auto &it = object.FindMember(nameView);
 
         if (it != object.MemberEnd()) {
             return read<T>(it->value);
@@ -265,17 +319,39 @@ namespace cppengine {
 
     ObjectHandle<RapidJsonDeserialiser::ObjectFrame> RapidJsonDeserialiser::ArrayFrame::getObject(
         std::size_t at) const {
-        return createHandle<ObjectFrame>(array[at].GetObject());
+
+        if (at >= array.Size()) {
+            throw std::out_of_range("tried to deserialise array value outside of its range");
+        }
+
+        if (array[at].IsObject()) {
+            return createHandle<ObjectFrame>(array[at].GetObject());
+        }
+
+        throw std::invalid_argument("tried to deserialise object value that is not an object");
     }
 
     ObjectHandle<RapidJsonDeserialiser::ArrayFrame> RapidJsonDeserialiser::ArrayFrame::getArray(
         std::size_t at) const {
-        return createHandle<ArrayFrame>(array[at].GetArray());
+
+        if (at >= array.Size()) {
+            throw std::out_of_range("tried to deserialise array value outside of its range");
+        }
+
+        if (array[at].IsArray()) {
+            return createHandle<ArrayFrame>(array[at].GetArray());
+        }
+
+        throw std::invalid_argument("tried to deserialise array value that is not an array");
     }
 
     template<typename T> requires TriviallyIntrospectableType<T> || std::same_as<T, std::string>
     T RapidJsonDeserialiser::ArrayFrame::getValue(std::size_t at) const {
-        return read<T>(array[at]);
+        if (at < array.Size()) {
+            return read<T>(array[at]);
+        }
+
+        throw std::out_of_range("tried to deserialise array value outside of its range");
     }
 
     RapidJsonDeserialiser::Frame::~Frame() = default;
@@ -303,14 +379,16 @@ namespace cppengine {
         if (getType() == rapidjsonTypeToJsonNodeType(rapidjson::kObjectType)) {
             return createHandle<ObjectFrame>(document->GetObject());
         }
-        return nullptr;
+
+        throw std::invalid_argument("tried to deserialise object value that is not an object");
     }
 
     ObjectHandle<RapidJsonDeserialiser::ArrayFrame> RapidJsonDeserialiser::RootFrame::getArray() const {
         if (getType() == rapidjsonTypeToJsonNodeType(rapidjson::kArrayType)) {
             return createHandle<ArrayFrame>(document->GetArray());
         }
-        return nullptr;
+
+        throw std::invalid_argument("tried to deserialise array value that is not an array");
     }
 
     template<typename U> requires TriviallyIntrospectableType<U> || std::same_as<U, std::string>
