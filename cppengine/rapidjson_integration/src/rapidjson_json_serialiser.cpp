@@ -51,7 +51,7 @@ namespace cppengine {
     }
 
     void RapidJsonSerialiser::beginObject(std::string_view name) {
-        writer.Key(name.data());
+        writer.Key(name.data(), name.length());
         writer.StartObject();
     }
 
@@ -64,7 +64,7 @@ namespace cppengine {
     }
 
     void RapidJsonSerialiser::beginArray(std::string_view name) {
-        writer.Key(name.data());
+        writer.Key(name.data(), name.length());
         writer.StartArray();
     }
 
