@@ -38,6 +38,12 @@ namespace cppengine {
         [[nodiscard]] std::string_view getName() const;
     };
 
+    template <typename T, typename U>
+    bool operator==(ComponentProxy<T> const &lhs, ComponentProxy<U> const &rhs);
+
+    template <typename T>
+    bool operator==(ComponentProxy<T> const &lhs, std::nullptr_t);
+
     template<typename T> requires ComponentType<T>
     class ComponentProxy {
     private:
@@ -51,6 +57,13 @@ namespace cppengine {
         static FieldDescriptor const &findField(std::string_view fieldName);
 
         ComponentProxy(std::uint64_t owner_, ObjectHandle<T> component_, SceneSetup const * sceneSetup_);
+
+        template <typename U, typename V>
+        friend bool operator==(ComponentProxy<U> const &lhs, ComponentProxy<V> const &rhs);
+
+        template <typename U>
+        friend bool operator==(ComponentProxy<U> const &lhs, std::nullptr_t);
+
     public:
         [[nodiscard]] GameObjectProxy getGameObject() const;
 

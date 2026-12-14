@@ -319,6 +319,11 @@ namespace cppengine {
 
     ObjectHandle<RapidJsonDeserialiser::ObjectFrame> RapidJsonDeserialiser::ArrayFrame::getObject(
         std::size_t at) const {
+
+        if (at >= array.Size()) {
+            throw std::out_of_range("tried to deserialise array value outside of its range");
+        }
+
         if (array[at].IsObject()) {
             return createHandle<ObjectFrame>(array[at].GetObject());
         }
@@ -328,6 +333,11 @@ namespace cppengine {
 
     ObjectHandle<RapidJsonDeserialiser::ArrayFrame> RapidJsonDeserialiser::ArrayFrame::getArray(
         std::size_t at) const {
+
+        if (at >= array.Size()) {
+            throw std::out_of_range("tried to deserialise array value outside of its range");
+        }
+
         if (array[at].IsArray()) {
             return createHandle<ArrayFrame>(array[at].GetArray());
         }
@@ -337,7 +347,11 @@ namespace cppengine {
 
     template<typename T> requires TriviallyIntrospectableType<T> || std::same_as<T, std::string>
     T RapidJsonDeserialiser::ArrayFrame::getValue(std::size_t at) const {
-        return read<T>(array[at]);
+        if (at < array.Size()) {
+            return read<T>(array[at]);
+        }
+
+        throw std::out_of_range("tried to deserialise array value outside of its range");
     }
 
     RapidJsonDeserialiser::Frame::~Frame() = default;
