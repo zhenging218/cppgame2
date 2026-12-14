@@ -5,14 +5,23 @@
 
 namespace {
     using namespace cppengine;
-    
-    bool keyIsDown[GLFW_KEY_LAST + 1] = { false };
-    bool keyIsPressed[GLFW_KEY_LAST + 1] = { false };
-    bool keyIsReleased[GLFW_KEY_LAST + 1] = { false };
 
-    bool mouseIsDown[GLFW_MOUSE_BUTTON_LAST + 1] = { false };
-    bool mouseIsPressed[GLFW_MOUSE_BUTTON_LAST + 1] = { false };
-    bool mouseIsReleased[GLFW_MOUSE_BUTTON_LAST + 1] = { false };
+    constexpr std::size_t KEY_COUNT = GLFW_KEY_LAST + 1;
+    constexpr std::size_t MOUSE_KEY_COUNT = GLFW_MOUSE_BUTTON_LAST + 1;
+
+    constexpr std::size_t KEY_ARRAY_SIZE = sizeof(bool) * KEY_COUNT;
+    constexpr std::size_t MOUSE_KEY_ARRAY_SIZE = sizeof(bool) * MOUSE_KEY_COUNT;
+
+    bool keyIsDown[KEY_COUNT] = { false };
+    bool keyIsPressed[KEY_COUNT] = { false };
+    bool keyIsReleased[KEY_COUNT] = { false };
+
+    bool mouseIsDown[MOUSE_KEY_COUNT] = { false };
+    bool mouseIsPressed[MOUSE_KEY_COUNT] = { false };
+    bool mouseIsReleased[MOUSE_KEY_COUNT] = { false };
+
+    static_assert(sizeof(keyIsDown) == KEY_ARRAY_SIZE && sizeof(keyIsPressed) == KEY_ARRAY_SIZE && sizeof(keyIsReleased) == KEY_ARRAY_SIZE, "key state arrays need to be of the indicated size");
+    static_assert(sizeof(mouseIsDown) == MOUSE_KEY_ARRAY_SIZE && sizeof(mouseIsPressed) == MOUSE_KEY_ARRAY_SIZE && sizeof(mouseIsReleased) == MOUSE_KEY_ARRAY_SIZE, "mouse state arrays need to be of the indicated size");
 
     void onGlfwKeyEvent(GLFWwindow *window, int key, int scancode, int action, int mods) {
         if (!(key < 0) && key <= GLFW_KEY_LAST) {
@@ -173,12 +182,17 @@ namespace {
         return value > static_cast<int>(KeyCode::MOUSE_BUTTON_BEGIN) && value < static_cast<int>(KeyCode::MOUSE_BUTTON_END);
     }
 
+    bool isKeyboardCode(KeyCode keyCode) {
+        int value = static_cast<int>(keyCode);
+        return value > static_cast<int>(KeyCode::KEYBOARD_BEGIN) && value < static_cast<int>(KeyCode::KEYBOARD_END);
+    }
+
     bool testKey(KeyCode keyCode, bool const *mouseStates, bool const *keyStates) {
-        if (int key; isMouseCode(keyCode) && (key = translateMouseCode(keyCode)) != GLFW_KEY_UNKNOWN) {
+        if (int key; isMouseCode(keyCode) && (key = translateMouseCode(keyCode)) != GLFW_KEY_UNKNOWN && key <= GLFW_MOUSE_BUTTON_LAST) {
             return mouseStates[key];
         }
 
-        if (int key; (key = translateKeyCode(keyCode)) != GLFW_KEY_UNKNOWN && key < GLFW_KEY_LAST) {
+        if (int key; isKeyboardCode(keyCode) && (key = translateKeyCode(keyCode)) != GLFW_KEY_UNKNOWN && key <= GLFW_KEY_LAST) {
             return keyStates[key];
         }
 
@@ -186,10 +200,10 @@ namespace {
     }
 
     void clearKeyPressedReleaseStates() {
-        std::memset(keyIsPressed, 0, GLFW_KEY_LAST * sizeof(decltype(keyIsPressed[0])));
-        std::memset(keyIsReleased, 0, GLFW_KEY_LAST * sizeof(decltype(keyIsReleased[0])));
-        std::memset(mouseIsPressed, 0, GLFW_MOUSE_BUTTON_LAST * sizeof(decltype(mouseIsPressed[0])));
-        std::memset(mouseIsReleased, 0, GLFW_MOUSE_BUTTON_LAST * sizeof(decltype(mouseIsReleased[0])));
+        std::memset(keyIsPressed, 0, KEY_ARRAY_SIZE);
+        std::memset(keyIsReleased, 0, KEY_ARRAY_SIZE);
+        std::memset(mouseIsPressed, 0, MOUSE_KEY_ARRAY_SIZE);
+        std::memset(mouseIsReleased, 0, MOUSE_KEY_ARRAY_SIZE);
     }
 
 }
