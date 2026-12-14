@@ -20,6 +20,9 @@ namespace {
     bool mouseIsPressed[MOUSE_KEY_COUNT] = { false };
     bool mouseIsReleased[MOUSE_KEY_COUNT] = { false };
 
+    static_assert(sizeof(keyIsDown) == KEY_ARRAY_SIZE && sizeof(keyIsPressed) == KEY_ARRAY_SIZE && sizeof(keyIsReleased) == KEY_ARRAY_SIZE, "key state arrays need to be of the indicated size");
+    static_assert(sizeof(mouseIsDown) == MOUSE_KEY_ARRAY_SIZE && sizeof(mouseIsPressed) == MOUSE_KEY_ARRAY_SIZE && sizeof(mouseIsReleased) == MOUSE_KEY_ARRAY_SIZE, "mouse state arrays need to be of the indicated size");
+
     void onGlfwKeyEvent(GLFWwindow *window, int key, int scancode, int action, int mods) {
         if (!(key < 0) && key <= GLFW_KEY_LAST) {
             switch (action) {
