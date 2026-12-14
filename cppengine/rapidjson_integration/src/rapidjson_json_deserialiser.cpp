@@ -49,15 +49,34 @@ namespace {
         }
     }
 
+    template <typename T> requires(!std::same_as<T, bool> && !std::is_floating_point_v<T> && !std::same_as<T, std::string>)
+    struct RangeChecking {
+        template <typename U>
+        static bool inRange(U const &value) {
+            if constexpr(std::same_as<T, char> || std::same_as<T, unsigned char> || std::same_as<T, signed char>) {
+                return std::numeric_limits<T>::min() <= value && std::numeric_limits<T>::max() >= value;
+            } else {
+                return std::in_range<T>(value);
+            }
+        }
+    };
+
+
     template <typename T> requires (std::signed_integral<T> && !std::same_as<T, bool>)
     T read(rapidjson::Value const &value) {
         if constexpr (sizeof(T) <= sizeof(int)) {
             if (value.IsInt()) {
-                return value.GetInt();
+                auto v = value.GetInt();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
             }
         } else  {
             if (value.IsInt64()) {
-                return value.GetInt64();
+                auto v = value.GetInt64();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
             }
         }
 
@@ -68,11 +87,17 @@ namespace {
     T read(rapidjson::Value const &value) {
         if constexpr (sizeof(T) <= sizeof(unsigned int)) {
             if (value.IsUint()) {
-                return value.GetUint();
+                auto v =  value.GetUint();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
             }
         } else {
             if (value.IsUint64()) {
-                return value.GetUint64();
+                auto v = value.GetUint64();
+                if (RangeChecking<T>::inRange(v)) {
+                    return static_cast<T>(v);
+                }
             }
         }
 
@@ -230,10 +255,10 @@ namespace cppengine {
 
     ObjectHandle<RapidJsonDeserialiser::ObjectFrame> RapidJsonDeserialiser::ObjectFrame::getObject(
         std::string_view fieldName) const {
-        auto nameView = rapidjson::StringRef(fieldName.data(), fieldName.length());
+        auto nameView = rapidjson::Value(rapidjson::StringRef(fieldName.data(), fieldName.length()));
         const auto &it = object.FindMember(nameView);
 
-        if (it != object.MemberEnd()) {
+        if (it != object.MemberEnd() && it->value.IsObject()) {
             return createHandle<ObjectFrame>(it->name.GetString(), it->value.GetObject());
         }
 
@@ -243,10 +268,10 @@ namespace cppengine {
     ObjectHandle<RapidJsonDeserialiser::ArrayFrame> RapidJsonDeserialiser::ObjectFrame::getArray(
         std::string_view fieldName) const {
 
-        auto nameView = rapidjson::StringRef(fieldName.data(), fieldName.length());
+        auto nameView = rapidjson::Value(rapidjson::StringRef(fieldName.data(), fieldName.length()));
         const auto &it = object.FindMember(nameView);
 
-        if (it != object.MemberEnd()) {
+        if (it != object.MemberEnd() && it->value.IsArray()) {
             return createHandle<ArrayFrame>(it->value.GetArray());
         }
 
@@ -267,7 +292,7 @@ namespace cppengine {
 
     template <typename T> requires TriviallyIntrospectableType<T> || std::same_as<T, std::string>
     T RapidJsonDeserialiser::ObjectFrame::getValue(std::string_view fieldName) const {
-        auto nameView = rapidjson::StringRef(fieldName.data(), fieldName.length());
+        auto nameView = rapidjson::Value(rapidjson::StringRef(fieldName.data(), fieldName.length()));
         const auto &it = object.FindMember(nameView);
 
         if (it != object.MemberEnd()) {
