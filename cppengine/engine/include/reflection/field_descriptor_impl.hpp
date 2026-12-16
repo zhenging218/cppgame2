@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "reflection/type_descriptor.hpp"
+#include "reflection/field_handle.hpp"
 #include "mismatched_field_type_operation.hpp"
 
 namespace cppengine {

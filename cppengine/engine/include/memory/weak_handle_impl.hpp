@@ -6,7 +6,6 @@
 #define CPPGAME_WEAK_HANDLE_IMPL_HPP
 
 #include "memory/object_handle.hpp"
-#include "memory/weak_handle.hpp"
 
 namespace cppengine {
     template<typename T>

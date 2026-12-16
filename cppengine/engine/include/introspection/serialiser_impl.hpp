@@ -4,7 +4,6 @@
 #include <format>
 
 #include "introspection_traits.hpp"
-#include "serialiser.hpp"
 
 namespace cppengine {
   template<typename T> requires KeyStringConvertibleType<T>

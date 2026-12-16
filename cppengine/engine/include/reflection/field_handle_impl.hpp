@@ -5,8 +5,6 @@
 #ifndef CPPGAME_FIELD_HANDLE_IMPL_HPP
 #define CPPGAME_FIELD_HANDLE_IMPL_HPP
 
-#include "reflection/field_handle.hpp"
-
 namespace cppengine {
     template<typename T>
     FieldHandle<T>::FieldHandle(T const &reference) : value(std::in_place_index<0>, reference) {

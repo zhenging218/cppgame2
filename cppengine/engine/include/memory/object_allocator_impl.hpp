@@ -5,8 +5,8 @@
 #ifndef CPPGAME_OBJECT_ALLOCATOR_IMPL_HPP
 #define CPPGAME_OBJECT_ALLOCATOR_IMPL_HPP
 
-#include "memory/object_allocator.hpp"
 #include <cstdlib>
+#include <cstddef>
 #include <cstdint>
 
 namespace cppengine {
