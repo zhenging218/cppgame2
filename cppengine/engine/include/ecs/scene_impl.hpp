@@ -6,7 +6,6 @@
 #define CPPGAME_SCENE_IMPL_HPP
 
 #include "ecs/ecs_concepts.hpp"
-#include "ecs/scene.hpp"
 #include "component.hpp"
 #include "component_manager.hpp"
 #include "reflection/type_descriptor.hpp"

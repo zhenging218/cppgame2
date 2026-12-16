@@ -5,8 +5,6 @@
 #ifndef CPPGAME_REFERENCE_COUNTER_IMPL_HPP
 #define CPPGAME_REFERENCE_COUNTER_IMPL_HPP
 
-#include "memory/reference_counter.hpp"
-
 namespace cppengine {
     inline void ReferenceCounter::acquire() {
         ++strongCount;
