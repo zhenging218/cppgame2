@@ -30,6 +30,7 @@
         static constexpr bool defined_trait_v = true; \
         static constexpr bool pod_type_v = false; \
         static constexpr bool container_type_v = true; \
+        static constexpr  bool non_trivial_type_v = false; \
     }
 
 #define DECL_DOUBLE_TEMPLATE_CONTAINER_TYPE(TYPE_NAME) \
@@ -43,6 +44,7 @@
         static constexpr bool defined_trait_v = true; \
         static constexpr bool pod_type_v = false; \
         static constexpr bool container_type_v = true; \
+        static constexpr  bool non_trivial_type_v = false; \
     }
 
 namespace cppengine {
@@ -73,6 +75,7 @@ namespace cppengine {
         static constexpr bool defined_trait_v  = true;
         static constexpr bool pod_type_v = false;
         static constexpr bool container_type_v = true;
+        static constexpr  bool non_trivial_type_v = false;
     };
 
     template <typename T, std::size_t N>
@@ -85,6 +88,7 @@ namespace cppengine {
         static constexpr bool defined_trait_v  = true;
         static constexpr bool pod_type_v = false;
         static constexpr bool container_type_v = true;
+        static constexpr  bool non_trivial_type_v = false;
     };
 }
 

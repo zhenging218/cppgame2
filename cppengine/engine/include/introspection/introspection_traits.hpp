@@ -9,7 +9,7 @@
 namespace cppengine {
     template <typename T>
     concept NonTriviallyIntrospectableType =
-        TypeTraits<T>::defined_trait_v && !TypeMemberTraits<T>::pod_type_v;
+        TypeTraits<T>::defined_trait_v && TypeTraits<T>::non_trivial_type_v;
 
     template <typename T>
     concept TriviallyIntrospectableType =
