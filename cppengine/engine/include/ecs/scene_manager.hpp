@@ -54,4 +54,6 @@ namespace cppengine {
   };
 }
 
+#include "scene_manager_impl.hpp"
+
 #endif //CPPGAME_SCENE_MANAGER_HPP

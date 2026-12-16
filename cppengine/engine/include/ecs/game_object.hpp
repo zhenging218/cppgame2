@@ -43,4 +43,6 @@ namespace cppengine {
 
 }
 
+#include "ecs/game_object_impl.hpp"
+
 #endif //CPPGAME_GAME_OBJECT_HPP

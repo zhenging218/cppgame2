@@ -100,4 +100,6 @@ namespace cppengine {
     concept SceneSetupType = std::derived_from<T, SceneSetup>;
 }
 
+#include "scene_setup_impl.hpp"
+
 #endif //CPPGAME_SCENE_SETUP_HPP

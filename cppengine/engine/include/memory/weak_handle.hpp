@@ -4,6 +4,7 @@
 #include <cstddef>
 
 #include "memory/handle_traits.hpp"
+#include "memory/memory_control_block.hpp"
 
 namespace cppengine {
 
