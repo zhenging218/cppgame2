@@ -6,6 +6,7 @@
 
 #include "illegal_field_operation.hpp"
 #include "field_descriptor.hpp"
+#include "reflection_traits.hpp"
 
 namespace cppengine {
 

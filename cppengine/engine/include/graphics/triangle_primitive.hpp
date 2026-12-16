@@ -9,6 +9,8 @@ namespace cppengine {
     class TrianglePrimitive : public Renderable {
     public:
         [[nodiscard]] std::string_view getModelName() const override;
+
+        ~TrianglePrimitive() override = default;
     };
 }
 

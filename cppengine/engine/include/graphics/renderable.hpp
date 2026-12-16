@@ -3,6 +3,7 @@
 
 #include <string_view>
 #include "ecs/component.hpp"
+#include "reflection/type_descriptor.hpp"
 
 namespace cppengine {
     class DrawContext;
@@ -21,6 +22,6 @@ namespace cppengine {
     inline Renderable::~Renderable() = default;
 }
 
-DECL_TYPE_DESCRIPTOR(cppengine::Renderable, cppengine::Component)
+DECL_TYPE_DESCRIPTOR(cppengine::Renderable, cppengine::Component);
 
 #endif

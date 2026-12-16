@@ -5,6 +5,8 @@
 #include <iterator>
 
 namespace cppengine {
+    struct Vector2;
+
     class Matrix2x2 {
         static constexpr inline std::size_t value_count = 4;
     public:

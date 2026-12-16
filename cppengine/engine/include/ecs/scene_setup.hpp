@@ -13,6 +13,8 @@ namespace cppengine {
     class Scene;
     class SceneSetup;
 
+    class FieldDescriptor;
+
     template <typename T>
     class FieldValue;
 

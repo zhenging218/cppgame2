@@ -7,6 +7,8 @@
 
 namespace cppengine {
     class RendererContext;
+    struct Vector3;
+    class Texture;
 
     class Renderer {
     private:

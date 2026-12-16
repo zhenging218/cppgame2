@@ -2,6 +2,7 @@
 
 
 #include "gg_integration.hpp"
+#include "graphics/shader_location_name.hpp"
 
 namespace {
     using namespace cppengine;

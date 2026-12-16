@@ -3,13 +3,21 @@
 #include "model_handle.hpp"
 #include "uniform.hpp"
 
+#include <string>
+#include <map>
+
 namespace cppengine {
     struct Box2D;
     struct Triangle;
-    class Vectgor2;
+    class Vector2;
     class ShaderHandle;
     class Vector3;
     class Matrix4x4;
+
+    class TextureHandle;
+
+    template <typename T>
+    class ObjectHandle;
 
     class DrawContext {
     private:

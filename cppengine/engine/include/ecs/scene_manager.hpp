@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "ecs_concepts.hpp"
+#include "scene_setup.hpp"
 #include "ecs/enum_scene_state.hpp"
 #include "memory/object_handle.hpp"
 
@@ -16,7 +17,10 @@ namespace cppengine {
   class ComponentManager;
   class TransformManager;
 
-  class SceneSetup;
+  class Scene;
+
+  class CycleGenerator;
+  class IdGenerator;
 
   class SceneManager {
   private:

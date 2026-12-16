@@ -9,6 +9,8 @@ namespace cppengine {
     class Box2DPrimitive : public Renderable {
     public:
         [[nodiscard]] std::string_view getModelName() const override;
+
+        ~Box2DPrimitive() override = default;
     };
 }
 

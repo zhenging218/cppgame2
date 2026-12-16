@@ -4,8 +4,6 @@
 #include <functional>
 #include <span>
 #include <string_view>
-#include "string_literal.hpp"
-#include "reflection_traits.hpp"
 #include "member_descriptor.hpp"
 
 namespace cppengine {
@@ -34,7 +32,7 @@ namespace cppengine {
         static TypeDescriptor const *getRootDescriptor();
 
         template <typename T>
-        static bool isSuperType(TypeDescriptor const *descriptor);
+        static bool isSuperType(TypeDescriptor const *subType);
 
         static bool isSuperType(TypeDescriptor const *superType, TypeDescriptor const *subType);
     };
@@ -98,6 +96,13 @@ namespace cppengine {\
         static constexpr char const * getName() { return #NS_QUALIFIED_TYPE_NAME; } \
     }; \
 }
+
+#include "pod_traits.hpp"
+#include "string_traits.hpp"
+#include "collection_traits.hpp"
+#include "container_traits.hpp"
+#include "linear_traits.hpp"
+#include "renderer_traits.hpp"
 
 #define GET_DECL_TYPE_MACRO(_1, _2, MACRO, ...) MACRO
 #define DECL_TYPE_DESCRIPTOR(...) GET_DECL_TYPE_MACRO(__VA_ARGS__, DECL_POLY_TYPE, DECL_BASE_TYPE)(__VA_ARGS__)

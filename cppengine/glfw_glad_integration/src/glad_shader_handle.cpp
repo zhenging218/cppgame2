@@ -2,6 +2,9 @@
 
 
 #include "gg_integration.hpp"
+#include "graphics/shader_helper.hpp"
+#include "graphics/shader_location_name.hpp"
+#include "maths/math_helper.hpp"
 
 namespace {
     using namespace cppengine;

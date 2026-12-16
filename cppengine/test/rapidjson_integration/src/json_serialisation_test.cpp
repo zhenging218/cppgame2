@@ -8,6 +8,7 @@
 #include <string>
 
 #include "test.hpp"
+#include "reflection/type_descriptor.hpp"
 
 namespace {
   using namespace cppengine;
