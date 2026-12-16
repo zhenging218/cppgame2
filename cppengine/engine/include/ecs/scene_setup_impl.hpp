@@ -7,6 +7,7 @@
 
 #include "ecs/ecs_concepts.hpp"
 #include "ecs/scene_setup.hpp"
+#include "reflection/field_descriptor.hpp"
 
 namespace cppengine {
     template<typename T, typename... Args> requires ComponentType<T>

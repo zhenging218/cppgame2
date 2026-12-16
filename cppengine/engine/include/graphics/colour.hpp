@@ -1,6 +1,9 @@
 #ifndef COLOUR_HPP
 #define COLOUR_HPP
 
+#include <cstddef>
+#include <iterator>
+
 namespace cppengine {
     struct Colour {
         static constexpr std::size_t value_count = 4;

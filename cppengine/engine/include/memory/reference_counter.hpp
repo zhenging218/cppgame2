@@ -25,7 +25,8 @@ namespace cppengine {
         [[nodiscard]] inline value_type getAcquireCount() const;
         [[nodiscard]] inline value_type getWeakAcquireCount() const;
     };
-
 }
+
+#include "memory/reference_counter_impl.hpp"
 
 #endif //CPPGAME_REFERENCE_COUNTER_HPP

@@ -106,4 +106,6 @@ namespace cppengine {
 
 }
 
+#include "memory/object_handle_impl.hpp"
+
 #endif

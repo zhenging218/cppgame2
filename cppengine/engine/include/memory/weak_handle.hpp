@@ -3,6 +3,8 @@
 
 #include <cstddef>
 
+#include "memory/handle_traits.hpp"
+
 namespace cppengine {
 
     template <typename T>
@@ -81,5 +83,7 @@ namespace cppengine {
     };
 
 }
+
+#include "memory/weak_handle_impl.hpp"
 
 #endif

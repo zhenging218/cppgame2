@@ -54,4 +54,6 @@ namespace cppengine {
     };
 }
 
+#include "reflection/field_descriptor_impl.hpp"
+
 #endif //FIELD_DESCRIPTOR_HPP

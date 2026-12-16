@@ -1,7 +1,9 @@
 #ifndef QUATERNION_HPP
 #define QUATERNION_HPP
 
-#include <ostream>
+#include <cstdint>
+#include <iterator>
+
 namespace cppengine {
     class Vector3;
     class Matrix4x4;

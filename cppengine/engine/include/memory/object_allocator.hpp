@@ -195,7 +195,8 @@ namespace cppengine {
         void visit(U &&visitor);
 
     };
-
 }
+
+#include "memory/object_allocator_impl.hpp"
 
 #endif

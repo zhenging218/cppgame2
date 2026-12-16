@@ -1,7 +1,8 @@
 #ifndef VECTOR4_HPP
 #define VECTOR4_HPP
 
-#include "reflection/type_descriptor.hpp"
+#include <cstdint>
+#include <iterator>
 
 namespace cppengine {
     class Vector4 {

@@ -7,6 +7,8 @@
 #include "maths/vector3.hpp"
 #include "maths/matrix4x4.hpp"
 
+#include "reflection/type_descriptor.hpp"
+
 // TODO: reference this 3D game engine transform hierarchy in java and impl in c++
 //       https://github.com/BennyQBD/3DGameEngine/blob/master/src/com/base/engine/core/Transform.java
 

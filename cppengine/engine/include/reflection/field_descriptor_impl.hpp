@@ -5,7 +5,11 @@
 #ifndef CPPGAME_FIELD_DESCRIPTOR_IMPL_HPP
 #define CPPGAME_FIELD_DESCRIPTOR_IMPL_HPP
 
-#include "field_descriptor.hpp"
+#include <stdexcept>
+#include <string>
+#include <string_view>
+
+#include "reflection/type_descriptor.hpp"
 #include "mismatched_field_type_operation.hpp"
 
 namespace cppengine {

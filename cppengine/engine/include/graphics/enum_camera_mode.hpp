@@ -1,6 +1,8 @@
 #ifndef ENUM_CAMERA_MODE_HPP
 #define ENUM_CAMERA_MODE_HPP
 
+#include <compare>
+
 namespace cppengine {
     enum class CameraMode {
         MODE_2D = 1,

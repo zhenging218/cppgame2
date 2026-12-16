@@ -3,6 +3,7 @@
 #include <map>
 #include <optional>
 
+#include "reflection/type_descriptor.hpp"
 #include "ecs/component.hpp"
 
 namespace cppengine {

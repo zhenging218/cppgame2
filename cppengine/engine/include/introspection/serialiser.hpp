@@ -105,4 +105,6 @@ namespace cppengine {
     inline Serialiser::~Serialiser() = default;
 }
 
+#include "introspection/serialiser_impl.hpp"
+
 #endif

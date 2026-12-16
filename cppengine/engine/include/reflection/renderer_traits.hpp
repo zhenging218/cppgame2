@@ -5,6 +5,9 @@
 #ifndef CPPGAME_RENDERER_TRAITS_HPP
 #define CPPGAME_RENDERER_TRAITS_HPP
 
+#include <cstddef>
+#include "reflection/reflection_traits.hpp"
+
 #include "graphics/colour.hpp"
 
 #include "string_literal.hpp"

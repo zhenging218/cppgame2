@@ -5,6 +5,8 @@
 #ifndef CPPGAME_HANDLE_TRAITS_HPP
 #define CPPGAME_HANDLE_TRAITS_HPP
 
+#include <concepts>
+
 namespace cppengine {
     template <typename T, typename U>
     concept ConvertibleHandles = std::convertible_to<U*, T*>;

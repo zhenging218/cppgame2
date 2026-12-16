@@ -1,9 +1,8 @@
 #ifndef VECTOR2_HPP
 #define VECTOR2_HPP
 
-#include "reflection/type_descriptor.hpp"
-
-#include <ostream>
+#include <cstdint>
+#include <iterator>
 
 namespace cppengine {
     class Vector2 {

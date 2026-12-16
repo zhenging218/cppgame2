@@ -66,6 +66,8 @@ namespace cppengine {
 
 }
 
+#include "reflection/type_descriptor_impl.hpp"
+
 #define ENABLE_REFLECTION() \
     template <typename T> \
     friend struct cppengine::TypeMemberTraits \

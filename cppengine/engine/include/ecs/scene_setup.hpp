@@ -5,6 +5,8 @@
 #ifndef CPPGAME_SCENE_SETUP_HPP
 #define CPPGAME_SCENE_SETUP_HPP
 
+#include "reflection/field_handle.hpp"
+
 namespace cppengine {
 
     class Scene;

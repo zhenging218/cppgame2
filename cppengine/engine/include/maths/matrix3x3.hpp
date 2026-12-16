@@ -1,7 +1,8 @@
 #ifndef MATRIX3X3_HPP
 #define MATRIX3X3_HPP
 
-#include <ostream>
+#include <cstdint>
+#include <iterator>
 
 namespace cppengine {
     class Vector3;

@@ -1,8 +1,6 @@
 #ifndef MATRIX2X2_HPP
 #define MATRIX2X2_HPP
 
-#include <ostream>
-
 namespace cppengine {
     class Matrix2x2 {
         static constexpr inline std::size_t value_count = 4;

@@ -140,4 +140,6 @@ namespace cppengine {
     inline Deserialiser::~Deserialiser() = default;
 }
 
+#include "introspection/deserialiser_impl.hpp"
+
 #endif
