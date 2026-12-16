@@ -11,7 +11,6 @@
 #include "ecs_concepts.hpp"
 #include "memory/object_handle.hpp"
 
-
 namespace cppengine {
     class Transform;
     class Component;

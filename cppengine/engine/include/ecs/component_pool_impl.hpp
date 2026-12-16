@@ -6,7 +6,6 @@
 #define COMPONENT_POOL_IMPL_HPP
 
 #include "ecs/ecs_concepts.hpp"
-#include "ecs/component_pool.hpp"
 #include "ecs/enum_component_state.hpp"
 #include "ecs/component.hpp"
 

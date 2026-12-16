@@ -1,6 +1,8 @@
 #ifndef MATRIX4X4_HPP
 #define MATRIX4X4_HPP
 
+#include <cstddef>
+
 namespace cppengine {
     class Vector3;
     class Vector4;

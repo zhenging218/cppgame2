@@ -6,12 +6,11 @@
 #define CPPGAME_RENDERER_TRAITS_HPP
 
 #include <cstddef>
-#include "reflection/reflection_traits.hpp"
 
 #include "graphics/colour.hpp"
 
-#include "string_literal.hpp"
-#include "reflection_traits.hpp"
+#include "reflection/string_literal.hpp"
+#include "reflection/reflection_traits.hpp"
 
 #define DECL_RENDER_TYPE(TYPE_NAME) \
     template <> \

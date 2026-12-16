@@ -5,6 +5,10 @@
 #ifndef CPPGAME_SCENE_SETUP_HPP
 #define CPPGAME_SCENE_SETUP_HPP
 
+#include <cstdint>
+#include <cstddef>
+#include <string_view>
+
 #include "ecs_concepts.hpp"
 #include "reflection/field_handle.hpp"
 
