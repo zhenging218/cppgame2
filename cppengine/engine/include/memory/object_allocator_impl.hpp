@@ -7,6 +7,7 @@
 
 #include <cstdlib>
 #include <cstddef>
+#include <cstdint>
 
 namespace cppengine {
 
