@@ -4,8 +4,6 @@
 #include <cstddef>
 #include <iterator>
 
-#include "linear_traits_def.hpp"
-
 namespace cppengine {
     struct Vector2 {
     public:
@@ -80,6 +78,11 @@ namespace cppengine {
     float magnitude(Vector2 const& v);
     Vector2 normalise(Vector2 const& v);
 
+}
+
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
     DECL_LINEAR_TYPE(Vector2);
 }
 

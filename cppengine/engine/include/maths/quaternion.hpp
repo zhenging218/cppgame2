@@ -4,8 +4,6 @@
 #include <cstddef>
 #include <iterator>
 
-#include "linear_traits_def.hpp"
-
 namespace cppengine {
     class Vector3;
     class Matrix4x4;
@@ -75,7 +73,11 @@ namespace cppengine {
 
     float magnitude(Quaternion const& q);
     Quaternion normalise(Quaternion const& q);
+}
 
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
     DECL_LINEAR_TYPE(Quaternion);
 }
 

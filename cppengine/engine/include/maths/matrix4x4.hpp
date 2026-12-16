@@ -4,8 +4,6 @@
 #include <cstddef>
 #include <iterator>
 
-#include "linear_traits_def.hpp"
-
 namespace cppengine {
     class Vector3;
     class Vector4;
@@ -114,8 +112,13 @@ namespace cppengine {
     Matrix4x4 rotate(Quaternion const &q);
     Matrix4x4 scale(Vector3 const &s);
 
-    DECL_LINEAR_TYPE(Matrix4x4);
 
+}
+
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
+    DECL_LINEAR_TYPE(Matrix4x4);
 }
 
 #undef DECL_LINEAR_TYPE

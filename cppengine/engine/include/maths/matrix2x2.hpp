@@ -1,10 +1,8 @@
 #ifndef MATRIX2X2_HPP
 #define MATRIX2X2_HPP
 
-#include <cstdint>
+#include <cstddef>
 #include <iterator>
-
-#include "linear_traits_def.hpp"
 
 namespace cppengine {
     struct Vector2;
@@ -89,6 +87,12 @@ namespace cppengine {
     Matrix2x2 transpose(Matrix2x2 const& m);
 
 
+
+}
+
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
     DECL_LINEAR_TYPE(Matrix2x2);
 }
 
