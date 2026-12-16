@@ -80,6 +80,7 @@ namespace cppengine {\
         static constexpr bool pod_type_v = false; \
         static constexpr bool container_type_v = false; \
         static constexpr bool non_trivial_type_v = true; \
+        static constexpr std::size_t size = sizeof(type); \
         static constexpr StringLiteral name{ #NS_QUALIFIED_TYPE_NAME };\
         static constexpr char const * getName() { return name.data(); } \
     }; \
@@ -95,6 +96,7 @@ namespace cppengine {\
         static constexpr bool pod_type_v = false; \
         static constexpr bool container_type_v = false; \
         static constexpr bool non_trivial_type_v = true; \
+        static constexpr std::size_t size = sizeof(type); \
         static constexpr StringLiteral name{ #NS_QUALIFIED_TYPE_NAME }; \
         static constexpr char const * getName() { return name.data(); } \
     }; \
