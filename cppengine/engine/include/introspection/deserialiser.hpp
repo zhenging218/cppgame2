@@ -1,7 +1,7 @@
 #ifndef DESERIALISER_HPP
 #define DESERIALISER_HPP
 
-#include "reflection/type_descriptor.hpp"
+#include "memory/object_handle.hpp"
 #include "introspection_traits.hpp"
 
 namespace cppengine {

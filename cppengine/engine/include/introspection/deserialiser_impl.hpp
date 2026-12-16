@@ -6,7 +6,6 @@
 #define CPPGAME_DESERIALISER_IMPL_HPP
 
 #include "introspection_traits.hpp"
-#include "deserialiser.hpp"
 #include "reflection/type_descriptor.hpp"
 
 namespace cppengine {

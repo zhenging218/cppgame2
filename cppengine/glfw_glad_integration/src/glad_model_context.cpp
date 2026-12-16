@@ -1,6 +1,7 @@
-#include "engine.hpp"
-#include "gg_integration.hpp"
 
+#include "gg_integration.hpp"
+#include "maths/box_2d.hpp"
+#include "maths/triangle.hpp"
 
 namespace cppengine {
 

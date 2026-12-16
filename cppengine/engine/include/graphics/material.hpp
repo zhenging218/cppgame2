@@ -1,8 +1,11 @@
 #ifndef MATERIAL_HPP
 #define MATERIAL_HPP
+
 #include <map>
 #include <optional>
 
+#include "enum_shader_id.hpp"
+#include "uniform.hpp"
 #include "reflection/type_descriptor.hpp"
 #include "ecs/component.hpp"
 

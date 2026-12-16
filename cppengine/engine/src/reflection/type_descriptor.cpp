@@ -1,7 +1,7 @@
-#include "engine.hpp"
+#include "reflection/type_descriptor.hpp"
 
 namespace cppengine {
-    TypeDescriptor::~TypeDescriptor() {}
+    TypeDescriptor::~TypeDescriptor() = default;
 
     bool TypeDescriptor::isSuperType(TypeDescriptor const *superType, TypeDescriptor const *subType) {
         if (superType == subType) {

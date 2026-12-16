@@ -1,6 +1,7 @@
 #ifndef RENDERABLE_HPP
 #define RENDERABLE_HPP
 
+#include <string_view>
 #include "ecs/component.hpp"
 
 namespace cppengine {

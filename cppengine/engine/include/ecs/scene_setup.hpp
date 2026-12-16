@@ -5,6 +5,7 @@
 #ifndef CPPGAME_SCENE_SETUP_HPP
 #define CPPGAME_SCENE_SETUP_HPP
 
+#include "ecs_concepts.hpp"
 #include "reflection/field_handle.hpp"
 
 namespace cppengine {

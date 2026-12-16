@@ -5,6 +5,8 @@
 #ifndef CPPGAME_SCENE_MANAGER_IMPL_HPP
 #define CPPGAME_SCENE_MANAGER_IMPL_HPP
 
+#include "scene_setup.hpp"
+
 namespace cppengine {
   template<typename T, typename... Rest>
   std::vector<std::tuple<ObjectHandle<T>, ObjectHandle<Rest>...>> SceneManager::getAllComponentSets() const {

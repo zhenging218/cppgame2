@@ -6,6 +6,8 @@
 namespace cppengine {
     struct Box2D;
     struct Triangle;
+    class Vectgor2;
+    class ShaderHandle;
     class Vector3;
     class Matrix4x4;
 

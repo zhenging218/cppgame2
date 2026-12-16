@@ -1,6 +1,6 @@
 #include <filesystem>
 
-#include "engine.hpp"
+
 #include "gg_integration.hpp"
 
 namespace {

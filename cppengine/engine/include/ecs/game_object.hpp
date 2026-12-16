@@ -14,6 +14,8 @@
 
 namespace cppengine {
     class Transform;
+    class Component;
+    class Scene;
 
     class GameObject {
     private:

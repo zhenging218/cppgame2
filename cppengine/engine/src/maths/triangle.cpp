@@ -1,4 +1,6 @@
-#include "engine.hpp"
+
+
+#include "maths/triangle.hpp"
 
 namespace cppengine {
     Triangle::vertex_type& Triangle::operator[](int i) {

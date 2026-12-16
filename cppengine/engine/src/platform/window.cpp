@@ -1,4 +1,8 @@
-#include "engine.hpp"
+
+
+#include "platform/window.hpp"
+
+#include "platform/window_context.hpp"
 
 namespace cppengine {
     Window::Window() : context(nullptr) {

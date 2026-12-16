@@ -1,7 +1,7 @@
 #ifndef TEXTURE_HPP
 #define TEXTURE_HPP
 #include <cstdint>
-#include <string>
+#include <string_view>
 
 #include "reflection/type_descriptor.hpp"
 

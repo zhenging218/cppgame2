@@ -1,6 +1,9 @@
 #ifndef VECTOR3_HPP
 #define VECTOR3_HPP
 
+#include <cstdint>
+#include <iterator>
+
 namespace cppengine {
     class Quaternion;
 

@@ -1,5 +1,7 @@
 #ifndef BOX_2D_PRIMITIVE_HPP
 #define BOX_2D_PRIMITIVE_HPP
+
+#include <string_view>
 #include "renderable.hpp"
 #include "maths/box_2d.hpp"
 

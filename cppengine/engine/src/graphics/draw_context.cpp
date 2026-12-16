@@ -1,4 +1,4 @@
-#include "engine.hpp"
+
 
 namespace cppengine {
     void DrawContext::renderTriangle(Triangle const &triangle, Matrix4x4 const &transform) {

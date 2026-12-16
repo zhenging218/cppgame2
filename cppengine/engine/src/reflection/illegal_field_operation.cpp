@@ -2,7 +2,11 @@
 // Created by Admin on 19/10/2026.
 //
 
-#include "engine.hpp"
+#include "reflection/illegal_field_operation.hpp"
+
+#include <format>
+
+#include "reflection/type_descriptor.hpp"
 
 namespace cppengine {
     IllegalFieldOperation::IllegalFieldOperation(TypeDescriptor const *owner, TypeDescriptor const *field, std::string_view fieldName)

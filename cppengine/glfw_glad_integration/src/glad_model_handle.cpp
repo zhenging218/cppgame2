@@ -1,5 +1,6 @@
-#include "engine.hpp"
+
 #include "gg_integration.hpp"
+#include "graphics/enum_attribute_location.hpp"
 
 namespace {
     using namespace cppengine;

@@ -2,6 +2,8 @@
 #define RENDERER_HPP
 
 #include "memory/object_handle.hpp"
+#include "enum_model_id.hpp"
+#include "enum_shader_id.hpp"
 
 namespace cppengine {
     class RendererContext;

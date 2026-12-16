@@ -5,8 +5,8 @@
 #ifndef CPPGAME_SCENE_SETUP_IMPL_HPP
 #define CPPGAME_SCENE_SETUP_IMPL_HPP
 
+#include <cstdint>
 #include "ecs/ecs_concepts.hpp"
-#include "ecs/scene_setup.hpp"
 #include "reflection/field_descriptor.hpp"
 
 namespace cppengine {

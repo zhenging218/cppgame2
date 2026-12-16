@@ -1,5 +1,7 @@
 #ifndef TRIANGLE_PRIMITIVE_HPP
 #define TRIANGLE_PRIMITIVE_HPP
+
+#include <string_view>
 #include "renderable.hpp"
 #include "maths/triangle.hpp"
 

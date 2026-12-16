@@ -2,7 +2,11 @@
 // Created by Admin on 14/11/2026.
 //
 
-#include "engine.hpp"
+
+#include "reflection/mismatched_field_type_operation.hpp"
+#include "reflection/type_descriptor.hpp"
+
+#include <format>
 
 namespace cppengine {
     MismatchedFieldTypeOperation::MismatchedFieldTypeOperation(TypeDescriptor const *owner, TypeDescriptor const *field, std::string_view fieldName)

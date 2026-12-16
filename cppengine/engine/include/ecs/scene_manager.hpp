@@ -5,7 +5,9 @@
 #ifndef CPPGAME_SCENE_MANAGER_HPP
 #define CPPGAME_SCENE_MANAGER_HPP
 
-#include "ecs/scene_setup.hpp"
+#include <vector>
+
+#include "ecs_concepts.hpp"
 #include "ecs/enum_scene_state.hpp"
 #include "memory/object_handle.hpp"
 
@@ -13,6 +15,8 @@ namespace cppengine {
 
   class ComponentManager;
   class TransformManager;
+
+  class SceneSetup;
 
   class SceneManager {
   private:
