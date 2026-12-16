@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <iterator>
 
+#include "renderer_traits_def.hpp"
+
 namespace cppengine {
     struct Colour {
         static constexpr std::size_t value_count = 4;
@@ -65,6 +67,10 @@ namespace cppengine {
     Colour operator*(const float v, Colour const &rhs);
 
     bool operator==(Colour const &lhs, Colour const &rhs);
+
+    DECL_RENDER_TYPE(Colour);
 }
+
+#undef DECL_RENDER_TYPE
 
 #endif

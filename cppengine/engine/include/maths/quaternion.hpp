@@ -1,8 +1,10 @@
 #ifndef QUATERNION_HPP
 #define QUATERNION_HPP
 
-#include <cstdint>
+#include <cstddef>
 #include <iterator>
+
+#include "linear_traits_def.hpp"
 
 namespace cppengine {
     class Vector3;
@@ -73,6 +75,9 @@ namespace cppengine {
 
     float magnitude(Quaternion const& q);
     Quaternion normalise(Quaternion const& q);
+
+    DECL_LINEAR_TYPE(Quaternion);
 }
 
+#undef DECL_LINEAR_TYPE
 #endif

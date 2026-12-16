@@ -1,8 +1,10 @@
 #ifndef VECTOR3_HPP
 #define VECTOR3_HPP
 
-#include <cstdint>
+#include <cstddef>
 #include <iterator>
+
+#include "linear_traits_def.hpp"
 
 namespace cppengine {
     class Quaternion;
@@ -84,6 +86,9 @@ namespace cppengine {
     float magnitude(Vector3 const& v);
     Vector3 normalise(Vector3 const& v);
     Vector3 cross(Vector3 const& lhs, Vector3 const& rhs);
+
+    DECL_LINEAR_TYPE(Vector3);
 }
 
+#undef DECL_LINEAR_TYPE
 #endif

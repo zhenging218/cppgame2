@@ -30,6 +30,4 @@
 #include "triangle_primitive.hpp"
 #include "box2d_primitive.hpp"
 
-#include "renderer_traits.hpp"
-
 #endif

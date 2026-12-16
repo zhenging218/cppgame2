@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <iterator>
 
+#include "linear_traits_def.hpp"
+
 namespace cppengine {
     struct Vector2;
 
@@ -86,6 +88,9 @@ namespace cppengine {
     float determinant(Matrix2x2 const& m);
     Matrix2x2 transpose(Matrix2x2 const& m);
 
+
+    DECL_LINEAR_TYPE(Matrix2x2);
 }
 
+#undef DECL_LINEAR_TYPE
 #endif

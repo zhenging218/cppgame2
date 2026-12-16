@@ -2,7 +2,6 @@
 #define BOX_2D_HPP
 
 #include <cstdint>
-#include <iterator>
 
 #include "maths/vector3.hpp"
 #include "maths/math_helper.hpp"

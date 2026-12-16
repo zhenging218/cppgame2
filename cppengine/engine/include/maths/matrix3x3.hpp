@@ -1,8 +1,10 @@
 #ifndef MATRIX3X3_HPP
 #define MATRIX3X3_HPP
 
-#include <cstdint>
+#include <cstddef>
 #include <iterator>
+
+#include "linear_traits_def.hpp"
 
 namespace cppengine {
     class Vector3;
@@ -86,6 +88,8 @@ namespace cppengine {
     float determinant(Matrix3x3 const& m);
     Matrix3x3 transpose(Matrix3x3 const& m);
 
+    DECL_LINEAR_TYPE(Matrix3x3);
 }
 
+#undef DECL_LINEAR_TYPE
 #endif

@@ -1,8 +1,10 @@
 #ifndef VECTOR2_HPP
 #define VECTOR2_HPP
 
-#include <cstdint>
+#include <cstddef>
 #include <iterator>
+
+#include "linear_traits_def.hpp"
 
 namespace cppengine {
     struct Vector2 {
@@ -77,6 +79,9 @@ namespace cppengine {
     float dot(Vector2 const& lhs, Vector2 const &rhs);
     float magnitude(Vector2 const& v);
     Vector2 normalise(Vector2 const& v);
+
+    DECL_LINEAR_TYPE(Vector2);
 }
 
+#undef DECL_LINEAR_TYPE
 #endif

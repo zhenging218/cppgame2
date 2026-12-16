@@ -1,18 +1,17 @@
 //
-// Created by Admin on 14/11/2026.
+// Created by Admin on 16/12/2026.
 //
 
-#ifndef CPPGAME_RENDERER_TRAITS_HPP
-#define CPPGAME_RENDERER_TRAITS_HPP
+#ifndef LINEAR_TRAITS_HPP
+#define LINEAR_TRAITS_HPP
 
 #include <cstddef>
-
-#include "graphics/colour.hpp"
-
 #include "reflection/string_literal.hpp"
 #include "reflection/reflection_traits.hpp"
 
-#define DECL_RENDER_TYPE(TYPE_NAME) \
+#endif
+
+#define DECL_LINEAR_TYPE(TYPE_NAME) \
     template <> \
     struct TypeTraits<TYPE_NAME> { \
         using type = TYPE_NAME; \
@@ -25,12 +24,3 @@
         static constexpr bool container_type_v = false; \
         static constexpr  bool non_trivial_type_v = false; \
     }
-
-namespace cppengine {
-
-    DECL_RENDER_TYPE(Colour);
-}
-
-#undef DECL_RENDER_TYPE
-
-#endif //CPPGAME_RENDERER_TRAITS_HPP

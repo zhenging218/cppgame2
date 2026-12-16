@@ -1,8 +1,10 @@
 #ifndef VECTOR4_HPP
 #define VECTOR4_HPP
 
-#include <cstdint>
+#include <cstddef>
 #include <iterator>
+
+#include "linear_traits_def.hpp"
 
 namespace cppengine {
     class Vector4 {
@@ -73,6 +75,9 @@ namespace cppengine {
     float dot(Vector4 const& lhs, Vector4 const& rhs);
     float magnitude(Vector4 const& v);
     Vector4 normalise(Vector4 const& v);
+
+    DECL_LINEAR_TYPE(Vector4);
 }
 
+#undef DECL_LINEAR_TYPE
 #endif

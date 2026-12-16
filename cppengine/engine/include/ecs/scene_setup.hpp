@@ -10,6 +10,7 @@
 #include <string_view>
 
 #include "ecs_concepts.hpp"
+#include "memory/object_handle.hpp"
 #include "reflection/field_handle.hpp"
 
 namespace cppengine {
