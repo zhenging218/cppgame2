@@ -1,4 +1,7 @@
-#include "engine.hpp"
+
+#include "maths/vector3.hpp"
+#include "maths/quaternion.hpp"
+
 #include <cmath>
 #include <limits>
 #include <numbers>

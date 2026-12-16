@@ -5,7 +5,13 @@
 #ifndef CPPGAME_MISMATCHEDFIELDTYPEOPERATION_HPP
 #define CPPGAME_MISMATCHEDFIELDTYPEOPERATION_HPP
 
+#include <stdexcept>
+#include <string>
+#include <string_view>
+
 namespace cppengine {
+    class TypeDescriptor;
+
     class MismatchedFieldTypeOperation : public std::exception {
     private:
         std::string message;

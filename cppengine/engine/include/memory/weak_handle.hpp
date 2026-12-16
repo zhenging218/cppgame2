@@ -3,6 +3,9 @@
 
 #include <cstddef>
 
+#include "memory/handle_traits.hpp"
+#include "memory/memory_control_block.hpp"
+
 namespace cppengine {
 
     template <typename T>
@@ -81,5 +84,7 @@ namespace cppengine {
     };
 
 }
+
+#include "memory/weak_handle_impl.hpp"
 
 #endif

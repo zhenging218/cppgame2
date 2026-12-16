@@ -46,4 +46,6 @@ namespace cppengine {
     };
 }
 
+#include "reflection/field_handle_impl.hpp"
+
 #endif //CPPGAME_FIELD_HANDLE_HPP

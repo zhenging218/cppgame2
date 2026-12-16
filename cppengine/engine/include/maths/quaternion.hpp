@@ -1,7 +1,9 @@
 #ifndef QUATERNION_HPP
 #define QUATERNION_HPP
 
-#include <ostream>
+#include <cstddef>
+#include <iterator>
+
 namespace cppengine {
     class Vector3;
     class Matrix4x4;
@@ -73,4 +75,11 @@ namespace cppengine {
     Quaternion normalise(Quaternion const& q);
 }
 
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
+    DECL_LINEAR_TYPE(Quaternion);
+}
+
+#undef DECL_LINEAR_TYPE
 #endif

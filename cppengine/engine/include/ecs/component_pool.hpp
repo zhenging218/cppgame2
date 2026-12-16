@@ -57,4 +57,6 @@ namespace cppengine {
 
 }
 
+#include "ecs/component_pool_impl.hpp"
+
 #endif //COMPONENT_POOL_HPP

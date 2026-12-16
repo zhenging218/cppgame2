@@ -5,8 +5,8 @@
 #ifndef CPPGAME_GAME_OBJECT_IMPL_HPP
 #define CPPGAME_GAME_OBJECT_IMPL_HPP
 
+#include "scene.hpp"
 #include "ecs/ecs_concepts.hpp"
-#include "ecs/game_object.hpp"
 
 namespace cppengine {
 

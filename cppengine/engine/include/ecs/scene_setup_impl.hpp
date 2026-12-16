@@ -5,15 +5,17 @@
 #ifndef CPPGAME_SCENE_SETUP_IMPL_HPP
 #define CPPGAME_SCENE_SETUP_IMPL_HPP
 
+#include <cstdint>
 #include "ecs/ecs_concepts.hpp"
-#include "ecs/scene_setup.hpp"
+#include "reflection/field_descriptor.hpp"
+#include "scene.hpp"
 
 namespace cppengine {
     template<typename T, typename... Args> requires ComponentType<T>
     ComponentProxy<T> GameObjectProxy::addComponent(Args &&... args) const {
-        auto component = sceneSetup->scene->setupComponent<T>(id, std::forward<Args>(args)...);
+        auto component = sceneSetup->scene->template setupComponent<T>(id, std::forward<Args>(args)...);
 
-        if (component != nullptr || (component = sceneSetup->scene->getComponentExact<T>(id)) != nullptr) {
+        if (component != nullptr || (component = sceneSetup->scene->template getComponentExact<T>(id)) != nullptr) {
             return { id, component, sceneSetup };
         }
         return { 0, nullptr, nullptr };
@@ -21,7 +23,7 @@ namespace cppengine {
 
     template<typename T> requires ComponentType<T>
     ComponentProxy<T> GameObjectProxy::getComponent() const {
-        auto component = sceneSetup->scene->getComponent<T>(id);
+        auto component = sceneSetup->scene->template getComponent<T>(id);
         if (component != nullptr) {
             return { id, component, sceneSetup };
         }

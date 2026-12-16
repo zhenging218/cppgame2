@@ -2,7 +2,7 @@
 // Created by Admin on 18/10/2026.
 //
 
-#include "engine.hpp"
+#include "reflection/field_descriptor.hpp"
 
 namespace cppengine {
     FieldDescriptor::FieldDescriptor(char const *name_, TypeDescriptor const *owner_, TypeDescriptor const *descriptor_,

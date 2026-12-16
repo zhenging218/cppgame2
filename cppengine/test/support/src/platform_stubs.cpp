@@ -4,7 +4,14 @@
 // They let the test executables link against the core engine alone.
 //
 
-#include "engine.hpp"
+
+#include "graphics/renderer.hpp"
+#include "graphics/renderer_context.hpp"
+#include "memory/object_handle.hpp"
+#include "platform/input.hpp"
+#include "platform/input_context.hpp"
+#include "platform/window.hpp"
+#include "platform/window_context.hpp"
 
 namespace cppengine {
     ObjectHandle<WindowContext> Window::createContext() {

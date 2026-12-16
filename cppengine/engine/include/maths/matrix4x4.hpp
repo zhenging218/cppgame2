@@ -1,7 +1,8 @@
 #ifndef MATRIX4X4_HPP
 #define MATRIX4X4_HPP
 
-#include <ostream>
+#include <cstddef>
+#include <iterator>
 
 namespace cppengine {
     class Vector3;
@@ -111,6 +112,14 @@ namespace cppengine {
     Matrix4x4 rotate(Quaternion const &q);
     Matrix4x4 scale(Vector3 const &s);
 
+
 }
 
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
+    DECL_LINEAR_TYPE(Matrix4x4);
+}
+
+#undef DECL_LINEAR_TYPE
 #endif

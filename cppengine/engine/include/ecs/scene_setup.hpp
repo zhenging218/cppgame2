@@ -5,10 +5,20 @@
 #ifndef CPPGAME_SCENE_SETUP_HPP
 #define CPPGAME_SCENE_SETUP_HPP
 
+#include <cstdint>
+#include <cstddef>
+#include <string_view>
+
+#include "ecs_concepts.hpp"
+#include "memory/object_handle.hpp"
+#include "reflection/field_handle.hpp"
+
 namespace cppengine {
 
     class Scene;
     class SceneSetup;
+
+    class FieldDescriptor;
 
     template <typename T>
     class FieldValue;
@@ -97,5 +107,7 @@ namespace cppengine {
     template <typename T>
     concept SceneSetupType = std::derived_from<T, SceneSetup>;
 }
+
+#include "scene_setup_impl.hpp"
 
 #endif //CPPGAME_SCENE_SETUP_HPP

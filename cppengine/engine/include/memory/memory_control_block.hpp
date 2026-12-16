@@ -83,7 +83,8 @@ namespace cppengine {
         inline void release(ControlBlock &c);
         inline void weakRelease(ControlBlock &c);
     }
-
 }
+
+#include "memory/memory_control_block_impl.hpp"
 
 #endif

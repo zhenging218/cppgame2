@@ -8,7 +8,7 @@ namespace cppengine {
     private:
 
     public:
-        CameraMode getMode() const override;
+        [[nodiscard]] CameraMode getMode() const override;
         ~Camera2D() override = default;
     };
 }

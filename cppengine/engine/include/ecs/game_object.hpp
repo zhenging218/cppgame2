@@ -11,9 +11,10 @@
 #include "ecs_concepts.hpp"
 #include "memory/object_handle.hpp"
 
-
 namespace cppengine {
     class Transform;
+    class Component;
+    class Scene;
 
     class GameObject {
     private:
@@ -42,5 +43,7 @@ namespace cppengine {
     };
 
 }
+
+#include "ecs/game_object_impl.hpp"
 
 #endif //CPPGAME_GAME_OBJECT_HPP

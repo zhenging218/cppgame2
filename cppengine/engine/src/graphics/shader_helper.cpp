@@ -1,6 +1,6 @@
 #include <filesystem>
 
-#include "engine.hpp"
+
 
 namespace cppengine {
     namespace ShaderHelper {

@@ -1,4 +1,6 @@
-#include "engine.hpp"
+
+
+#include "graphics/camera_2d.hpp"
 
 namespace cppengine {
     CameraMode Camera2D::getMode() const {

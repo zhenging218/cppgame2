@@ -1,7 +1,7 @@
 #include <mutex>
 #include <shared_mutex>
 
-#include "engine.hpp"
+
 #include "gg_integration.hpp"
 
 namespace {

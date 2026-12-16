@@ -3,6 +3,8 @@
 
 #include "serialiser.hpp"
 
+#include <ostream>
+
 namespace cppengine {
     class OStreamSerialiser : public Serialiser {
     private:
@@ -60,13 +62,13 @@ namespace cppengine {
     };
 
     inline OStreamSerialiser::~OStreamSerialiser() = default;
-}
 
-template <typename T> requires (cppengine::NonTriviallyIntrospectableType<T> || cppengine::IterableSerialisableType<T>)
-std::ostream &operator<<(std::ostream &os, T const &value) {
-    cppengine::OStreamSerialiser serialiser{os};
-    serialiser.serialise(value);
-    return os;
+    template <typename T> requires ((NonTriviallyIntrospectableType<T> || IterableSerialisableType<T>) && !std::is_convertible_v<T const &, std::string>)
+    std::ostream &operator<<(std::ostream &os, T const &value) {
+        cppengine::OStreamSerialiser serialiser{os};
+        serialiser.serialise(value);
+        return os;
+    }
 }
 
 #endif

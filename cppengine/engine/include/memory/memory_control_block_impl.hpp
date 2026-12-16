@@ -5,8 +5,7 @@
 #ifndef CPPGAME_MEMORY_CONTROL_BLOCK_IMPL_HPP
 #define CPPGAME_MEMORY_CONTROL_BLOCK_IMPL_HPP
 
-#include "memory/memory_control_block.hpp"
-#include "memory/reference_counter_impl.hpp"
+#include "memory/reference_counter.hpp"
 
 namespace cppengine {
     template <typename T>

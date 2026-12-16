@@ -7,9 +7,10 @@
 #include <exception>
 
 #include <string>
-#include "field_descriptor.hpp"
 
 namespace cppengine {
+    class TypeDescriptor;
+
     class IllegalFieldOperation : public std::exception {
     private:
         std::string message;

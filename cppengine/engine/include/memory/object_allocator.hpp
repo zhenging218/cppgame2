@@ -136,7 +136,7 @@ namespace cppengine {
         static constexpr std::size_t BLOCK_HEADER_SIZE = sizeof(MemoryBlockInfo);
         static constexpr std::size_t OBJECT_SIZE = sizeof(T);
 
-        static constexpr std::size_t MEMORY_ALIGN = std::max(std::initializer_list{
+        static constexpr std::size_t MEMORY_ALIGN = std::max({
             alignof(void*), alignof(PageInfo), alignof(MemoryBlockInfo), alignof(object_type)
         });
 
@@ -195,7 +195,8 @@ namespace cppengine {
         void visit(U &&visitor);
 
     };
-
 }
+
+#include "memory/object_allocator_impl.hpp"
 
 #endif

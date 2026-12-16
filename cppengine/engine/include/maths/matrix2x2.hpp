@@ -1,9 +1,12 @@
 #ifndef MATRIX2X2_HPP
 #define MATRIX2X2_HPP
 
-#include <ostream>
+#include <cstddef>
+#include <iterator>
 
 namespace cppengine {
+    struct Vector2;
+
     class Matrix2x2 {
         static constexpr inline std::size_t value_count = 4;
     public:
@@ -83,6 +86,15 @@ namespace cppengine {
     float determinant(Matrix2x2 const& m);
     Matrix2x2 transpose(Matrix2x2 const& m);
 
+
+
 }
 
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
+    DECL_LINEAR_TYPE(Matrix2x2);
+}
+
+#undef DECL_LINEAR_TYPE
 #endif

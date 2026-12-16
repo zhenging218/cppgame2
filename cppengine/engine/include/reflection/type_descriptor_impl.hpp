@@ -1,11 +1,12 @@
 #ifndef TYPE_DESCRIPTOR_IMPL_HPP
 #define TYPE_DESCRIPTOR_IMPL_HPP
 
-#include "type_descriptor.hpp"
 #include <type_traits>
 #include <vector>
 
 #include "illegal_field_operation.hpp"
+#include "field_descriptor.hpp"
+#include "reflection_traits.hpp"
 
 namespace cppengine {
 

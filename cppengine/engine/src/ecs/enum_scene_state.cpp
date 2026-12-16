@@ -1,4 +1,6 @@
-#include "engine.hpp"
+
+
+#include "ecs/enum_scene_state.hpp"
 
 namespace cppengine {
     SceneState &operator++(SceneState &s) {

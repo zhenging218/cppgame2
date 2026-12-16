@@ -1,6 +1,7 @@
 #ifndef RAYLIB_HASH_HELPER_HPP
 #define RAYLIB_HASH_HELPER_HPP
 #include <string_view>
+#include <cstdint>
 
 namespace cppengine {
     namespace HashHelper {

@@ -1,7 +1,8 @@
 #ifndef MATRIX3X3_HPP
 #define MATRIX3X3_HPP
 
-#include <ostream>
+#include <cstddef>
+#include <iterator>
 
 namespace cppengine {
     class Vector3;
@@ -87,4 +88,11 @@ namespace cppengine {
 
 }
 
+#include "linear_traits_def.hpp"
+
+namespace cppengine {
+    DECL_LINEAR_TYPE(Matrix3x3);
+}
+
+#undef DECL_LINEAR_TYPE
 #endif

@@ -4,8 +4,6 @@
 #include <functional>
 #include <span>
 #include <string_view>
-#include "string_literal.hpp"
-#include "reflection_traits.hpp"
 #include "member_descriptor.hpp"
 
 namespace cppengine {
@@ -34,7 +32,7 @@ namespace cppengine {
         static TypeDescriptor const *getRootDescriptor();
 
         template <typename T>
-        static bool isSuperType(TypeDescriptor const *descriptor);
+        static bool isSuperType(TypeDescriptor const *subType);
 
         static bool isSuperType(TypeDescriptor const *superType, TypeDescriptor const *subType);
     };
@@ -66,6 +64,8 @@ namespace cppengine {
 
 }
 
+#include "reflection/type_descriptor_impl.hpp"
+
 #define ENABLE_REFLECTION() \
     template <typename T> \
     friend struct cppengine::TypeMemberTraits \
@@ -79,6 +79,8 @@ namespace cppengine {\
         static constexpr bool defined_trait_v = true; \
         static constexpr bool pod_type_v = false; \
         static constexpr bool container_type_v = false; \
+        static constexpr bool non_trivial_type_v = true; \
+        static constexpr std::size_t size = sizeof(type); \
         static constexpr StringLiteral name{ #NS_QUALIFIED_TYPE_NAME };\
         static constexpr char const * getName() { return name.data(); } \
     }; \
@@ -93,9 +95,17 @@ namespace cppengine {\
         static constexpr bool defined_trait_v = true; \
         static constexpr bool pod_type_v = false; \
         static constexpr bool container_type_v = false; \
-        static constexpr char const * getName() { return #NS_QUALIFIED_TYPE_NAME; } \
+        static constexpr bool non_trivial_type_v = true; \
+        static constexpr std::size_t size = sizeof(type); \
+        static constexpr StringLiteral name{ #NS_QUALIFIED_TYPE_NAME }; \
+        static constexpr char const * getName() { return name.data(); } \
     }; \
 }
+
+#include "pod_traits.hpp"
+#include "string_traits.hpp"
+#include "collection_traits.hpp"
+#include "container_traits.hpp"
 
 #define GET_DECL_TYPE_MACRO(_1, _2, MACRO, ...) MACRO
 #define DECL_TYPE_DESCRIPTOR(...) GET_DECL_TYPE_MACRO(__VA_ARGS__, DECL_POLY_TYPE, DECL_BASE_TYPE)(__VA_ARGS__)

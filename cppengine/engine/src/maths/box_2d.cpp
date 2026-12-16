@@ -1,4 +1,5 @@
-#include "engine.hpp"
+
+#include "maths/box_2d.hpp"
 
 namespace cppengine {
     Box2D::vertex_type& Box2D::operator[](int i) {

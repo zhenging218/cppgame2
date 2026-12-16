@@ -1,7 +1,23 @@
 #include <cmath>
 #include <iostream>
 
-#include "engine.hpp"
+#include "graphics/renderer.hpp"
+
+#include "ecs/scene_manager.hpp"
+#include "graphics/camera.hpp"
+#include "graphics/draw_context.hpp"
+#include "graphics/enum_camera_mode.hpp"
+#include "graphics/material.hpp"
+#include "graphics/model_context.hpp"
+#include "graphics/model_handle.hpp"
+#include "graphics/renderable.hpp"
+#include "graphics/renderer_context.hpp"
+#include "graphics/texture_context.hpp"
+#include "graphics/texture_handle.hpp"
+#include "maths/box_2d.hpp"
+#include "maths/rectangle_2d.hpp"
+#include "maths/transform.hpp"
+#include "maths/triangle.hpp"
 
 namespace {
     using namespace cppengine;

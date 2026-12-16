@@ -5,7 +5,8 @@
 #ifndef CPPGAME_COMPONENT_MANAGER_IMPL_HPP
 #define CPPGAME_COMPONENT_MANAGER_IMPL_HPP
 
-#include "ecs/component_manager.hpp"
+#include "reflection/type_descriptor.hpp"
+#include "component_pool.hpp"
 
 namespace cppengine {
     template<typename T, typename... Args>

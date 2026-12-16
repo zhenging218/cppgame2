@@ -5,7 +5,10 @@
 #ifndef CPPGAME_SCENE_MANAGER_HPP
 #define CPPGAME_SCENE_MANAGER_HPP
 
-#include "ecs/scene_setup.hpp"
+#include <vector>
+
+#include "ecs_concepts.hpp"
+#include "scene_setup.hpp"
 #include "ecs/enum_scene_state.hpp"
 #include "memory/object_handle.hpp"
 
@@ -13,6 +16,11 @@ namespace cppengine {
 
   class ComponentManager;
   class TransformManager;
+
+  class Scene;
+
+  class CycleGenerator;
+  class IdGenerator;
 
   class SceneManager {
   private:
@@ -53,5 +61,7 @@ namespace cppengine {
     [[nodiscard]] std::vector<std::tuple<ObjectHandle<T>, ObjectHandle<Rest>...>> getAllComponentSets() const;
   };
 }
+
+#include "scene_manager_impl.hpp"
 
 #endif //CPPGAME_SCENE_MANAGER_HPP

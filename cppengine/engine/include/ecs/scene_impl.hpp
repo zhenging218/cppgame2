@@ -7,6 +7,10 @@
 
 #include "ecs/ecs_concepts.hpp"
 #include "ecs/scene.hpp"
+#include "component.hpp"
+#include "component_manager.hpp"
+#include "reflection/type_descriptor.hpp"
+#include "ecs/enum_component_state.hpp"
 
 namespace cppengine {
     template<typename T> requires ComponentType<T>

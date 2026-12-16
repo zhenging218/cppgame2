@@ -7,6 +7,7 @@
 
 #include "memory/object_allocator.hpp"
 #include <cstdlib>
+#include <cstdint>
 
 namespace cppengine {
 

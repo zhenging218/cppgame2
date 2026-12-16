@@ -5,6 +5,7 @@
 #ifndef CPPGAME_OBJECT_HANDLE_IMPL_HPP
 #define CPPGAME_OBJECT_HANDLE_IMPL_HPP
 
+#include <utility>
 #include "memory/object_handle.hpp"
 
 namespace cppengine {

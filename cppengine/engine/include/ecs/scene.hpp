@@ -95,4 +95,6 @@ namespace cppengine {
     };
 }
 
+#include "scene_impl.hpp"
+
 #endif //SCENE_HPP

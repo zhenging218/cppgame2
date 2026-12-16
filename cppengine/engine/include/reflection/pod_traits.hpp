@@ -1,6 +1,9 @@
 #ifndef POD_DESCRIPTOR_HPP
 #define POD_DESCRIPTOR_HPP
 
+#include <cstddef>
+#include "reflection/reflection_traits.hpp"
+
 #define DECL_POD_TYPE(TYPE_NAME) \
     template <> \
     struct TypeTraits<TYPE_NAME> { \
@@ -12,6 +15,7 @@
         static constexpr bool defined_trait_v = true; \
         static constexpr bool pod_type_v = true; \
         static constexpr bool container_type_v = false; \
+        static constexpr  bool non_trivial_type_v = false; \
     }
 
 namespace cppengine {

@@ -40,4 +40,6 @@ namespace cppengine {
     };
 }
 
+#include "ecs/component_manager_impl.hpp"
+
 #endif //COMPONENT_MANAGER_HPP

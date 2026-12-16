@@ -1,4 +1,6 @@
-#include "engine.hpp"
+
+
+#include "platform/time.hpp"
 
 namespace cppengine {
     Time::Time() : before(std::chrono::high_resolution_clock::now()), dt(0.f) {

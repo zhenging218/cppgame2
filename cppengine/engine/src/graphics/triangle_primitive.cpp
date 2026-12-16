@@ -1,4 +1,8 @@
-#include "engine.hpp"
+
+
+#include "graphics/triangle_primitive.hpp"
+
+#include "graphics/enum_model_id.hpp"
 
 namespace cppengine {
 
