@@ -94,6 +94,7 @@ namespace cppengine {\
         static constexpr bool defined_trait_v = true; \
         static constexpr bool pod_type_v = false; \
         static constexpr bool container_type_v = false; \
+        static constexpr bool non_trivial_type_v = true; \
         static constexpr char const * getName() { return #NS_QUALIFIED_TYPE_NAME; } \
     }; \
 }
