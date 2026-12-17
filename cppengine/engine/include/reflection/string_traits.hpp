@@ -9,7 +9,6 @@
 #include <string>
 
 #include "string_literal.hpp"
-#include "reflection_traits.hpp"
 
 namespace cppengine {
     template <>

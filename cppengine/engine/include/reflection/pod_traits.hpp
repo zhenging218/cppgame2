@@ -2,7 +2,6 @@
 #define POD_DESCRIPTOR_HPP
 
 #include <cstddef>
-#include "reflection/reflection_traits.hpp"
 
 #define DECL_POD_TYPE(TYPE_NAME) \
     template <> \

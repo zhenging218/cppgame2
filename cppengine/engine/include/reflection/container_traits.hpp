@@ -18,7 +18,6 @@
 #include <unordered_set>
 #include <forward_list>
 
-#include "reflection_traits.hpp"
 #include "string_literal.hpp"
 
 #define DECL_SINGLE_TEMPLATE_CONTAINER_TYPE(TYPE_NAME) \

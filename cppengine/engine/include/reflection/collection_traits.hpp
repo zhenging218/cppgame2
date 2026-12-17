@@ -9,7 +9,6 @@
 #include <utility>
 
 #include "string_literal.hpp"
-#include "reflection_traits.hpp"
 
 #include <tuple>
 #include <variant>

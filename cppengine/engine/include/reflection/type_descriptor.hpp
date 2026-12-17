@@ -5,7 +5,9 @@
 #include <type_traits>
 #include <span>
 #include <string_view>
-#include "member_descriptor.hpp"
+#include <cstddef>
+
+#include "reflection_traits.hpp"
 
 namespace cppengine {
 
