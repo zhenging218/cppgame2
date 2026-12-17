@@ -1,4 +1,8 @@
-#include "maths/maths.hpp"
+#include "maths/matrix4x4.hpp"
+#include "maths/vector3.hpp"
+#include "maths/vector4.hpp"
+#include "maths/quaternion.hpp"
+#include "maths/math_helper.hpp"
 
 #include <limits>
 #include <cstdlib>

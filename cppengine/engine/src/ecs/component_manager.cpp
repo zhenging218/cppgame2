@@ -2,7 +2,7 @@
 // Created by Admin on 31/10/2026.
 //
 
-#include "ecs/ecs.hpp"
+#include "ecs/component_manager.hpp"
 
 namespace cppengine {
     ObjectHandle<ComponentPool> ComponentManager::getComponentPool(TypeDescriptor const *descriptor) {

@@ -5,7 +5,8 @@
 #include <ranges>
 #include <utility>
 
-#include "ecs/ecs.hpp"
+#include "ecs/scene.hpp"
+#include "ecs/transform_manager.hpp"
 
 namespace cppengine {
 

@@ -2,7 +2,7 @@
 // Created by Admin on 2/11/2026.
 //
 
-#include "ecs/ecs.hpp"
+#include "ecs/scene_setup.hpp"
 
 namespace cppengine {
     std::string_view GameObjectProxy::getName() const {

@@ -2,7 +2,8 @@
 // Created by Admin on 31/10/2026.
 //
 
-#include "ecs/ecs.hpp"
+#include "ecs/component.hpp"
+#include "ecs/game_object.hpp"
 
 namespace cppengine {
     std::uint64_t Component::getStamp() const {

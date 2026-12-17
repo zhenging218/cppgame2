@@ -2,7 +2,8 @@
 // Created by zyiu on 3/11/2026.
 //
 
-#include "ecs/ecs.hpp"
+#include "ecs/scene_manager.hpp"
+#include "ecs/transform_manager.hpp"
 
 namespace {
   using namespace cppengine;

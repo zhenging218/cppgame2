@@ -2,7 +2,7 @@
 // Created by Admin on 5/11/2026.
 //
 
-#include "graphics/graphics.hpp"
+#include "graphics/hash_helper.hpp"
 
 namespace cppengine::HashHelper {
     size_t StringHash::operator()(const char *txt) const {
