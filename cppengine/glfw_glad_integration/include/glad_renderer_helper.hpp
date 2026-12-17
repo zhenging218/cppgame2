@@ -4,7 +4,6 @@
 
 #ifndef CPPGAME_GLAD_RENDERER_HELPER_HPP
 #define CPPGAME_GLAD_RENDERER_HELPER_HPP
-#include <string_view>
 
 namespace cppengine {
     namespace GladRendererHelper {

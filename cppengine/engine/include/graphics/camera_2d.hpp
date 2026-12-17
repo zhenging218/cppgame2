@@ -1,6 +1,7 @@
 #ifndef CAMERA_2D_HPP
 #define CAMERA_2D_HPP
 
+#include "enum_camera_mode.hpp"
 #include "camera.hpp"
 
 namespace cppengine {

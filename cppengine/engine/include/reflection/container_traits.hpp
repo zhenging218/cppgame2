@@ -5,6 +5,8 @@
 #ifndef CONTAINER_TRAITS_CPP
 #define CONTAINER_TRAITS_CPP
 
+#include <array>
+#include <cstddef>
 #include <vector>
 #include <list>
 #include <stack>

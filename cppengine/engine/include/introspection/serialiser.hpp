@@ -1,9 +1,10 @@
 #ifndef SERIALISER_HPP
 #define SERIALISER_HPP
 
+#include <ostream>
+#include <string_view>
 #include <string>
 
-#include "reflection/type_descriptor.hpp"
 #include "introspection_traits.hpp"
 #include "memory/object_handle.hpp"
 

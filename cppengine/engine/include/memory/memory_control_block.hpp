@@ -1,6 +1,8 @@
 #ifndef MEMORY_CONTROL_BLOCK_HPP
 #define MEMORY_CONTROL_BLOCK_HPP
 
+#include <cstddef>
+#include <type_traits>
 #include <variant>
 
 #include "memory_deallocator.hpp"

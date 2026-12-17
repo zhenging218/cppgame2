@@ -5,6 +5,8 @@
 #ifndef CPPGAME_FIELD_DESCRIPTOR_IMPL_HPP
 #define CPPGAME_FIELD_DESCRIPTOR_IMPL_HPP
 
+#include <utility>
+
 #include "reflection/type_descriptor.hpp"
 #include "reflection/field_handle.hpp"
 #include "mismatched_field_type_operation.hpp"

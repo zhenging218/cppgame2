@@ -5,6 +5,8 @@
 #ifndef CPPGAME_REFLECTION_TRAITS_HPP
 #define CPPGAME_REFLECTION_TRAITS_HPP
 
+#include <type_traits>
+
 #include "string_literal.hpp"
 
 namespace cppengine {

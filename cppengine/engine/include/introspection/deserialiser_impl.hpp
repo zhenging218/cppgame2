@@ -6,6 +6,8 @@
 #define CPPGAME_DESERIALISER_IMPL_HPP
 
 #include <format>
+#include <stdexcept>
+#include <utility>
 
 #include "introspection_traits.hpp"
 #include "reflection/type_descriptor.hpp"

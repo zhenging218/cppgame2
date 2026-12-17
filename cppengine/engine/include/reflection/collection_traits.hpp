@@ -5,6 +5,9 @@
 #ifndef CPPGAME_COLLECTION_TRAITS_HPP
 #define CPPGAME_COLLECTION_TRAITS_HPP
 
+#include <cstddef>
+#include <utility>
+
 #include "string_literal.hpp"
 #include "reflection_traits.hpp"
 

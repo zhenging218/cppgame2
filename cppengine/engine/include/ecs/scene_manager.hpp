@@ -13,6 +13,7 @@
 #include "ecs_concepts.hpp"
 #include "ecs/enum_scene_state.hpp"
 #include "memory/object_handle.hpp"
+#include "ecs/scene_setup.hpp"
 
 namespace cppengine {
 

@@ -9,6 +9,7 @@
 #include <variant>
 
 #include "enum_shader_id.hpp"
+#include "texture.hpp"
 #include "uniform.hpp"
 #include "reflection/type_descriptor.hpp"
 #include "ecs/component.hpp"

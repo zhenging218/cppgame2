@@ -5,6 +5,8 @@
 #ifndef CPPGAME_SCENE_IMPL_HPP
 #define CPPGAME_SCENE_IMPL_HPP
 
+#include <utility>
+
 #include "ecs/ecs_concepts.hpp"
 #include "component.hpp"
 #include "component_manager.hpp"

@@ -1,6 +1,8 @@
 #ifndef TRIANGLE_HPP
 #define TRIANGLE_HPP
 
+#include <type_traits>
+#include <utility>
 #include <cstdint>
 
 #include "maths/vector3.hpp"

@@ -6,6 +6,7 @@
 #define CPPGAME_SCENE_SETUP_HPP
 
 #include <cstdint>
+#include <cstddef>
 #include <string_view>
 #include <concepts>
 

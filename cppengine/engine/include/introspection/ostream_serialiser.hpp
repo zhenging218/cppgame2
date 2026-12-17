@@ -1,9 +1,12 @@
 #ifndef OSTREAM_SERIALISER_HPP
 #define OSTREAM_SERIALISER_HPP
 
-#include "serialiser.hpp"
-
 #include <ostream>
+#include <string>
+#include <string_view>
+#include <type_traits>
+
+#include "serialiser.hpp"
 
 namespace cppengine {
     class OStreamSerialiser : public Serialiser {

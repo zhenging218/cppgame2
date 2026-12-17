@@ -1,6 +1,8 @@
 #ifndef TYPE_DESCRIPTOR_H
 #define TYPE_DESCRIPTOR_H
 
+#include <concepts>
+#include <type_traits>
 #include <span>
 #include <string_view>
 #include "member_descriptor.hpp"
