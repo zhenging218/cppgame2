@@ -5,7 +5,7 @@
 #include <iterator>
 
 namespace cppengine {
-    struct Vector2 {
+    class Vector2 {
     public:
         static constexpr inline std::size_t value_count = 2;
         union {

@@ -6,7 +6,7 @@
 #define CPPGAME_GAME_OBJECT_HPP
 
 #include <cstdint>
-#include <string>
+#include <string_view>
 
 #include "ecs_concepts.hpp"
 #include "memory/object_handle.hpp"

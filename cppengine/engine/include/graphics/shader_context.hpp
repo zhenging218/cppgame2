@@ -4,6 +4,8 @@
 #include "shader_handle.hpp"
 #include "memory/object_handle.hpp"
 
+#include <string_view>
+
 namespace cppengine {
     class ShaderContext {
     private:

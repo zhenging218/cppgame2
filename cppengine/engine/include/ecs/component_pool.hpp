@@ -6,7 +6,6 @@
 #define COMPONENT_POOL_HPP
 
 #include <cstdint>
-#include <functional>
 
 #include "memory/object_allocator.hpp"
 #include "ecs/ecs_concepts.hpp"

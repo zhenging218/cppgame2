@@ -1,7 +1,6 @@
 #ifndef INTROSPECTION_TRAITS_HPP
 #define INTROSPECTION_TRAITS_HPP
 #include <charconv>
-#include <format>
 #include <variant>
 
 #include "reflection/reflection.hpp"

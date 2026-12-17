@@ -2,6 +2,7 @@
 #define SHADER_HELPER_HPP
 #include <string>
 #include <utility>
+#include <string_view>
 
 namespace cppengine {
     namespace ShaderHelper {

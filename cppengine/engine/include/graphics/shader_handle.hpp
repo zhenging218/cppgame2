@@ -1,6 +1,7 @@
 #ifndef SHADER_HANDLE_HPP
 #define SHADER_HANDLE_HPP
 #include <string>
+#include <cstdint>
 
 #include "enum_shader_id.hpp"
 #include "memory/object_handle.hpp"
@@ -19,7 +20,7 @@ namespace cppengine {
     private:
 
     public:
-        virtual ShaderID getId() const = 0;
+        [[nodiscard]] virtual ShaderID getId() const = 0;
 
         virtual void bindShader() = 0;
 

@@ -25,7 +25,6 @@
 #include "texture_context.hpp"
 #include "shader_context.hpp"
 #include "renderer_context.hpp"
-#include "draw_context.hpp"
 #include "renderer.hpp"
 #include "triangle_primitive.hpp"
 #include "box2d_primitive.hpp"

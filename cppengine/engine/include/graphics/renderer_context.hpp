@@ -2,17 +2,19 @@
 #define GRAPHICS_CONTEXT_HPP
 
 #include "memory/object_handle.hpp"
-#include "enum_camera_mode.hpp"
 #include "shader_context.hpp"
 #include "texture_context.hpp"
-#include "texture.hpp"
 #include "maths/rectangle_2d.hpp"
-#include "maths/transform.hpp"
+
+#include <utility>
 
 namespace cppengine {
     class DrawContext;
     class ModelContext;
     class ShaderContext;
+
+    struct Rectangle2D;
+    class Matrix4x4;
 
     class RendererContext {
     public:

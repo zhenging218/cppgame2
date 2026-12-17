@@ -1,8 +1,6 @@
 #ifndef SERIALIZER_IMPL_HPP
 #define SERIALIZER_IMPL_HPP
 
-#include <format>
-
 #include "introspection_traits.hpp"
 
 namespace cppengine {
