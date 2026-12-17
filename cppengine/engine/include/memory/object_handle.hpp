@@ -1,6 +1,9 @@
 #ifndef OBJECT_HANDLE_HPP
 #define OBJECT_HANDLE_HPP
 
+#include <cstddef>
+#include <type_traits>
+
 #include "handle_traits.hpp"
 #include "memory_control_block.hpp"
 

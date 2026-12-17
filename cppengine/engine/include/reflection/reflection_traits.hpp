@@ -5,6 +5,8 @@
 #ifndef CPPGAME_REFLECTION_TRAITS_HPP
 #define CPPGAME_REFLECTION_TRAITS_HPP
 
+#include <cstddef>
+
 #include "string_literal.hpp"
 
 namespace cppengine {
@@ -56,5 +58,10 @@ namespace cppengine {
         return StringLiteral{""};
     }
 }
+
+#include "pod_traits.hpp"
+#include "string_traits.hpp"
+#include "collection_traits.hpp"
+#include "container_traits.hpp"
 
 #endif //CPPGAME_REFLECTION_TRAITS_HPP

@@ -9,6 +9,8 @@
 #include <type_traits>
 #include <functional>
 #include <concepts>
+#include <type_traits>
+#include <utility>
 
 namespace cppengine {
     template <typename T, StringLiteral name, typename U, U T::* member = nullptr, auto getter = nullptr, auto setter = nullptr>

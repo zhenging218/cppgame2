@@ -5,9 +5,7 @@
 #ifndef CPPGAME_FIELD_DESCRIPTOR_IMPL_HPP
 #define CPPGAME_FIELD_DESCRIPTOR_IMPL_HPP
 
-#include <stdexcept>
-#include <string>
-#include <string_view>
+#include <utility>
 
 #include "reflection/type_descriptor.hpp"
 #include "reflection/field_handle.hpp"

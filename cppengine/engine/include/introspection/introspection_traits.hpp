@@ -1,10 +1,17 @@
 #ifndef INTROSPECTION_TRAITS_HPP
 #define INTROSPECTION_TRAITS_HPP
 #include <charconv>
-#include <format>
 #include <variant>
+#include <concepts>
+#include <iterator>
+#include <string>
+#include <string_view>
+#include <tuple>
+#include <type_traits>
+#include <utility>
+#include <cstddef>
 
-#include "reflection/reflection.hpp"
+#include "reflection/reflection_traits.hpp"
 
 namespace cppengine {
     template <typename T>

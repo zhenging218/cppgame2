@@ -1,7 +1,7 @@
 #ifndef GLAD_MODEL_HANDLE_HPP
 #define GLAD_MODEL_HANDLE_HPP
+
 #include <cstdint>
-#include <string>
 
 #include "graphics/model_handle.hpp"
 

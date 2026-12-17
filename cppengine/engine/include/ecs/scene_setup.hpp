@@ -8,10 +8,10 @@
 #include <cstdint>
 #include <cstddef>
 #include <string_view>
+#include <concepts>
 
 #include "ecs_concepts.hpp"
 #include "memory/object_handle.hpp"
-#include "reflection/field_handle.hpp"
 
 namespace cppengine {
 
@@ -22,6 +22,9 @@ namespace cppengine {
 
     template <typename T>
     class FieldValue;
+
+    template <typename T>
+    class FieldHandle;
 
     template <typename T> requires ComponentType<T>
     class ComponentProxy;

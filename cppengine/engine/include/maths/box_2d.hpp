@@ -1,6 +1,8 @@
 #ifndef BOX_2D_HPP
 #define BOX_2D_HPP
 
+#include <type_traits>
+#include <utility>
 #include <cstdint>
 
 #include "maths/vector3.hpp"

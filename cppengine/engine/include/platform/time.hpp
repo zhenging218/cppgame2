@@ -2,6 +2,7 @@
 #define TIME_HPP
 
 #include <chrono>
+#include <utility>
 
 namespace cppengine {
     class Time {

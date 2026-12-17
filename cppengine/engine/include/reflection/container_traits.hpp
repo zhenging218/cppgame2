@@ -5,6 +5,8 @@
 #ifndef CONTAINER_TRAITS_CPP
 #define CONTAINER_TRAITS_CPP
 
+#include <array>
+#include <cstddef>
 #include <vector>
 #include <list>
 #include <stack>
@@ -16,7 +18,6 @@
 #include <unordered_set>
 #include <forward_list>
 
-#include "reflection_traits.hpp"
 #include "string_literal.hpp"
 
 #define DECL_SINGLE_TEMPLATE_CONTAINER_TYPE(TYPE_NAME) \

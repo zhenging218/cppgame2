@@ -4,7 +4,7 @@
 #include "uniform.hpp"
 
 #include <string>
-#include <map>
+#include <unordered_map>
 
 namespace cppengine {
     struct Box2D;

@@ -5,7 +5,7 @@
 #ifndef CPPGAME_MISMATCHEDFIELDTYPEOPERATION_HPP
 #define CPPGAME_MISMATCHEDFIELDTYPEOPERATION_HPP
 
-#include <stdexcept>
+#include <exception>
 #include <string>
 #include <string_view>
 

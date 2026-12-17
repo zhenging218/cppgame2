@@ -1,6 +1,13 @@
 #ifndef DESERIALISER_HPP
 #define DESERIALISER_HPP
 
+#include <cstddef>
+#include <istream>
+#include <string>
+#include <string_view>
+#include <unordered_map>
+#include <variant>
+
 #include "memory/object_handle.hpp"
 #include "introspection_traits.hpp"
 

@@ -2,6 +2,7 @@
 #define TEXTURE_HPP
 #include <cstdint>
 #include <string_view>
+#include <string>
 
 #include "reflection/type_descriptor.hpp"
 

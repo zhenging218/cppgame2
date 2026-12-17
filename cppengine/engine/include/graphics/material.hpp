@@ -1,10 +1,15 @@
 #ifndef MATERIAL_HPP
 #define MATERIAL_HPP
 
-#include <map>
+#include <unordered_map>
 #include <optional>
+#include <string>
+#include <string_view>
+#include <type_traits>
+#include <variant>
 
 #include "enum_shader_id.hpp"
+#include "texture.hpp"
 #include "uniform.hpp"
 #include "reflection/type_descriptor.hpp"
 #include "ecs/component.hpp"

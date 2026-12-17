@@ -1,7 +1,5 @@
 #ifndef GLAD_SHADER_HELPER_HPP
 #define GLAD_SHADER_HELPER_HPP
-#include <format>
-#include <stdexcept>
 
 #include "glad/gl.h"
 

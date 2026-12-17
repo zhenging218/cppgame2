@@ -4,7 +4,8 @@
 #include "memory/object_handle.hpp"
 #include "enum_model_id.hpp"
 #include "model_handle.hpp"
-#include <string>
+#include <string_view>
+#include <cstdint>
 
 namespace cppengine {
 

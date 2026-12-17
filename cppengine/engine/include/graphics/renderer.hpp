@@ -5,9 +5,12 @@
 #include "enum_model_id.hpp"
 #include "enum_shader_id.hpp"
 
+#include <cstdint>
+#include <string_view>
+
 namespace cppengine {
     class RendererContext;
-    struct Vector3;
+    class Vector3;
     class Texture;
 
     class Renderer {

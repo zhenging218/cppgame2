@@ -13,6 +13,8 @@
 #include <functional>
 #include <string_view>
 #include <vector>
+#include <cstdint>
+#include <utility>
 
 #include "memory/object_handle.hpp"
 #include "ecs/ecs_concepts.hpp"

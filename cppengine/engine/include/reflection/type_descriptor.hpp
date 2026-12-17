@@ -1,10 +1,13 @@
 #ifndef TYPE_DESCRIPTOR_H
 #define TYPE_DESCRIPTOR_H
 
-#include <functional>
+#include <concepts>
+#include <type_traits>
 #include <span>
 #include <string_view>
-#include "member_descriptor.hpp"
+#include <cstddef>
+
+#include "reflection_traits.hpp"
 
 namespace cppengine {
 
@@ -101,11 +104,6 @@ namespace cppengine {\
         static constexpr char const * getName() { return name.data(); } \
     }; \
 }
-
-#include "pod_traits.hpp"
-#include "string_traits.hpp"
-#include "collection_traits.hpp"
-#include "container_traits.hpp"
 
 #define GET_DECL_TYPE_MACRO(_1, _2, MACRO, ...) MACRO
 #define DECL_TYPE_DESCRIPTOR(...) GET_DECL_TYPE_MACRO(__VA_ARGS__, DECL_POLY_TYPE, DECL_BASE_TYPE)(__VA_ARGS__)

@@ -5,6 +5,7 @@
 #ifndef CPPGAME_SCENE_SETUP_IMPL_HPP
 #define CPPGAME_SCENE_SETUP_IMPL_HPP
 
+#include <utility>
 #include <cstdint>
 #include "ecs/ecs_concepts.hpp"
 #include "reflection/field_descriptor.hpp"

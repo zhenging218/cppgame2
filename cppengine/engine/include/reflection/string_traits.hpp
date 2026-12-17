@@ -5,8 +5,10 @@
 #ifndef CPPGAME_STRING_TRAITS_HPP
 #define CPPGAME_STRING_TRAITS_HPP
 
+#include <cstddef>
+#include <string>
+
 #include "string_literal.hpp"
-#include "reflection_traits.hpp"
 
 namespace cppengine {
     template <>

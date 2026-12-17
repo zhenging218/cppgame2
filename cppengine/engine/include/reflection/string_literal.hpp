@@ -3,7 +3,8 @@
 
 #include <algorithm>
 #include <iterator>
-#include <cstdint>
+#include <cstddef>
+#include <type_traits>
 
 namespace cppengine {
   template <std::size_t N> requires (N > 0)

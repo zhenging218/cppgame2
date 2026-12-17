@@ -1,5 +1,8 @@
 #ifndef GLAD_TEXTURE_HANDLE_HPP
 #define GLAD_TEXTURE_HANDLE_HPP
+
+#include <cstddef>
+
 #include "graphics/texture_handle.hpp"
 
 namespace cppengine {
