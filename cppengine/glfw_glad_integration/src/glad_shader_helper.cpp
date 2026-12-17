@@ -1,6 +1,7 @@
 
 #include "gg_integration.hpp"
 
+#include <stdexcept>
 #include <format>
 
 

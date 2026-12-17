@@ -1,6 +1,7 @@
 #include <mutex>
 #include <shared_mutex>
 #include <format>
+#include <stdexcept>
 
 #include "gg_integration.hpp"
 

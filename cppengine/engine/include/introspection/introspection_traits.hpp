@@ -10,6 +10,8 @@
 #include <type_traits>
 #include <utility>
 
+#include "reflection/reflection_traits.hpp"
+
 namespace cppengine {
     template <typename T>
     concept NonTriviallyIntrospectableType =

@@ -4,7 +4,6 @@
 #include "memory/object_handle.hpp"
 #include "shader_context.hpp"
 #include "texture_context.hpp"
-#include "maths/rectangle_2d.hpp"
 
 #include <utility>
 
