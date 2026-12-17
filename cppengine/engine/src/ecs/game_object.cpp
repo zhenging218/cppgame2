@@ -2,7 +2,7 @@
 // Created by Admin on 2/11/2026.
 //
 
-#include "ecs/ecs.hpp"
+#include "ecs/game_object.hpp"
 
 namespace cppengine {
     GameObject::GameObject(std::uint64_t id_, Scene *scene_) : id(id_), scene(scene_) {
