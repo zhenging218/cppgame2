@@ -1,11 +1,9 @@
-#include <cstring>
-
-#include "game.hpp"
-
-#include <iostream>
+#include "test_level.hpp"
 
 namespace {
 	using namespace cppengine;
+	using namespace cppgame;
+
 	int run() {
 		Window::getInstance().initialise();
 		Window::getInstance().createWindow(800, 600, "test window");

@@ -1,9 +1,12 @@
 #ifndef TEST_COMPONENT_2_HPP
 #define TEST_COMPONENT_2_HPP
 
+#include "memory/object_handle.hpp"
+#include "maths/transform.hpp"
 #include "ecs/component.hpp"
 
 namespace cppgame {
+    using namespace cppengine;
     class TestComponent2 : public Component {
     private:
         ObjectHandle<Transform> transform;

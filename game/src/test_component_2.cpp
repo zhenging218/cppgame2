@@ -1,8 +1,10 @@
-#include "game.hpp"
+#include "test_component_2.hpp"
 
 #include <numbers>
 
 namespace cppgame {
+    using namespace cppengine;
+
     void TestComponent2::init() {
         transform = getGameObject().getTransform();
     }

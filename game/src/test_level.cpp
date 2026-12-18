@@ -1,5 +1,6 @@
-#include "game.hpp"
-#include "graphics/triangle_primitive.hpp"
+#include "test_component.hpp"
+#include "test_component_2.hpp"
+#include "test_level.hpp"
 
 namespace cppgame {
     using namespace cppengine;
