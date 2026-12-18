@@ -1,5 +1,3 @@
-#include "game.hpp"
-
 #include "test_level.hpp"
 
 namespace {
