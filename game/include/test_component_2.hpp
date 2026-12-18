@@ -6,9 +6,10 @@
 #include "ecs/component.hpp"
 
 namespace cppgame {
-    class TestComponent2 : public cppengine::Component {
+    using namespace cppengine;
+    class TestComponent2 : public Component {
     private:
-        cppengine::ObjectHandle<cppengine::Transform> transform;
+        ObjectHandle<Transform> transform;
     public:
         void init();
         void update();
