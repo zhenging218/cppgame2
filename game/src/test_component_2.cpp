@@ -2,9 +2,9 @@
 
 #include <numbers>
 
-using namespace cppengine;
-
 namespace cppgame {
+    using namespace cppengine;
+
     void TestComponent2::init() {
         transform = getGameObject().getTransform();
     }
