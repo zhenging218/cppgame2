@@ -1,4 +1,5 @@
 #include "game.hpp"
+#include "test_component.hpp"
 
 #include <iostream>
 

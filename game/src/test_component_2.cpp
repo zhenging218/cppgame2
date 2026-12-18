@@ -1,6 +1,9 @@
 #include "game.hpp"
+#include "test_component_2.hpp"
 
 #include <numbers>
+
+using namespace cppengine;
 
 namespace cppgame {
     void TestComponent2::init() {
