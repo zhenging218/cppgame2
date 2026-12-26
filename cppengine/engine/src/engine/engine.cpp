@@ -7,6 +7,7 @@
 #include "graphics/renderer.hpp"
 #include "platform/window.hpp"
 #include "platform/input.hpp"
+#include "platform/time.hpp"
 
 #include <stdexcept>
 
@@ -25,6 +26,7 @@ namespace {
         SceneManager::getInstance().shutdown();
         Renderer::getInstance().shutdown();
         Input::getInstance().shutdown();
+        Window::getInstance().closeWindow();
         Window::getInstance().shutdown();
 
     }

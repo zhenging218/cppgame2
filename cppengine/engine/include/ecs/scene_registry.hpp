@@ -36,6 +36,6 @@ namespace cppengine {
     };
 }
 
-#include "scene_register_impl.hpp"
+#include "scene_registry_impl.hpp"
 
 #endif //CPPGAME_SCENE_REGISTRY_HPP
