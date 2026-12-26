@@ -1,0 +1,43 @@
+//
+// Created by Admin on 26/12/2026.
+//
+
+#ifndef CPPGAME_ENGINE_HPP
+#define CPPGAME_ENGINE_HPP
+
+#include <string_view>
+#include "ecs/scene_setup.hpp"
+
+namespace cppengine {
+
+    class Engine {
+    private:
+
+    public:
+
+        Engine() = delete;
+        Engine(Engine const &) = delete;
+        Engine(Engine &&) noexcept = delete;
+        Engine &operator=(Engine const &) = delete;
+        Engine &operator=(Engine &&) noexcept = delete;
+
+        ~Engine();
+
+        template <typename T> requires SceneSetupType<T>
+        static void registerLevel(std::string_view levelName, std::uint64_t levelId);
+
+        static void registerLevels(std::string_view registryFileName);
+
+        static void initialise();
+        static void initialise(std::uint64_t levelId);
+        static void initialise(std::string_view levelName);
+
+        static void run();
+
+        static void shutdown();
+    };
+}
+
+#include "engine_impl.hpp"
+
+#endif //CPPGAME_ENGINE_HPP

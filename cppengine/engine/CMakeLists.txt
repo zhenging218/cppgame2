@@ -75,6 +75,10 @@ set(ENGINE_PLATFORM_SRCS
 	${ENGINE_SRC_DIR}/platform/input.cpp
 )
 
+set(ENGINE_SRCS
+	${ENGINE_SRC_DIR}/engine/engine.cpp
+)
+
 add_library(${ENGINE_TARGET} OBJECT
 	${ENGINE_REFLECTION_SRCS}
 	${ENGINE_INTROSPECTION_SRCS}
@@ -83,9 +87,10 @@ add_library(${ENGINE_TARGET} OBJECT
 	${ENGINE_ECS_SRCS}
 	${ENGINE_GRAPHICS_SRCS}
 	${ENGINE_PLATFORM_SRCS}
+	${ENGINE_SRCS}
 )
 
 target_include_directories(${ENGINE_TARGET} PUBLIC ${ENGINE_INC_DIR})
-target_precompile_headers(${ENGINE_TARGET} PRIVATE ${ENGINE_INC_DIR}/engine.hpp)
+target_precompile_headers(${ENGINE_TARGET} PRIVATE ${ENGINE_INC_DIR}/cppengine.hpp)
 
 set_property(GLOBAL PROPERTY ENGINE_LINKED 1)

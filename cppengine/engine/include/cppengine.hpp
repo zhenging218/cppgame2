@@ -10,4 +10,6 @@
 #include "graphics/graphics.hpp"
 #include "platform/platform.hpp"
 
+#include "engine/engine.hpp"
+
 #endif
