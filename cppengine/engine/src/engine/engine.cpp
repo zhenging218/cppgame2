@@ -1,3 +1,91 @@
 //
 // Created by Admin on 26/12/2026.
 //
+
+#include "engine/engine.hpp"
+#include "ecs/scene_manager.hpp"
+#include "graphics/renderer.hpp"
+#include "platform/window.hpp"
+#include "platform/input.hpp"
+
+#include <stdexcept>
+
+namespace {
+    using namespace cppengine;
+
+    void initialise(int width, int height, std::string_view title) {
+        Window::getInstance().initialise();
+        Window::getInstance().createWindow(width, height, title);
+        Input::getInstance().initialise();
+        Renderer::getInstance().initialise();
+        SceneManager::getInstance().initialise();
+    }
+
+    void shutdown() {
+        SceneManager::getInstance().shutdown();
+        Renderer::getInstance().shutdown();
+        Input::getInstance().shutdown();
+        Window::getInstance().shutdown();
+
+    }
+
+    void run() {
+        while (!Window::getInstance().windowShouldClose()) {
+
+            switch (SceneManager::getInstance().getState()) {
+                case SceneState::LOAD:
+                    SceneManager::getInstance().load();
+                    Time::getInstance().reset();
+                    break;
+                case SceneState::INIT:
+                    SceneManager::getInstance().init();
+                    break;
+                case SceneState::UPDATE:
+                    Input::getInstance().beginFrame();
+                    Window::getInstance().beginFrame();
+                    Input::getInstance().getInputs();
+                    SceneManager::getInstance().update();
+                    Renderer::getInstance().draw();
+                    Window::getInstance().endFrame();
+                    Input::getInstance().endFrame();
+                    Time::getInstance().advance();
+                    break;
+                case SceneState::TEARDOWN:
+                    SceneManager::getInstance().dispose();
+                    break;
+                case SceneState::UNLOAD:
+                    SceneManager::getInstance().unload();
+                    break;
+
+                case SceneState::STARTUP:
+                    break;
+            }
+
+        }
+    }
+}
+
+namespace cppengine {
+
+    Engine::~Engine() = default;
+
+    void Engine::registerLevels(std::string_view registryFileName) {
+        throw std::logic_error("registering levels via a registry file currently not implemented");
+    }
+
+    void Engine::initialise(int width, int height, std::string_view title) {
+        ::initialise(width, height, title);
+    }
+
+    void Engine::run(std::string_view levelName) {
+        ::run();
+    }
+
+    void Engine::run(std::uint64_t levelId) {
+        ::run();
+    }
+
+    void Engine::shutdown() {
+        ::shutdown();
+    }
+}

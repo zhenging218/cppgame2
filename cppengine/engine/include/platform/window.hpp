@@ -1,6 +1,6 @@
 #ifndef WINDOW_HPP
 #define WINDOW_HPP
-#include <string>
+#include <string_view>
 
 #include "memory/object_handle.hpp"
 
@@ -19,7 +19,7 @@ namespace cppengine {
         Window &operator=(Window &&) = delete;
 
         void initialise();
-        void createWindow(int width, int height, std::string const &title);
+        void createWindow(int width, int height, std::string_view title);
         bool windowShouldClose() const;
         void beginFrame();
         void endFrame();

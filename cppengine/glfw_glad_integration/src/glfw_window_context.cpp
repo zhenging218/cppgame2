@@ -65,9 +65,10 @@ namespace cppengine {
         glfwTerminate();
     }
 
-    void GLFWWindowContext::createWindow(int width, int height, const std::string &title) {
+    void GLFWWindowContext::createWindow(int width, int height, std::string_view title) {
         if (window == nullptr) {
-            window = glfwCreateWindow(width, height, title.c_str(), nullptr, nullptr);
+            std::string titleBuf{title};
+            window = glfwCreateWindow(width, height, titleBuf.c_str(), nullptr, nullptr);
             if (!window) {
                 throw std::runtime_error(std::format(
                     "Could not create window ({} x {}) with title {}",

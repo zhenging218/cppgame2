@@ -18,7 +18,7 @@ namespace cppengine {
         context = createContext();
     }
 
-    void Window::createWindow(int width, int height, std::string const &title) {
+    void Window::createWindow(int width, int height, std::string_view title) {
         context->createWindow(width, height, title);
     }
 

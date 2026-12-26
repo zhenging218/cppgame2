@@ -7,7 +7,7 @@ namespace cppengine {
     private:
 
     public:
-        virtual void createWindow(int width, int height, std::string const &title) = 0;
+        virtual void createWindow(int width, int height, std::string_view title) = 0;
         virtual bool windowShouldClose() const = 0;
         virtual void beginFrame() = 0;
         virtual void endFrame() = 0;

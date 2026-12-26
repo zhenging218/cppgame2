@@ -52,6 +52,7 @@ set(ENGINE_ECS_SRCS
 	${ENGINE_SRC_DIR}/ecs/scene.cpp
 	${ENGINE_SRC_DIR}/ecs/scene_setup.cpp
 	${ENGINE_SRC_DIR}/ecs/scene_manager.cpp
+	${ENGINE_SRC_DIR}/ecs/scene_registry.cpp
 )
 
 set(ENGINE_GRAPHICS_SRCS

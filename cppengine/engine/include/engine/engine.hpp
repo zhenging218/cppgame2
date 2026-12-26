@@ -6,13 +6,15 @@
 #define CPPGAME_ENGINE_HPP
 
 #include <string_view>
+#include <cstdint>
 #include "ecs/scene_setup.hpp"
 
 namespace cppengine {
 
+    struct EngineSettings;
+
     class Engine {
     private:
-
     public:
 
         Engine() = delete;
@@ -20,7 +22,6 @@ namespace cppengine {
         Engine(Engine &&) noexcept = delete;
         Engine &operator=(Engine const &) = delete;
         Engine &operator=(Engine &&) noexcept = delete;
-
         ~Engine();
 
         template <typename T> requires SceneSetupType<T>
@@ -28,12 +29,9 @@ namespace cppengine {
 
         static void registerLevels(std::string_view registryFileName);
 
-        static void initialise();
-        static void initialise(std::uint64_t levelId);
-        static void initialise(std::string_view levelName);
-
-        static void run();
-
+        static void initialise(int width, int height, std::string_view title);
+        static void run(std::string_view levelName);
+        static void run(std::uint64_t levelId);
         static void shutdown();
     };
 }

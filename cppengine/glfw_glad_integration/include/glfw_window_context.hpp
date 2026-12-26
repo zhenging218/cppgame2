@@ -12,7 +12,7 @@ namespace cppengine {
         GLFWWindowContext(GLFWWindowContext const &) = delete;
         GLFWWindowContext &operator=(GLFWWindowContext const &) = delete;
 
-        void createWindow(int width, int height, const std::string &title) override;
+        void createWindow(int width, int height, std::string_view title) override;
 
         bool windowShouldClose() const override;
 
