@@ -11,7 +11,7 @@
 namespace cppengine {
   template<typename T, typename... Rest>
   std::vector<std::tuple<ObjectHandle<T>, ObjectHandle<Rest>...>> SceneManager::getAllComponentSets() const {
-    return scene->template getAllComponentSets<T, Rest...>();
+    return currentScene->template getAllComponentSets<T, Rest...>();
   }
 }
 

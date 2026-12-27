@@ -37,8 +37,9 @@ namespace cppengine {
     ObjectHandle<TransformManager> transformManager;
 
     SceneState state;
-    ObjectHandle<Scene> scene;
-    ObjectHandle<const SceneDescriptor> nextScene;
+    ObjectHandle<Scene> currentScene;
+    ObjectHandle<const SceneDescriptor> currentLevel;
+    ObjectHandle<const SceneDescriptor> nextLevel;
 
     SceneManager();
 

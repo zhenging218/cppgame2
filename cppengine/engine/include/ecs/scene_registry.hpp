@@ -20,6 +20,7 @@ namespace cppengine {
 
     class SceneRegistry {
     private:
+        ObjectHandle<const SceneDescriptor> defaultLevel;
         std::unordered_map<std::uint64_t, ObjectHandle<const SceneDescriptor>> registeredLevels;
 
         SceneRegistry();
@@ -35,8 +36,14 @@ namespace cppengine {
         template <typename T, typename ... Args> requires SceneRegistryType<T, Args...>
         static void registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args);
 
-        [[nodiscard]] static ObjectHandle<const SceneDescriptor> getSetup(std::string_view levelName);
-        [[nodiscard]] static ObjectHandle<const SceneDescriptor> getSetup(std::uint64_t levelId);
+        static void clear();
+
+        static void setDefaultLevel(std::string_view levelName);
+        static void setDefaultLevel(std::uint64_t levelId);
+
+        [[nodiscard]] static ObjectHandle<const SceneDescriptor> getDefaultDescriptor();
+        [[nodiscard]] static ObjectHandle<const SceneDescriptor> getDescriptor(std::string_view levelName);
+        [[nodiscard]] static ObjectHandle<const SceneDescriptor> getDescriptor(std::uint64_t levelId);
 
     };
 }

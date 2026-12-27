@@ -16,7 +16,7 @@ namespace cppengine {
         auto [it, inserted] = instance.registeredLevels.try_emplace(levelId, SceneDescriptor::createSceneDescriptor<T>(levelName, levelId, std::forward<Args>(args)...));
 
         if (!inserted) {
-            throw std::logic_error(std::format("duplicate level id {}", levelId));
+            throw std::invalid_argument(std::format("duplicate level id {}", levelId));
         }
     }
 }

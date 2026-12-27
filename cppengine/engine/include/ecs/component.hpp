@@ -41,6 +41,9 @@ namespace cppengine {
         [[nodiscard]] GameObject createGameObject() const;
         void destroyGameObject(GameObject const &gameObject) const;
 
+        void loadLevel(std::string_view levelName) const;
+        void loadLevel(std::uint64_t levelId) const;
+
     public:
         [[nodiscard]] GameObject getGameObject() const;
 

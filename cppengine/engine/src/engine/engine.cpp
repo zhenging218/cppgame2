@@ -74,12 +74,32 @@ namespace cppengine {
 
     Engine::~Engine() = default;
 
+    void Engine::setDefaultLevel(std::string_view levelName) {
+        SceneRegistry::setDefaultLevel(levelName);
+    }
+
+    void Engine::setDefaultLevel(std::uint64_t levelId) {
+        SceneRegistry::setDefaultLevel(levelId);
+    }
+
     void Engine::registerLevels(std::string_view registryFileName) {
         throw std::logic_error("registering levels via a registry file currently not implemented");
     }
 
     void Engine::initialise(int width, int height, std::string_view title) {
         ::initialise(width, height, title);
+    }
+
+    int Engine::run() {
+        try {
+            ::run();
+        } catch (std::exception const &e) {
+            std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
+            return 1;
+
+        }
+
+        return 0;
     }
 
     int Engine::run(std::string_view levelName) {
@@ -97,7 +117,6 @@ namespace cppengine {
 
     int Engine::run(std::uint64_t levelId) {
         try {
-            SceneManager::getInstance().loadLevel(levelId);
             ::run();
         } catch (std::exception const &e) {
             std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;

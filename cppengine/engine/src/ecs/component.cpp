@@ -52,5 +52,13 @@ namespace cppengine {
         scene->removeEntity(gameObject.id);
     }
 
+    void Component::loadLevel(std::string_view levelName) const {
+        SceneManager::getInstance().loadLevel(levelName);
+    }
+
+    void Component::loadLevel(std::uint64_t levelId) const {
+        SceneManager::getInstance().loadLevel(levelId);
+    }
+
     Component::~Component() = default;
 }
