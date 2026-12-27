@@ -6,20 +6,25 @@
 #include "memory/object_handle.hpp"
 
 namespace cppengine {
-    SceneRegistry::SceneRegistry() {
-
-    }
+    SceneRegistry::SceneRegistry() = default;
 
     SceneRegistry &SceneRegistry::getInstance() {
         static SceneRegistry instance{};
         return instance;
     }
 
-    ObjectHandle<SceneDescriptor> SceneRegistry::getSetup(std::string_view levelName) {
-        return nullptr;
+    ObjectHandle<const SceneDescriptor> SceneRegistry::getSetup(std::string_view levelName) {
+        auto &instance = getInstance();
+        auto result = std::ranges::find_if(instance.registeredLevels, [levelName](auto const &registeredLevel) {
+            return registeredLevel.second->getLevelName() == levelName;
+        });
+
+        return result != instance.registeredLevels.end() ? result->second : nullptr;
     }
 
-    ObjectHandle<SceneDescriptor> SceneRegistry::getSetup(std::uint64_t levelId) {
-        return nullptr;
+    ObjectHandle<const SceneDescriptor> SceneRegistry::getSetup(std::uint64_t levelId) {
+        auto &instance = getInstance();
+        auto result = instance.registeredLevels.find(levelId);
+        return result != instance.registeredLevels.end() ? result->second : nullptr;
     }
 }

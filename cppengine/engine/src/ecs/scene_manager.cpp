@@ -3,7 +3,10 @@
 //
 
 #include "ecs/scene_manager.hpp"
+#include "memory/object_handle.hpp"
 #include "ecs/transform_manager.hpp"
+#include "ecs/scene_setup.hpp"
+#include "ecs/scene_descriptor.hpp"
 
 namespace {
   using namespace cppengine;
@@ -47,7 +50,8 @@ namespace cppengine {
       idGenerator,
       cycleGenerator);
 
-    auto target = std::exchange(nextScene, nullptr);
+    auto descriptor = std::exchange(nextScene, nullptr);
+    auto target = descriptor->createSetup();
     target->scene = &(*next);
     target->setup();
     scene = next;
@@ -74,17 +78,21 @@ namespace cppengine {
   }
 
   void SceneManager::loadLevel(std::string_view levelName) {
-    // todo: load level from scene registry by level name
-    //       then advance state if state == STARTUP or UPDATE
-
-    throw std::logic_error("loadLevel(std::string_view levelName) isn't implemented");
+    if (state == SceneState::STARTUP || state == SceneState::UPDATE) {
+      nextScene = SceneRegistry::getSetup(levelName);
+      ++state;
+    } else {
+      throw std::logic_error("shouldn't be registering a level to load outside of STARTUP or UPDATE");
+    }
   }
 
   void SceneManager::loadLevel(std::uint64_t levelId) {
-    // todo: load level from scene registry by level id
-    //       then advance state if state == STARTUP or UPDATE
-
-    throw std::logic_error("loadLevel(std::uint64_t levelId) isn't implemented");
+    if (state == SceneState::STARTUP || state == SceneState::UPDATE) {
+      nextScene = SceneRegistry::getSetup(levelId);
+      ++state;
+    } else {
+      throw std::logic_error("shouldn't be registering a level to load outside of STARTUP or UPDATE");
+    }
   }
 
   SceneManager::SceneManager()

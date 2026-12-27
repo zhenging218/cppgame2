@@ -1,63 +1,23 @@
 #include "test_level.hpp"
+#include "engine/engine.hpp"
 
 namespace {
 	using namespace cppengine;
 	using namespace cppgame;
 
 	int run() {
-		Window::getInstance().initialise();
-		Window::getInstance().createWindow(800, 600, "test window");
-		Input::getInstance().initialise();
-		Renderer::getInstance().initialise();
+		Engine::registerLevel<TestLevel>("Test Level", 0);
 
-		SceneManager::getInstance().initialise();
+		Engine::initialise(800, 600, "test window");
 
-		SceneManager::getInstance().loadLevel<cppgame::TestLevel>();
+		int termCode = Engine::run(0);
 
-		while (!Window::getInstance().windowShouldClose()) {
+		Engine::shutdown();
 
-			switch (SceneManager::getInstance().getState()) {
-				case SceneState::LOAD:
-					SceneManager::getInstance().load();
-					Time::getInstance().reset();
-					break;
-				case SceneState::INIT:
-					SceneManager::getInstance().init();
-					break;
-				case SceneState::UPDATE:
-					Input::getInstance().beginFrame();
-					Window::getInstance().beginFrame();
-					Input::getInstance().getInputs();
-					SceneManager::getInstance().update();
-					Renderer::getInstance().draw();
-					Window::getInstance().endFrame();
-					Input::getInstance().endFrame();
-					Time::getInstance().advance();
-					break;
-				case SceneState::TEARDOWN:
-					SceneManager::getInstance().dispose();
-					break;
-				case SceneState::UNLOAD:
-					SceneManager::getInstance().unload();
-					break;
-
-				case SceneState::STARTUP:
-					break;
-			}
-
-		}
-
-		SceneManager::getInstance().shutdown();
-		Renderer::getInstance().shutdown();
-		Input::getInstance().shutdown();
-		Window::getInstance().closeWindow();
-		Window::getInstance().shutdown();
-
-		return 0;
+		return termCode;
 	}
 }
 
 int main() {
-
 	return run();
 }

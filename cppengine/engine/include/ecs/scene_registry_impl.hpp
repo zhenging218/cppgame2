@@ -5,10 +5,19 @@
 #ifndef CPPGAME_SCENE_REGISTRY_IMPL_HPP
 #define CPPGAME_SCENE_REGISTRY_IMPL_HPP
 
+#include <stdexcept>
+
+#include "scene_descriptor.hpp"
+
 namespace cppengine {
     template<typename T, typename... Args> requires SceneRegistryType<T, Args...>
     void SceneRegistry::registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args) {
+        auto &instance = getInstance();
+        auto [it, inserted] = instance.registeredLevels.try_emplace(levelId, SceneDescriptor::createSceneDescriptor<T>(levelName, levelId, std::forward<Args>(args)...));
 
+        if (!inserted) {
+            throw std::logic_error(std::format("duplicate level id {}", levelId));
+        }
     }
 }
 

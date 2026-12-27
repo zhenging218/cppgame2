@@ -3,6 +3,9 @@
 //
 
 #include "engine/engine.hpp"
+
+#include <iostream>
+
 #include "ecs/scene_manager.hpp"
 #include "graphics/renderer.hpp"
 #include "platform/window.hpp"
@@ -79,12 +82,30 @@ namespace cppengine {
         ::initialise(width, height, title);
     }
 
-    void Engine::run(std::string_view levelName) {
-        ::run();
+    int Engine::run(std::string_view levelName) {
+        try {
+            SceneManager::getInstance().loadLevel(levelName);
+            ::run();
+        } catch (std::exception const &e) {
+            std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
+            return 1;
+
+        }
+
+        return 0;
     }
 
-    void Engine::run(std::uint64_t levelId) {
-        ::run();
+    int Engine::run(std::uint64_t levelId) {
+        try {
+            SceneManager::getInstance().loadLevel(levelId);
+            ::run();
+        } catch (std::exception const &e) {
+            std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
+            return 1;
+
+        }
+
+        return 0;
     }
 
     void Engine::shutdown() {

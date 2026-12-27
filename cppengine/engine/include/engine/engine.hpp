@@ -30,8 +30,8 @@ namespace cppengine {
         static void registerLevels(std::string_view registryFileName);
 
         static void initialise(int width, int height, std::string_view title);
-        static void run(std::string_view levelName);
-        static void run(std::uint64_t levelId);
+        static int run(std::string_view levelName);
+        static int run(std::uint64_t levelId);
         static void shutdown();
     };
 }

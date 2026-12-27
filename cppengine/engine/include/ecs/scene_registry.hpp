@@ -9,6 +9,7 @@
 
 #include <string_view>
 #include <cstdint>
+#include <unordered_map>
 
 namespace cppengine {
 
@@ -19,6 +20,8 @@ namespace cppengine {
 
     class SceneRegistry {
     private:
+        std::unordered_map<std::uint64_t, ObjectHandle<const SceneDescriptor>> registeredLevels;
+
         SceneRegistry();
 
     public:
@@ -32,8 +35,8 @@ namespace cppengine {
         template <typename T, typename ... Args> requires SceneRegistryType<T, Args...>
         static void registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args);
 
-        static ObjectHandle<SceneDescriptor> getSetup(std::string_view levelName);
-        static ObjectHandle<SceneDescriptor> getSetup(std::uint64_t levelId);
+        [[nodiscard]] static ObjectHandle<const SceneDescriptor> getSetup(std::string_view levelName);
+        [[nodiscard]] static ObjectHandle<const SceneDescriptor> getSetup(std::uint64_t levelId);
 
     };
 }
