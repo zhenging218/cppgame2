@@ -41,7 +41,6 @@ namespace {
             Window::getInstance().shutdown();
             initialised = false;
         }
-
     }
 
     void run() {
