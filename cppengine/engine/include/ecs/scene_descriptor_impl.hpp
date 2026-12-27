@@ -16,8 +16,6 @@ namespace cppengine {
     class SceneDescriptorImpl : public SceneDescriptor {
     private:
 
-        friend class Engine;
-        friend class SceneManager;
         friend class SceneDescriptor;
 
         std::string levelName;
@@ -36,7 +34,7 @@ namespace cppengine {
 
     template<typename T, typename... Args> requires SceneRegistryType<T, Args...>
     ObjectHandle<SceneDescriptor> SceneDescriptor::createSceneDescriptor(std::string_view levelName, std::uint64_t levelId, Args &&... args) {
-        return createHandle<SceneDescriptorImpl<T, std::decay_t<Args>...>>(levelName, levelId, std::forward<Args>(args)...);
+        return ObjectHandle<SceneDescriptorImpl<T, std::decay_t<Args>...>>(new SceneDescriptorImpl<T, std::decay_t<Args>...>(levelName, levelId, std::forward<Args>(args)...));
     }
 
     template<typename T, typename... Args> requires SceneSetupType<T>
@@ -59,7 +57,7 @@ namespace cppengine {
     template<typename T, typename... Args> requires SceneSetupType<T>
     ObjectHandle<SceneSetup> SceneDescriptorImpl<T, Args...>::createSetup() const {
         auto ctor = [](Args const &... args) {
-            return createHandle<T>(args...);
+            return ObjectHandle<T>(new T(args...));
         };
 
         return static_handle_cast<SceneSetup>(std::apply(ctor, parameters));

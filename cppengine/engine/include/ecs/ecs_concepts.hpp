@@ -5,6 +5,7 @@
 #ifndef CPPGAME_ECS_CONCEPTS_HPP
 #define CPPGAME_ECS_CONCEPTS_HPP
 #include <concepts>
+#include <type_traits>
 
 namespace cppengine {
     class Transform;

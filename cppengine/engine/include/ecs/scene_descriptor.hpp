@@ -5,6 +5,9 @@
 #ifndef CPPGAME_SCENE_DESCRIPTOR_HPP
 #define CPPGAME_SCENE_DESCRIPTOR_HPP
 
+#include <cstdint>
+#include <string_view>
+
 #include "ecs_concepts.hpp"
 
 namespace cppengine {

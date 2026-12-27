@@ -2,8 +2,8 @@
 // Created by Admin on 26/12/2026.
 //
 
-#ifndef CPPGAME_SCENE_REGISTER_IMPL_HPP
-#define CPPGAME_SCENE_REGISTER_IMPL_HPP
+#ifndef CPPGAME_SCENE_REGISTRY_IMPL_HPP
+#define CPPGAME_SCENE_REGISTRY_IMPL_HPP
 
 namespace cppengine {
     template<typename T, typename... Args> requires SceneRegistryType<T, Args...>
@@ -12,4 +12,4 @@ namespace cppengine {
     }
 }
 
-#endif //CPPGAME_SCENE_REGISTER_IMPL_HPP
+#endif //CPPGAME_SCENE_REGISTRY_IMPL_HPP
