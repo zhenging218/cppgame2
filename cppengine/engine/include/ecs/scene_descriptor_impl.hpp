@@ -24,7 +24,7 @@ namespace cppengine {
         std::uint64_t levelId;
         std::tuple<Args...> parameters;
 
-        template <typename ... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>())...>
+        template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>(std::declval<V&&>()))...>
         SceneDescriptorImpl(std::string_view levelName_, std::uint64_t levelId_, V &&... args);
     public:
 
@@ -40,7 +40,7 @@ namespace cppengine {
     }
 
     template<typename T, typename... Args> requires SceneSetupType<T>
-    template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>())...>
+    template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>(std::declval<V&&>()))...>
     SceneDescriptorImpl<T, Args...>::SceneDescriptorImpl(std::string_view levelName_, std::uint64_t levelId_, V &&... args)
         : levelName(levelName_), levelId(levelId_), parameters(std::make_tuple(std::forward<V>(args)...)) {
 
