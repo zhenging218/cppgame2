@@ -6,7 +6,7 @@
 #define CPPGAME_ENGINE_IMPL_HPP
 
 namespace cppengine {
-    template<typename T, typename... Args> requires SceneSetupType<T> && std::is_constructible_v<T, std::decay_t<Args> const &...>
+    template<typename T, typename... Args> requires SceneRegistryType<T, Args...>
     void Engine::registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args) {
 
     }

@@ -24,7 +24,7 @@ namespace cppengine {
         Engine &operator=(Engine &&) noexcept = delete;
         ~Engine();
 
-        template <typename T, typename ... Args> requires SceneSetupType<T> && std::is_constructible_v<T, std::decay_t<Args> const &...>
+        template <typename T, typename ... Args> requires SceneRegistryType<T, Args...>
         static void registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args);
 
         static void registerLevels(std::string_view registryFileName);
