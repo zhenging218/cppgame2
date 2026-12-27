@@ -28,6 +28,9 @@ namespace cppengine {
 
     template <typename T>
     concept SceneSetupType = std::derived_from<T, SceneSetup>;
+
+    template <typename T, typename ... Args>
+    concept SceneRegistryType = SceneSetupType<T> && std::is_constructible_v<T, std::decay_t<Args> const &...>;
 }
 
 #endif //CPPGAME_ECS_CONCEPTS_HPP

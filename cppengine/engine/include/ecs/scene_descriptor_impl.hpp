@@ -1,0 +1,69 @@
+//
+// Created by Admin on 27/12/2026.
+//
+
+#ifndef CPPGAME_SCENE_DESCRIPTOR_IMPL_HPP
+#define CPPGAME_SCENE_DESCRIPTOR_IMPL_HPP
+
+#include <type_traits>
+#include <tuple>
+
+#include "memory/object_handle.hpp"
+#include "scene_setup.hpp"
+
+namespace cppengine {
+    template <typename T, typename ... Args> requires SceneSetupType<T>
+    class SceneDescriptorImpl : public SceneDescriptor {
+    private:
+
+        friend class Engine;
+        friend class SceneManager;
+        friend class SceneDescriptor;
+
+        std::string levelName;
+        std::uint64_t levelId;
+        std::tuple<Args...> parameters;
+
+        template <typename ... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>())...>
+        SceneDescriptorImpl(std::string_view levelName_, std::uint64_t levelId_, V &&... args);
+    public:
+
+        [[nodiscard]] std::string_view getLevelName() const override;
+        [[nodiscard]] std::uint64_t getLevelId() const override;
+        [[nodiscard]] ObjectHandle<SceneSetup> createSetup() const override;
+
+    };
+
+    template<typename T, typename... Args> requires SceneRegistryType<T, Args...>
+    ObjectHandle<SceneDescriptor> SceneDescriptor::createSceneDescriptor(std::string_view levelName, std::uint64_t levelId, Args &&... args) {
+        return createHandle<SceneDescriptorImpl<T, std::decay_t<Args>...>>(levelName, levelId, std::forward<Args>(args)...);
+    }
+
+    template<typename T, typename... Args> requires SceneSetupType<T>
+    template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>())...>
+    SceneDescriptorImpl<T, Args...>::SceneDescriptorImpl(std::string_view levelName_, std::uint64_t levelId_, V &&... args)
+        : levelName(levelName_), levelId(levelId_), parameters(std::make_tuple(std::forward<V>(args)...)) {
+
+    }
+
+    template<typename T, typename... Args> requires SceneSetupType<T>
+    std::string_view SceneDescriptorImpl<T, Args...>::getLevelName() const {
+        return levelName;
+    }
+
+    template<typename T, typename... Args> requires SceneSetupType<T>
+    std::uint64_t SceneDescriptorImpl<T, Args...>::getLevelId() const {
+        return levelId;
+    }
+
+    template<typename T, typename... Args> requires SceneSetupType<T>
+    ObjectHandle<SceneSetup> SceneDescriptorImpl<T, Args...>::createSetup() const {
+        auto ctor = [](Args const &... args) {
+            return createHandle<T>(args...);
+        };
+
+        return static_handle_cast<SceneSetup>(std::apply(ctor, parameters));
+    }
+}
+
+#endif //CPPGAME_SCENE_DESCRIPTOR_IMPL_HPP

@@ -12,6 +12,7 @@
 #include "enum_scene_state.hpp"
 #include "scene_setup.hpp"
 #include "scene_manager.hpp"
+#include "scene_descriptor.hpp"
 #include "scene_registry.hpp"
 
 #endif

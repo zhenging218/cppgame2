@@ -15,6 +15,8 @@ namespace cppengine {
     template <typename T>
     class ObjectHandle;
 
+    class SceneDescriptor;
+
     class SceneRegistry {
     private:
         SceneRegistry();
@@ -27,11 +29,11 @@ namespace cppengine {
 
         static SceneRegistry &getInstance();
 
-        template <typename T> requires SceneSetupType<T>
-        static void registerLevel(std::string_view levelName, std::uint64_t levelId);
+        template <typename T, typename ... Args> requires SceneRegistryType<T, Args...>
+        static void registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args);
 
-        static ObjectHandle<SceneSetup> getSetup(std::string_view levelName);
-        static ObjectHandle<SceneSetup> getSetup(std::uint64_t levelId);
+        static ObjectHandle<SceneDescriptor> getSetup(std::string_view levelName);
+        static ObjectHandle<SceneDescriptor> getSetup(std::uint64_t levelId);
 
     };
 }

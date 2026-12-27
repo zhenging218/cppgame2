@@ -15,11 +15,11 @@ namespace cppengine {
         return instance;
     }
 
-    ObjectHandle<SceneSetup> SceneRegistry::getSetup(std::string_view levelName) {
-
+    ObjectHandle<SceneDescriptor> SceneRegistry::getSetup(std::string_view levelName) {
+        return nullptr;
     }
 
-    ObjectHandle<SceneSetup> SceneRegistry::getSetup(std::uint64_t levelId) {
-
+    ObjectHandle<SceneDescriptor> SceneRegistry::getSetup(std::uint64_t levelId) {
+        return nullptr;
     }
 }

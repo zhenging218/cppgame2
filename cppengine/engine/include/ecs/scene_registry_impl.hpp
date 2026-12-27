@@ -6,8 +6,8 @@
 #define CPPGAME_SCENE_REGISTER_IMPL_HPP
 
 namespace cppengine {
-    template<typename T> requires SceneSetupType<T>
-    void SceneRegistry::registerLevel(std::string_view levelName, std::uint64_t levelId) {
+    template<typename T, typename... Args> requires SceneRegistryType<T, Args...>
+    void SceneRegistry::registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args) {
 
     }
 }
