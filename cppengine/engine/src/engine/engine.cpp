@@ -93,6 +93,11 @@ namespace {
         run();
 
     }
+
+    int handleException(std::exception const &e) {
+        std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
+        return 1;
+    }
 }
 
 namespace cppengine {
@@ -122,9 +127,7 @@ namespace cppengine {
 
             run(descriptor->getLevelId());
         } catch (std::exception const &e) {
-            std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
-            return 1;
-
+            return handleException(e);
         }
 
         return 0;
@@ -134,9 +137,7 @@ namespace cppengine {
         try {
             ::run(levelName);
         } catch (std::exception const &e) {
-            std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
-            return 1;
-
+            return handleException(e);
         }
 
         return 0;
@@ -146,9 +147,7 @@ namespace cppengine {
         try {
             ::run(levelId);
         } catch (std::exception const &e) {
-            std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
-            return 1;
-
+            return handleException(e);
         }
 
         return 0;
