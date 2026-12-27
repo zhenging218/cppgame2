@@ -106,9 +106,6 @@ namespace cppengine {
         virtual void setup() = 0;
         virtual ~SceneSetup() = 0;
     };
-
-    template <typename T>
-    concept SceneSetupType = std::derived_from<T, SceneSetup>;
 }
 
 #include "scene_setup_impl.hpp"

@@ -8,8 +8,7 @@
 #include "ecs_concepts.hpp"
 
 #include <cstdint>
-
-#include "memory/weak_handle.hpp"
+#include <string_view>
 
 namespace cppengine {
     class Scene;
@@ -40,6 +39,9 @@ namespace cppengine {
     protected:
         [[nodiscard]] GameObject createGameObject() const;
         void destroyGameObject(GameObject const &gameObject) const;
+
+        void loadLevel(std::string_view levelName) const;
+        void loadLevel(std::uint64_t levelId) const;
 
     public:
         [[nodiscard]] GameObject getGameObject() const;

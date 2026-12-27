@@ -10,10 +10,8 @@
 #include <string_view>
 #include <tuple>
 
-#include "ecs_concepts.hpp"
 #include "ecs/enum_scene_state.hpp"
 #include "memory/object_handle.hpp"
-#include "ecs/scene_setup.hpp"
 
 namespace cppengine {
 
@@ -25,6 +23,11 @@ namespace cppengine {
   class CycleGenerator;
   class IdGenerator;
 
+  class SceneDescriptor;
+
+  template <typename T>
+  class ObjectHandle;
+
   class SceneManager {
   private:
 
@@ -34,8 +37,9 @@ namespace cppengine {
     ObjectHandle<TransformManager> transformManager;
 
     SceneState state;
-    ObjectHandle<Scene> scene;
-    ObjectHandle<SceneSetup> nextScene;
+    ObjectHandle<Scene> currentScene;
+    ObjectHandle<const SceneDescriptor> currentLevel;
+    ObjectHandle<const SceneDescriptor> nextLevel;
 
     SceneManager();
 
@@ -49,9 +53,6 @@ namespace cppengine {
     void update();
     void dispose();
     void unload();
-
-    template <typename T, typename ... Args> requires SceneSetupType<T>
-    void loadLevel(Args &&...args);
 
     void loadLevel(std::string_view levelName);
     void loadLevel(std::uint64_t levelId);

@@ -5,7 +5,7 @@
 #ifndef CPPGAME_RAPIDJSON_INTEGRATION_HPP
 #define CPPGAME_RAPIDJSON_INTEGRATION_HPP
 
-#include "engine.hpp"
+#include "cppengine.hpp"
 #include "rapidjson_json_serialiser.hpp"
 #include "rapidjson_json_deserialiser.hpp"
 

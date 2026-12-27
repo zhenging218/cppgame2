@@ -5,7 +5,7 @@
 #ifndef TEST_HPP
 #define TEST_HPP
 
-#include "engine.hpp"
+#include "cppengine.hpp"
 #include "catch_amalgamated.hpp"
 
 #endif //TEST_HPP

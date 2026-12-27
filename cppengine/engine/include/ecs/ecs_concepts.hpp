@@ -5,10 +5,12 @@
 #ifndef CPPGAME_ECS_CONCEPTS_HPP
 #define CPPGAME_ECS_CONCEPTS_HPP
 #include <concepts>
+#include <type_traits>
 
 namespace cppengine {
     class Transform;
     class Component;
+    class SceneSetup;
 
     template <typename T>
     concept ComponentType = std::derived_from<T, Component>;
@@ -24,6 +26,12 @@ namespace cppengine {
 
     template <typename T>
     concept DisposableComponentType = ComponentType<T> && requires(T &t) { { t.dispose() } -> std::same_as<void>; };
+
+    template <typename T>
+    concept SceneSetupType = std::derived_from<T, SceneSetup>;
+
+    template <typename T, typename ... Args>
+    concept SceneRegistryType = SceneSetupType<T> && std::is_constructible_v<T, std::decay_t<Args> const &...>;
 }
 
 #endif //CPPGAME_ECS_CONCEPTS_HPP

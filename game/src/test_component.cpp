@@ -14,6 +14,11 @@ namespace cppgame {
     }
 
     void TestComponent::update() {
+        if (Input::isKeyPressed(KeyCode::ENTER)) {
+            loadLevel("Test Level");
+            return;
+        }
+
         auto dt = Time::deltaTime();
 
         if (Input::isKeyDown(KeyCode::SPACE)) {

@@ -4,6 +4,7 @@
 
 #include "ecs/component.hpp"
 #include "ecs/game_object.hpp"
+#include "ecs/scene_manager.hpp"
 
 namespace cppengine {
     std::uint64_t Component::getStamp() const {
@@ -50,6 +51,14 @@ namespace cppengine {
 
     void Component::destroyGameObject(GameObject const &gameObject) const {
         scene->removeEntity(gameObject.id);
+    }
+
+    void Component::loadLevel(std::string_view levelName) const {
+        SceneManager::getInstance().loadLevel(levelName);
+    }
+
+    void Component::loadLevel(std::uint64_t levelId) const {
+        SceneManager::getInstance().loadLevel(levelId);
     }
 
     Component::~Component() = default;

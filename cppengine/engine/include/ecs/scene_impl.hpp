@@ -40,13 +40,13 @@ namespace cppengine {
             const auto [it, emplaced] = entityMap.emplace(std::make_pair(entityId, component));
 
             if (!emplaced) {
-                throw R"(somehow created a new component even though a component of the type already exists)";
+                throw std::runtime_error("somehow created a new component even though a component of the type already exists");
             }
 
             auto [descriptorIt, descriptorEmplaced] = componentMap.emplace(descriptor);
 
             if (!descriptorEmplaced) {
-                throw R"(somehow created a new component even though a component of the type already exists)";
+                throw std::runtime_error("somehow created a new component even though a component of the type already exists");
             }
 
             component->setScene(this);

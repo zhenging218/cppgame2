@@ -33,7 +33,7 @@ namespace cppengine {
         auto [id, emplaced] = entities.emplace(idGenerator->next(), name);
 
         if (!emplaced) {
-            throw R"(Somehow entity already exists)";
+            throw std::runtime_error("Somehow entity already exists");
         }
 
         transforms.emplace(id->first, transformManager->createTransform());
