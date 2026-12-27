@@ -225,7 +225,7 @@ When a new integration adds hooks that **engine code calls**, give its area a ma
 1. **Write the stubs** in `test/support/src/<area>_stubs.cpp`. Keep the definitions minimal: return `nullptr` or a trivial fake. If a test needs behaviour, write a small fake context class in the same file instead of `nullptr`.
 
    ```cpp
-   #include "engine.hpp"
+   #include "cppengine.hpp"
 
    namespace cppengine {
        ObjectHandle<<Area>Context> <Area>::createContext() {

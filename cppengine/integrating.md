@@ -60,7 +60,7 @@ game ──► cppengine (STATIC) ──PUBLIC──► engine (OBJECT)         
 
 3. **Keep third-party types out of every header someone else includes.** `PRIVATE` controls compiler flags, not `#include` lines. Integration headers (`<name>_integration/include/*.hpp`) may include third-party headers **only** because nothing outside the integration includes them. If outside code needs something, add an engine interface for it in `engine/include` and implement it in the integration.
 
-4. **Keep the engine's public headers clean.** `engine` exposes `engine.hpp` publicly as its precompiled header, so anything it includes reaches every module, test and the game. No third-party include may ever be added there or anywhere else under `engine/`.
+4. **Keep the engine's public headers clean.** `engine` exposes `cppengine.hpp` publicly as its precompiled header, so anything it includes reaches every module, test and the game. No third-party include may ever be added there or anywhere else under `engine/`.
 
 5. **Don't reuse another module's precompiled header.** `target_precompile_headers(X REUSE_FROM <integration target>)` brings in that integration's precompiled header and the third-party headers it covers.
 
@@ -103,7 +103,7 @@ game ──► cppengine (STATIC) ──PUBLIC──► engine (OBJECT)         
    };
    ```
 
-3. Implement everything that isn't third-party in `engine/src/<area>/...`, add the sources to `engine/CMakeLists.txt`, and include the new headers from the area's umbrella header (e.g. `engine/include/<area>/<area>.hpp`, included by `engine.hpp`).
+3. Implement everything that isn't third-party in `engine/src/<area>/...`, add the sources to `engine/CMakeLists.txt`, and include the new headers from the area's umbrella header (e.g. `engine/include/<area>/<area>.hpp`, included by `cppengine.hpp`).
 
 > If engine code **calls** the new hook (e.g. an engine `initialise()` calls `<Area>::createContext()`), every test executable now needs a definition for it. Add a stub at the same time: see [Integration hooks and stubs](howtotest.md#4-integration-hooks-and-stubs). If only external code calls the hook, no stub is needed.
 
@@ -123,7 +123,7 @@ cppengine/<name>_integration/
 The hook definition:
 
 ```cpp
-#include "engine.hpp"
+#include "cppengine.hpp"
 #include "<name>_integration.hpp"
 
 namespace cppengine {
@@ -248,7 +248,7 @@ After adding or changing an integration, check that nothing leaked:
    ```
 
    Alternatively, for a single target, check `build/<path>/CMakeFiles/<target>.dir/flags.make`.
-3. **No third-party headers in consumers' precompiled headers.** `build/<path>/CMakeFiles/<target>.dir/cmake_pch.hxx` for the game and the tests should include only `engine.hpp`, plus the target's own precompiled header.
+3. **No third-party headers in consumers' precompiled headers.** `build/<path>/CMakeFiles/<target>.dir/cmake_pch.hxx` for the game and the tests should include only `cppengine.hpp`, plus the target's own precompiled header.
 4. **The game links**, which proves the integration's objects are in the combined library (section 3.4, step 4).
 
 ### Common mistakes
