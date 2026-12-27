@@ -19,12 +19,15 @@
 namespace {
     using namespace cppengine;
 
+    bool initialised = false;
+
     void initialise(int width, int height, std::string_view title) {
         Window::getInstance().initialise();
         Window::getInstance().createWindow(width, height, title);
         Input::getInstance().initialise();
         Renderer::getInstance().initialise();
         SceneManager::getInstance().initialise();
+        initialised = true;
     }
 
     void shutdown() {
@@ -33,6 +36,7 @@ namespace {
         Input::getInstance().shutdown();
         Window::getInstance().closeWindow();
         Window::getInstance().shutdown();
+        initialised = false;
 
     }
 
@@ -70,6 +74,25 @@ namespace {
 
         }
     }
+
+    void guardInitialisedRun() {
+        if (!initialised) {
+            throw std::logic_error("should not run without initialising the engine");
+        }
+    }
+
+    void run(std::string_view levelName) {
+        guardInitialisedRun();
+        SceneManager::getInstance().loadLevel(levelName);
+        run();
+    }
+
+    void run(std::uint64_t levelId) {
+        guardInitialisedRun();
+        SceneManager::getInstance().loadLevel(levelId);
+        run();
+
+    }
 }
 
 namespace cppengine {
@@ -96,8 +119,8 @@ namespace cppengine {
             if (descriptor == nullptr) {
                 throw std::invalid_argument("no default level registered");
             }
-            SceneManager::getInstance().loadLevel(descriptor->getLevelId());
-            ::run();
+
+            run(descriptor->getLevelId());
         } catch (std::exception const &e) {
             std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
             return 1;
@@ -109,8 +132,7 @@ namespace cppengine {
 
     int Engine::run(std::string_view levelName) {
         try {
-            SceneManager::getInstance().loadLevel(levelName);
-            ::run();
+            ::run(levelName);
         } catch (std::exception const &e) {
             std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
             return 1;
@@ -122,8 +144,7 @@ namespace cppengine {
 
     int Engine::run(std::uint64_t levelId) {
         try {
-            SceneManager::getInstance().loadLevel(levelId);
-            ::run();
+            ::run(levelId);
         } catch (std::exception const &e) {
             std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
             return 1;
