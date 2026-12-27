@@ -7,6 +7,8 @@
 
 #include <type_traits>
 #include <tuple>
+#include <string>
+#include <utility>
 
 #include "memory/object_handle.hpp"
 #include "scene_setup.hpp"
