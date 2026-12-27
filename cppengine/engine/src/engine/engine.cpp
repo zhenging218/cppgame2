@@ -5,12 +5,14 @@
 #include "engine/engine.hpp"
 
 #include <iostream>
+#include <format>
 
 #include "ecs/scene_manager.hpp"
 #include "graphics/renderer.hpp"
 #include "platform/window.hpp"
 #include "platform/input.hpp"
 #include "platform/time.hpp"
+#include "ecs/scene_registry.hpp"
 
 #include <stdexcept>
 
@@ -71,8 +73,6 @@ namespace {
 }
 
 namespace cppengine {
-
-    Engine::~Engine() = default;
 
     void Engine::setDefaultLevel(std::string_view levelName) {
         SceneRegistry::setDefaultLevel(levelName);

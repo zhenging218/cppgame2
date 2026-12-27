@@ -2,6 +2,8 @@
 // Created by Admin on 26/12/2026.
 //
 
+#include <algorithm>
+
 #include "ecs/scene_registry.hpp"
 #include "memory/object_handle.hpp"
 

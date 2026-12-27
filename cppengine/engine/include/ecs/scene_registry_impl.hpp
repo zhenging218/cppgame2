@@ -7,6 +7,7 @@
 
 #include <stdexcept>
 #include <format>
+#include <algorithm>
 
 #include "scene_descriptor.hpp"
 

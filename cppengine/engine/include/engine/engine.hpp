@@ -7,11 +7,10 @@
 
 #include <string_view>
 #include <cstdint>
-#include "ecs/scene_setup.hpp"
+
+#include "ecs/ecs_concepts.hpp"
 
 namespace cppengine {
-
-    struct EngineSettings;
 
     class Engine {
     private:
@@ -22,7 +21,6 @@ namespace cppengine {
         Engine(Engine &&) noexcept = delete;
         Engine &operator=(Engine const &) = delete;
         Engine &operator=(Engine &&) noexcept = delete;
-        ~Engine();
 
         template <typename T, typename ... Args> requires SceneRegistryType<T, Args...>
         static void registerLevel(std::string_view levelName, std::uint64_t levelId, Args &&... args);
