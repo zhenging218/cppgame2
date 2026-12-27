@@ -22,21 +22,25 @@ namespace {
     bool initialised = false;
 
     void initialise(int width, int height, std::string_view title) {
-        Window::getInstance().initialise();
-        Window::getInstance().createWindow(width, height, title);
-        Input::getInstance().initialise();
-        Renderer::getInstance().initialise();
-        SceneManager::getInstance().initialise();
-        initialised = true;
+        if (!initialised) {
+            Window::getInstance().initialise();
+            Window::getInstance().createWindow(width, height, title);
+            Input::getInstance().initialise();
+            Renderer::getInstance().initialise();
+            SceneManager::getInstance().initialise();
+            initialised = true;
+        }
     }
 
     void shutdown() {
-        SceneManager::getInstance().shutdown();
-        Renderer::getInstance().shutdown();
-        Input::getInstance().shutdown();
-        Window::getInstance().closeWindow();
-        Window::getInstance().shutdown();
-        initialised = false;
+        if (initialised) {
+            SceneManager::getInstance().shutdown();
+            Renderer::getInstance().shutdown();
+            Input::getInstance().shutdown();
+            Window::getInstance().closeWindow();
+            Window::getInstance().shutdown();
+            initialised = false;
+        }
 
     }
 
@@ -125,7 +129,7 @@ namespace cppengine {
                 throw std::invalid_argument("no default level registered");
             }
 
-            run(descriptor->getLevelId());
+            ::run(descriptor->getLevelId());
         } catch (std::exception const &e) {
             return handleException(e);
         }
