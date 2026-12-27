@@ -92,7 +92,11 @@ namespace cppengine {
 
     int Engine::run() {
         try {
-            SceneManager::getInstance().loadLevel(SceneRegistry::getDefaultDescriptor()->getLevelId());
+            auto descriptor = SceneRegistry::getDefaultDescriptor();
+            if (descriptor == nullptr) {
+                throw std::invalid_argument("no default level registered");
+            }
+            SceneManager::getInstance().loadLevel(descriptor->getLevelId());
             ::run();
         } catch (std::exception const &e) {
             std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
