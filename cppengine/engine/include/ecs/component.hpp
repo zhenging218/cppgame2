@@ -8,8 +8,7 @@
 #include "ecs_concepts.hpp"
 
 #include <cstdint>
-
-#include "memory/weak_handle.hpp"
+#include <string_view>
 
 namespace cppengine {
     class Scene;

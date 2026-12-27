@@ -4,6 +4,7 @@
 
 #include "ecs/component.hpp"
 #include "ecs/game_object.hpp"
+#include "ecs/scene_manager.hpp"
 
 namespace cppengine {
     std::uint64_t Component::getStamp() const {

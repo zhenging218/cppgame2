@@ -6,15 +6,13 @@
 #define CPPGAME_SCENE_REGISTRY_HPP
 
 #include "ecs_concepts.hpp"
+#include "memory/object_handle.hpp"
 
 #include <string_view>
 #include <cstdint>
 #include <unordered_map>
 
 namespace cppengine {
-
-    template <typename T>
-    class ObjectHandle;
 
     class SceneDescriptor;
 

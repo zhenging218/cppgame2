@@ -2,9 +2,12 @@
 // Created by zyiu on 3/11/2026.
 //
 
+#include <format>
+
 #include "ecs/scene_manager.hpp"
 #include "memory/object_handle.hpp"
 #include "ecs/transform_manager.hpp"
+#include "ecs/scene_registry.hpp"
 #include "ecs/scene_setup.hpp"
 #include "ecs/scene_descriptor.hpp"
 
@@ -121,7 +124,7 @@ namespace cppengine {
   }
 
   void SceneManager::initialise() {
-    loadLevel(SceneRegistry::getDefaultDescriptor()->getLevelId());
+
   }
 
   void SceneManager::shutdown() {

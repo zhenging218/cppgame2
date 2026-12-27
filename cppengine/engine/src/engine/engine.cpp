@@ -92,6 +92,7 @@ namespace cppengine {
 
     int Engine::run() {
         try {
+            SceneManager::getInstance().loadLevel(SceneRegistry::getDefaultDescriptor()->getLevelId());
             ::run();
         } catch (std::exception const &e) {
             std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
@@ -117,6 +118,7 @@ namespace cppengine {
 
     int Engine::run(std::uint64_t levelId) {
         try {
+            SceneManager::getInstance().loadLevel(levelId);
             ::run();
         } catch (std::exception const &e) {
             std::cerr << std::format("Engine run failure due to {}", e.what()) << std::endl;
