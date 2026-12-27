@@ -24,7 +24,7 @@ namespace cppengine {
         std::uint64_t levelId;
         std::tuple<Args...> parameters;
 
-        template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>(std::declval<V&&>()))...>
+        template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, V &&...>
         SceneDescriptorImpl(std::string_view levelName_, std::uint64_t levelId_, V &&... args);
     public:
 
@@ -40,9 +40,9 @@ namespace cppengine {
     }
 
     template<typename T, typename... Args> requires SceneSetupType<T>
-    template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, decltype(std::forward<V>(std::declval<V&&>()))...>
+    template<typename... V> requires std::is_constructible_v<std::tuple<Args...>, V &&...>
     SceneDescriptorImpl<T, Args...>::SceneDescriptorImpl(std::string_view levelName_, std::uint64_t levelId_, V &&... args)
-        : levelName(levelName_), levelId(levelId_), parameters(std::make_tuple(std::forward<V>(args)...)) {
+        : levelName(levelName_), levelId(levelId_), parameters(std::forward<V>(args)...) {
 
     }
 
@@ -59,7 +59,7 @@ namespace cppengine {
     template<typename T, typename... Args> requires SceneSetupType<T>
     ObjectHandle<SceneSetup> SceneDescriptorImpl<T, Args...>::createSetup() const {
         auto ctor = [](Args const &... args) {
-            return ObjectHandle<T>(new T(args...));
+            return createHandle<T>(args...);
         };
 
         return static_handle_cast<SceneSetup>(std::apply(ctor, parameters));
